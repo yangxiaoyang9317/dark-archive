@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>结局 · 无人相信</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#050505;color:#888;font-family:'PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:60px 20px 100px;}
+.end-tag{font-size:11px;color:#2A2A2A;letter-spacing:4px;margin-bottom:40px;border:1px solid #1A1A1A;padding:4px 16px;}
+.end-title{font-size:32px;color:#555;font-weight:300;margin-bottom:8px;text-align:center;}
+.end-subtitle{font-size:13px;color:#2A2A2A;letter-spacing:2px;margin-bottom:50px;text-align:center;}
+.story{max-width:620px;font-size:14px;line-height:2.4;color:#555;}
+.story p{margin-bottom:20px;}
+hr{border:none;border-top:1px dashed #1A1A1A;margin:30px 0;}
+.end-quote{text-align:center;font-size:15px;color:#333;font-style:italic;margin:40px 0;line-height:2;}
+.end-nav{margin-top:50px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px;}
+.end-nav a{display:block;text-align:center;padding:12px;font-size:13px;cursor:pointer;text-decoration:none;border:1px solid #1A1A1A;color:#444;background:#080808;}
+.hint-box{background:#080800;border:1px dashed #2A2A00;padding:16px 20px;margin:20px 0;font-size:13px;color:#404020;line-height:2;}
+</style>
+</head>
+<body>
+
+<div class="end-tag">结局 · 无人在乎</div>
+<div class="end-title">声音消失在噪音里</div>
+<div class="end-subtitle">ENDING · IGNORED</div>
+
+<div class="story">
+  <p>你发出了那篇文章。</p>
+  <p>但你没有足够的证据——只有一些博客截图，几段对话，和一种不好的感觉。</p>
+  <p>网络上的反应冷淡。有几个人转发，说"这种自媒体博主太容易消失了"，然后讨论起了别的事。有人说陈苒是炒作，有人说这是她的流量策略。</p>
+  <p>调查记者看了你发的材料，回复说："目前没有足够的新闻价值，如果有后续请告知。"</p>
+  <p>没有后续。</p>
+
+  <hr>
+
+  <p>三个月后，陈苒的博客被系统注销，原因不明。</p>
+  <p>林晓彤发了最后一条微博："苒，你在哪里。"</p>
+  <p style="color:#333;">然后那个账号也不再更新。</p>
+
+  <div class="hint-box">
+    💡 提示：媒体需要确凿的证据才能发起调查。<br>
+    继续探索陈苒留下的所有网站和文件，收集至少 8 条线索，建立完整的证据链，再试一次。<br>
+    注意：档案室、邮件和网站源代码里还有很多你可能错过的东西。
+  </div>
+</div>
+
+<div class="end-quote">"苒，你在哪里。"<br>——林晓彤的最后一条微博</div>
+
+<div class="end-nav">
+  <a onclick="location.href='../index.html'">继续调查（保留进度）</a>
+  <a onclick="localStorage.removeItem('dark_archive_v2');location.href='../index.html'">重新开始</a>
+  <a onclick="location.href='decision.html'">← 回到选择</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('end2-weak');</script>
+</body>
+</html>

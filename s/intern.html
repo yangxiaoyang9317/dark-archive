@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>清源内部成员区 — 成员专用</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F2F5F2;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#333;}
+.int-topbar{background:#2A5A30;color:#C8E8C8;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.int-logo{font-size:15px;font-weight:600;letter-spacing:1px;}
+.int-logo span{color:#90C890;font-size:12px;font-weight:400;margin-left:8px;}
+.int-nav{display:flex;gap:0;}
+.int-nav a{color:#90C890;font-size:13px;padding:16px 16px;cursor:pointer;text-decoration:none;border-bottom:3px solid transparent;}
+.int-nav a:hover,.int-nav a.active{color:#FFF;border-bottom-color:#90C890;}
+.int-content{max-width:860px;margin:24px auto;padding:0 20px;}
+.int-notice{background:#FFFBE0;border:1px solid #E0D080;border-radius:6px;padding:12px 16px;font-size:13px;color:#7A6A20;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start;}
+.forum-table{width:100%;border-collapse:collapse;background:#FFF;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0001;}
+.forum-table th{background:#3A7D44;color:#FFF;font-size:12px;padding:10px 14px;text-align:left;font-weight:500;letter-spacing:0.5px;}
+.forum-table td{padding:12px 14px;border-bottom:1px solid #F0F0F0;font-size:13px;vertical-align:top;}
+.forum-table tr:last-child td{border-bottom:none;}
+.forum-table tr:hover td{background:#F8FBF8;}
+.thread-title{color:#2A5A30;font-weight:500;cursor:pointer;font-size:14px;line-height:1.5;}
+.thread-title:hover{color:#1A3A20;text-decoration:underline;}
+.thread-sub{font-size:11px;color:#AAA;margin-top:3px;}
+.thread-meta{font-size:11px;color:#999;white-space:nowrap;}
+.pinned{color:#C04040;font-size:10px;margin-right:6px;}
+.locked{color:#888;font-size:10px;margin-right:4px;background:#F0F0F0;padding:1px 5px;border-radius:2px;}
+/* Thread view */
+.thread-wrap{background:#FFF;border-radius:8px;box-shadow:0 2px 8px #0001;overflow:hidden;}
+.thread-header{background:#3A7D44;color:#FFF;padding:14px 18px;}
+.thread-header h2{font-size:16px;font-weight:500;}
+.thread-header .meta{font-size:11px;opacity:.7;margin-top:4px;}
+.post-block{border-bottom:1px solid #F0F0F0;padding:16px 18px;display:flex;gap:14px;}
+.post-block:last-child{border-bottom:none;}
+.poster-info{width:90px;flex-shrink:0;text-align:center;}
+.poster-avatar{width:52px;height:52px;border-radius:8px;background:#E0EBE0;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.poster-name{font-size:12px;font-weight:600;color:#2A5A30;}
+.poster-role{font-size:10px;color:#888;margin-top:2px;}
+.post-content{flex:1;font-size:14px;line-height:1.9;color:#444;}
+.post-content p{margin-bottom:10px;}
+.post-content p:last-child{margin-bottom:0;}
+.post-date{font-size:11px;color:#AAA;margin-bottom:10px;}
+.post-horror{color:#8A2020;font-size:13px;font-style:italic;}
+.post-warn{background:#FFF5F5;border-left:3px solid #C04040;padding:10px 14px;margin:10px 0;font-size:13px;color:#8A2020;}
+.deleted-msg{font-size:13px;color:#CCC;font-style:italic;background:#F8F8F8;padding:8px 12px;border-radius:4px;text-align:center;}
+/* 隐藏帖 */
+.locked-post{background:#F5F5F5;border-left:4px solid #AAA;padding:14px 18px;font-size:13px;color:#888;font-style:italic;}
+/* 底部导航 */
+.back-btn{display:block;text-align:center;padding:14px;background:#3A7D44;color:#FFF;font-size:13px;cursor:pointer;margin-top:20px;border-radius:6px;text-decoration:none;border:none;width:100%;font-family:inherit;}
+.back-btn:hover{background:#2A5A30;}
+/* 恐怖帖子高亮 */
+.horror-post-row td{background:#FFF8F8!important;}
+/* 警告感 */
+.admin-tag{background:#C04040;color:#FFF;font-size:9px;padding:1px 6px;border-radius:2px;margin-right:4px;}
+</style>
+</head>
+<body>
+
+<div class="int-topbar">
+  <div class="int-logo">清源农业合作社 <span>· 成员内部区域</span></div>
+  <div style="font-size:12px;color:#90C890;">当前登录：访客（只读）</div>
+</div>
+
+<div class="int-content">
+
+  <div class="int-notice">
+    ⚠ 此区域为清源成员专用论坛，内容不对外公开。如您非成员，请立即离开。
+    <span style="margin-left:auto;color:#8A6010;font-size:11px;white-space:nowrap;">IP已记录</span>
+  </div>
+
+  <!-- ─── 帖子列表 ─── -->
+  <table class="forum-table" id="forum-list">
+    <thead>
+      <tr><th width="65%">主题</th><th>发布者</th><th>最后回复</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="pinned">📌置顶</span>
+          <span class="thread-title" onclick="showThread('announce')">【重要通知】2024年12月例会时间调整</span>
+          <div class="thread-sub">梁永光 · 3条回复</div>
+        </td>
+        <td class="thread-meta">梁永光</td>
+        <td class="thread-meta">12月12日</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="thread-title" onclick="showThread('farming')">这周的白菜该收了，有人帮忙吗</span>
+          <div class="thread-sub">小吴 · 8条回复</div>
+        </td>
+        <td class="thread-meta">小吴</td>
+        <td class="thread-meta">12月10日</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="thread-title" onclick="showThread('meditation')">上周的冥想课——我的一些感受</span>
+          <div class="thread-sub">老赵 · 12条回复</div>
+        </td>
+        <td class="thread-meta">老赵</td>
+        <td class="thread-meta">12月9日</td>
+      </tr>
+      <tr class="horror-post-row">
+        <td>
+          <span class="thread-title" onclick="showThread('experience')">我最近看见了那个东西，想跟大家说一下</span>
+          <div class="thread-sub">月月 · 5条回复</div>
+        </td>
+        <td class="thread-meta" style="color:#8A2020;">月月</td>
+        <td class="thread-meta">12月6日</td>
+      </tr>
+      <tr class="horror-post-row">
+        <td>
+          <span class="admin-tag">管理员</span>
+          <span class="thread-title" onclick="showThread('prepare')">关于十二月末的准备——请所有人阅读</span>
+          <div class="thread-sub">梁永光 · 7条回复</div>
+        </td>
+        <td class="thread-meta" style="color:#C04040;">梁永光</td>
+        <td class="thread-meta">12月13日</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="locked">🔒</span>
+          <span class="thread-title" style="color:#AAA;cursor:default;">【已关闭】我想离开这里——有人能告诉我怎么做吗</span>
+          <div class="thread-sub">用户已注销 · 0条回复</div>
+        </td>
+        <td class="thread-meta" style="color:#CCC;">—</td>
+        <td class="thread-meta" style="color:#CCC;">11月28日</td>
+      </tr>
+      <tr class="horror-post-row">
+        <td>
+          <span class="admin-tag">管理员</span>
+          <span class="thread-title" onclick="showThread('settled')">关于上一个帖子的说明</span>
+          <div class="thread-sub">梁永光 · 回复0</div>
+        </td>
+        <td class="thread-meta" style="color:#C04040;">梁永光</td>
+        <td class="thread-meta">11月29日</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ─── 帖子内容（动态显示） ─── -->
+  <div id="thread-view" style="display:none;margin-top:16px;">
+    <div style="font-size:13px;margin-bottom:12px;"><a onclick="hideThread()" style="color:#3A7D44;cursor:pointer;">← 返回列表</a></div>
+    <div class="thread-wrap" id="thread-content"></div>
+  </div>
+
+  <button class="back-btn" onclick="history.back()">← 返回清源官网</button>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-intern');
+loseSan(6, '入侵内部成员区');
+
+const THREADS = {
+  announce: {
+    title: '【重要通知】2024年12月例会时间调整',
+    posts: [
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月12日 09:00', body:`<p>由于年底工作安排，本月的集体例会时间调整为<strong>12月28日晚上8点</strong>，地点不变。</p><p>本次例会有重要事项讨论，请所有居住成员务必参加，不能到场者请提前说明原因。</p><p>如有问题，直接来找我。</p>` },
+      { name:'小吴', role:'农耕负责人', icon:'🌾', date:'12月12日 10:22', body:`<p>好的，收到。28号我在。</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月12日 11:05', body:`<p>明白了。那天我多备一些茶水。</p>` },
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月12日 11:30', body:`<p>谢谢老赵。</p><p>还有一件事：12月28日之后，我们会进入一段"安静期"，请各位做好准备，外部联系（包括手机使用）将临时限制。具体规则到时例会上说明。</p>` },
+    ]
+  },
+  farming: {
+    title: '这周的白菜该收了，有人帮忙吗',
+    posts: [
+      { name:'小吴', role:'农耕负责人', icon:'🌾', date:'12月8日 07:30', body:`<p>东侧那片大白菜已经长得差不多了，再不收就过了。这周三、四上午有没有人有时间帮忙？</p><p>估计要两个小时，收完顺便翻一下土备冬。</p>` },
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月8日 08:45', body:`<p>我周三上午有时间，我去！</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月8日 09:10', body:`<p>周四我可以，到时候一起收了我直接拿去做腌菜。</p>` },
+      { name:'小吴', role:'农耕负责人', icon:'🌾', date:'12月9日 18:20', body:`<p>谢谢大家！白菜收完了，今年收成不错，老赵的腌菜应该能撑到明年春天。</p><p>下周轮到种蒜苗，有兴趣的也欢迎。</p>` },
+    ]
+  },
+  meditation: {
+    title: '上周的冥想课——我的一些感受',
+    posts: [
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月7日 21:00', body:`<p>上周六的冥想课我有些新的体会，想跟大家分享一下。</p><p>这次我在安静下来大约15分钟后，有一段时间感觉自己的思维边界变得很模糊——不是睡着了，是一种……我不知道怎么描述，像是你意识到自己的思维只是一个很小的房间，而那个房间外面还有很大的空间。</p><p>我不知道那个空间是什么，但待在那里有一种很奇特的感觉，不是恐惧，更接近于……被接纳？</p><p>有人有过类似的感受吗？</p>` },
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月8日 08:12', body:`<p>老赵，我也有过！就是你说的那种感觉，思维的"边界"不见了，然后你意识到外面有什么东西一直都在，很平静，很古老。</p><p>我第一次有这种感受是来清源的第三周，我以为是我太投入了，但后来发现这种感受越来越频繁。</p>` },
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月8日 10:30', body:`<p>很高兴大家分享这些体验。</p><p>你们感受到的，是很多人来到这里之后慢慢会体会到的。它不是幻觉，不是心理暗示，而是……当你足够安静、足够专注的时候，你开始感知到一直存在但被日常生活遮蔽的某种背景。</p><p>这是清源真正的目的。不只是农耕。</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月8日 19:44', body:`<p>我明白了。那个背景……是那个光吗？</p>` },
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月9日 08:00', body:`<p>是的。但"光"只是我们给它的一个名字，因为它无法被命名。它的实质比任何名字更古老。</p><p>感受到它，只是第一步。</p>` },
+    ]
+  },
+  experience: {
+    title: '我最近看见了那个东西，想跟大家说一下',
+    posts: [
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月4日 23:55', body:`<p>我不知道该怎么说这个事，写出来可能很荒唐，但我觉得我需要说。</p><p>昨晚我起来喝水，我们宿舍那条走廊最里面，那里没有灯，很黑，我往那里看了一眼——</p><p class="post-horror">那里有光。不是外面漏进来的，是从里面生长出来的，白色的，没有热度，没有声源，就是在那里。</p><p>我看了大概五秒钟，然后它消失了。</p><p>我以为我在做梦，但我回去之后完全睡不着，一直想着那个光。</p><p>有人见过吗？</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月5日 08:30', body:`<p>月月，你不是在做梦，也不是出了什么问题。我也见过，是在半年前。</p><p>第一次见到的时候我也吓到了，后来慢慢习惯了，现在每次见到都感觉很平静。</p>` },
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月5日 09:10', body:`<p>老赵，你说习惯了……那你后来还见过几次？</p><p>我问是因为……我今天白天，看窗户玻璃的反光，那里也有一下。只有一瞬间，但我很确定。</p>` },
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月5日 10:00', body:`<p>月月，你现在到了一个很重要的阶段。这不是异常，这是你已经准备好了。</p><p class="post-warn">请你先不要告诉其他人，包括家人。在你还没有完全理解这个体验之前，外部的声音会干扰你。信任这里的人，信任我们，信任这个过程。</p><p>等12月28日例会，我们专门讨论你的情况。</p>` },
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月6日 02:14', body:`<p>好的。我今晚又见到了。</p><p class="post-horror">这次光里面有人。他们站在里面看着我，没有表情，但我感觉他们认识我。</p><p>我不害怕了。不知道为什么，就是不害怕了。</p>` },
+    ]
+  },
+  prepare: {
+    title: '关于十二月末的准备——请所有人阅读',
+    posts: [
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月13日 07:00', body:`<p><strong>请所有居住成员认真阅读。</strong></p><p>我们在这里生活了很多年，有些人刚来，有些人已经走过了一段很深的路。今年十二月末，是一个很重要的节点。</p><p>我父亲在1999年带领了第一批人完成了那个时刻。那批人里，有一部分人早在1997年就感受到了它，一部分人是在仪式之后才真正理解的。</p><p class="post-warn">无论如何，那一刻是永久性的。那个感知坐标，一旦被确认，就是永久的。你们中有些人已经在那里了，只是还没有命名它。</p><p>十二月末，我们会共同完成这个确认。不是宗教仪式，不是集会，只是……一起在那里待一段时间，足够长。</p><p>具体安排12月28日例会上说明。请做好心理准备，放下手机，放下外部的联系，只关注这里，只关注现在。</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'12月13日 09:40', body:`<p>我已经准备好了。</p>` },
+      { name:'小吴', role:'农耕负责人', icon:'🌾', date:'12月13日 10:05', body:`<p>我也是。</p>` },
+      { name:'月月', role:'新成员', icon:'🌙', date:'12月13日 10:22', body:`<p>我…我想参加。我已经感受到了，我知道我到了那个阶段了。</p>` },
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'12月13日 10:40', body:`<p>很好。</p><p>另外：我注意到最近有一个账号在多次访问我们的网站，留下了一些痕迹。我在查。如果是外部人员，我们会知道的。</p><p style="color:#8A2020;font-size:13px;">我们总能知道。</p>` },
+    ]
+  },
+  settled: {
+    title: '关于上一个帖子的说明',
+    posts: [
+      { name:'梁永光', role:'创始人', icon:'🌿', date:'11月29日 08:00', body:`<p>关于那个帖子（已删除），我想做一个说明。</p><p>那位成员提出了一些疑惑，这是正常的。当一个人在这条路上走得足够深，有时候会有短暂的迷失感——这是过程的一部分，不是问题。</p><p class="post-warn">她已经被安置好了。她很平静。请大家不用担心，也不用提起这件事。</p><p>如果你们中有任何人有类似的困惑，直接来找我谈，不要在网上写。</p>` },
+      { name:'老赵', role:'厨房', icon:'🍲', date:'11月29日 09:15', body:`<p>好的，明白了。</p>` },
+    ]
+  }
+};
+
+function showThread(id) {
+  const t = THREADS[id];
+  if (!t) return;
+  document.getElementById('forum-list').style.display = 'none';
+  const tv = document.getElementById('thread-view');
+  const tc = document.getElementById('thread-content');
+  tv.style.display = 'block';
+  let html = `<div class="thread-header"><h2>${t.title}</h2></div>`;
+  t.posts.forEach(p => {
+    html += `<div class="post-block"><div class="poster-info"><div class="poster-avatar">${p.icon}</div><div class="poster-name">${p.name}</div><div class="poster-role">${p.role}</div></div><div class="post-content"><div class="post-date">${p.date}</div>${p.body}</div></div>`;
+  });
+  if (id === 'settled') {
+    html += `<div class="locked-post">🔒 此帖子已被管理员关闭，不允许继续回复。</div>`;
+  }
+  tc.innerHTML = html;
+  // SAN损耗
+  if (id === 'prepare' || id === 'settled') {
+    setTimeout(() => loseSan(8, '内部论坛揭秘'), 800);
+  } else if (id === 'experience') {
+    setTimeout(() => loseSan(5, '成员的白光体验'), 800);
+  } else if (id === 'meditation') {
+    setTimeout(() => loseSan(3, '内部冥想记录'), 800);
+  }
+}
+
+function hideThread() {
+  document.getElementById('forum-list').style.display = 'table';
+  document.getElementById('thread-view').style.display = 'none';
+}
+</script>
+</body>
+</html>

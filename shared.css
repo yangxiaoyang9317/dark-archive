@@ -1,0 +1,199 @@
+/* ===== 深夜档案室 · 共享样式 ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;}
+body{background:#f2f2f2;min-height:100vh;}
+a{color:#576B95;text-decoration:none;}
+a:hover{text-decoration:underline;}
+.inline-link{color:#576B95;text-decoration:underline;cursor:pointer;border:none;background:none;font-size:inherit;font-family:inherit;padding:0;}
+.inline-link:hover{color:#c00;}
+
+/* 笔记本按钮 */
+#nb-btn{
+  position:fixed;top:16px;right:16px;background:#111;color:#fff;font-size:13px;
+  padding:7px 14px;border-radius:20px;cursor:pointer;z-index:8000;
+  box-shadow:0 2px 12px #0004;user-select:none;transition:background .2s;
+}
+#nb-btn:hover{background:#333;}
+
+/* 笔记本面板 */
+#nb-panel{
+  position:fixed;top:52px;right:16px;width:300px;background:#fff;
+  border:1px solid #e0e0e0;border-radius:8px;z-index:8000;
+  box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.nb-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #f0f0f0;font-size:14px;font-weight:600;color:#111;}
+.nb-progress{padding:12px 16px;border-bottom:1px solid #f0f0f0;}
+.nb-bar-track{height:4px;background:#eee;border-radius:2px;margin-bottom:6px;}
+.nb-bar-fill{height:100%;background:#c00;border-radius:2px;transition:width .5s;}
+.nb-prog-text{font-size:12px;color:#888;}
+.nb-list{max-height:340px;overflow-y:auto;padding:8px 0;}
+.nb-item{display:flex;align-items:flex-start;gap:10px;padding:7px 16px;transition:background .15s;}
+.nb-item.found{background:#fff8f8;}
+.nb-item:hover{background:#f8f8f8;}
+.nb-dot{font-size:12px;color:#ddd;margin-top:2px;flex-shrink:0;}
+.found-dot{color:#c00;}
+.nb-name{font-size:13px;color:#111;font-weight:500;}
+.nb-name-hint{font-size:12px;color:#bbb;font-style:italic;}
+.nb-unlock{padding:12px 16px;border-top:1px solid #f0f0f0;}
+.nb-unlock a{font-size:13px;color:#c00;font-weight:500;}
+.nb-lock-hint{padding:12px 16px;font-size:12px;color:#bbb;border-top:1px solid #f0f0f0;}
+.nb-footer{padding:10px 16px;border-top:1px solid #f0f0f0;text-align:right;}
+
+/* 浏览器外框 */
+.browser-chrome{
+  background:#E8E8E8;border-bottom:1px solid #C0C0C0;padding:8px 60px 8px 100px;
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:8px;
+}
+.browser-dots{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;gap:6px;}
+.browser-dot{width:13px;height:13px;border-radius:50%;}
+.bd-r{background:#FF5F57;} .bd-y{background:#FFBD2E;} .bd-g{background:#28CA41;}
+.browser-back{position:absolute;left:44px;top:50%;transform:translateY(-50%);color:#888;font-size:20px;cursor:pointer;user-select:none;line-height:1;}
+.browser-back:hover{color:#333;}
+.browser-url-bar{flex:1;background:#fff;border:1px solid #CCC;border-radius:5px;padding:4px 12px;font-size:13px;color:#444;font-family:monospace;min-width:0;}
+.browser-refresh{color:#888;font-size:16px;cursor:pointer;padding:0 6px;}
+
+/* 通用按钮 */
+.btn-primary{display:inline-block;background:#111;color:#fff;font-size:14px;padding:10px 24px;border-radius:4px;cursor:pointer;border:none;font-family:inherit;transition:background .2s;}
+.btn-primary:hover{background:#333;}
+.btn-ghost{display:inline-block;background:transparent;color:#333;font-size:14px;padding:9px 22px;border-radius:4px;cursor:pointer;border:1px solid #ddd;font-family:inherit;transition:all .2s;}
+.btn-ghost:hover{border-color:#999;background:#f8f8f8;}
+
+/* 白色文字线索（需要选中才可见） */
+.white-clue{color:#f8f8f8;background:#f8f8f8;cursor:text;user-select:text;transition:color .3s;}
+.white-clue:hover{color:#c00;background:#fff5f5;}
+.white-clue-hint{font-size:11px;color:#ccc;margin-top:4px;font-style:italic;}
+
+/* 附件卡片 */
+.attachment-card{border:1px solid #E5E5E5;border-radius:8px;padding:14px 16px;margin:14px 0;background:#FAFAFA;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s;text-decoration:none;}
+.attachment-card:hover{border-color:#aaa;background:#f2f2f2;box-shadow:0 2px 8px #0001;}
+.att-icon-box{font-size:28px;flex-shrink:0;}
+.att-info{}
+.att-title{font-size:14px;color:#333;font-weight:500;}
+.att-sub{font-size:12px;color:#999;margin-top:3px;}
+
+/* 图片占位符 */
+.img-placeholder{background:#E8E8E8;border:1px solid #D5D5D5;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#999;font-size:13px;text-align:center;padding:20px;}
+.img-placeholder .img-desc{font-size:11px;color:#bbb;margin-top:6px;}
+
+/* 加密/密码输入 */
+.pw-modal{position:fixed;inset:0;background:#0008;z-index:7000;display:flex;align-items:center;justify-content:center;}
+.pw-box{background:#fff;border-radius:8px;padding:30px;width:340px;box-shadow:0 20px 60px #0004;}
+.pw-title{font-size:16px;font-weight:600;margin-bottom:8px;color:#111;}
+.pw-desc{font-size:13px;color:#888;margin-bottom:18px;line-height:1.6;}
+.pw-input{width:100%;border:1px solid #ddd;border-radius:4px;padding:10px 12px;font-size:16px;font-family:monospace;letter-spacing:2px;outline:none;margin-bottom:12px;}
+.pw-input:focus{border-color:#333;}
+.pw-error{font-size:12px;color:#c00;min-height:18px;margin-bottom:10px;}
+.pw-actions{display:flex;gap:10px;}
+
+/* ===== 恐怖效果 v3.0 ===== */
+
+/* Glitch 抖动 */
+@keyframes glitch-shake {
+  0%,100%{transform:translate(0,0) skew(0deg);}
+  15%{transform:translate(-3px,1px) skew(0.4deg);filter:hue-rotate(90deg);}
+  30%{transform:translate(3px,-1px) skew(-0.3deg);filter:hue-rotate(180deg);}
+  45%{transform:translate(-2px,2px) skew(0.2deg);}
+  60%{transform:translate(2px,-2px) skew(-0.2deg);filter:hue-rotate(270deg);}
+  75%{transform:translate(-1px,1px) skew(0.1deg);}
+}
+.glitch-active{animation:glitch-shake 0.5s linear !important;}
+
+/* 光标残影 */
+.cursor-trail-dot{
+  position:fixed;width:6px;height:6px;
+  background:rgba(180,0,0,.45);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transition:opacity .5s;
+}
+
+/* 扫描线叠加层 */
+@keyframes scanmove{0%{background-position:0 0;}100%{background-position:0 200px;}}
+#san-overlay.scanlines-active{
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 4px);
+  animation:scanmove 6s linear infinite;
+}
+
+/* 隐藏线索：黑底黑字，悬停变红 */
+.black-clue{color:#050505;background:#050505;cursor:pointer;transition:color .3s,background .3s;}
+.black-clue:hover,.black-clue.revealed{color:#FF2222;background:#0A0000;}
+
+/* 文本消失/显现动画 */
+@keyframes fadein-slow{from{opacity:0;}to{opacity:1;}}
+.appear-slow{animation:fadein-slow 3s ease forwards;}
+
+/* 低SAN时的闪烁文字 */
+@keyframes flicker{0%,100%{opacity:1;}50%{opacity:.3;}}
+.san-flicker{animation:flicker 2.5s ease infinite;}
+
+/* 恐怖引用框 */
+.horror-quote{
+  background:#050505;color:#666;
+  border-left:3px solid #300;
+  padding:16px 20px;margin:20px 0;
+  font-family:'Courier New',monospace;font-size:13px;line-height:2.2;
+  position:relative;
+}
+.horror-quote::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,0,0,.015) 2px,rgba(255,0,0,.015) 4px);
+  pointer-events:none;
+}
+
+/* 恐怖高亮块（SAN触发用） */
+.san-trigger{
+  cursor:pointer;transition:background .3s;
+  border-bottom:1px dashed #8B0000;
+}
+.san-trigger:hover{background:#1A0000;color:#F44;}
+
+/* BBS 样式（星河站） */
+.bbs-wrap{background:#050A14;color:#8ABECC;font-family:'Courier New','SimSun',monospace;min-height:100vh;font-size:13px;line-height:1.7;}
+.bbs-top{background:#0A1A2A;border-bottom:1px solid #1A4060;padding:6px 16px;font-size:12px;color:#5A9AB0;}
+.bbs-box{border:1px solid #1A4060;margin:10px 16px;background:#06101A;}
+.bbs-box-title{background:#0A1F30;border-bottom:1px solid #1A4060;padding:5px 12px;font-size:12px;color:#5A9AB0;letter-spacing:1px;}
+.bbs-post{border-bottom:1px solid #0E2030;padding:12px 14px;}
+.bbs-post:last-child{border-bottom:none;}
+.bbs-post-header{color:#5A9AB0;font-size:11px;margin-bottom:8px;display:flex;gap:16px;flex-wrap:wrap;}
+.bbs-post-header .floor{color:#8ABECC;font-weight:700;}
+.bbs-post-header .uname{color:#6AB0C8;}
+.bbs-post-header .uname.key{color:#C8A050;}
+.bbs-post-body{color:#7AAABB;line-height:1.9;}
+.bbs-post-body p{margin-bottom:8px;}
+.bbs-post-body .horror{color:#C04040;}
+.bbs-post-body .corrupted{color:#300;font-family:'Courier New',monospace;}
+.bbs-post-body .san-note{background:#0A0506;border-left:2px solid #500;padding:8px 12px;margin:8px 0;font-size:12px;color:#844;cursor:pointer;}
+.bbs-post-body .san-note:hover{background:#0F0508;color:#C44;}
+.bbs-deleted{padding:8px 14px;border-bottom:1px solid #0E2030;font-size:12px;color:#2A4A5A;font-style:italic;}
+.bbs-nav a{color:#4A8090;font-size:12px;margin-right:12px;text-decoration:none;cursor:pointer;}
+.bbs-nav a:hover{color:#8ABECC;}
+.bbs-online{color:#5A9AB0;font-size:11px;}
+.bbs-online.changed{color:#C04040;animation:flicker 1s;}
+
+/* ═══ 恐怖照片框 ═══ */
+.horror-photo-wrap{
+  display:inline-block;background:#0A0A0A;
+  padding:7px 7px 26px;
+  box-shadow:0 6px 28px #0009,0 2px 8px #0005;
+  transform:rotate(-1.5deg);
+  transition:transform .3s;
+  max-width:100%;
+  margin:16px 0;
+  vertical-align:top;
+  position:relative;
+}
+.horror-photo-wrap:hover{transform:rotate(0deg) scale(1.02);box-shadow:0 10px 36px #000A;}
+.horror-photo-wrap svg,.horror-photo-wrap img{display:block;width:100%;}
+.horror-photo-caption{
+  position:absolute;bottom:7px;left:0;right:0;
+  text-align:center;font-size:9px;color:#555;
+  font-family:'Courier New',monospace;letter-spacing:.5px;
+}
+.horror-photo-wrap.slight-right{transform:rotate(1.2deg);}
+.horror-photo-wrap.slight-right:hover{transform:rotate(0deg) scale(1.02);}
+
+/* ═══ 监视眼（角落） ═══ */
+#watching-eye{filter:drop-shadow(0 0 8px #3A0000);}
+
+/* ═══ 幻觉注入眼（文本内） ═══ */
+.text-eye-inject{display:inline-block;vertical-align:middle;margin:0 3px;opacity:0;transition:opacity .4s;}

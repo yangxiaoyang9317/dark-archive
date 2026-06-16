@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>微信 · Z</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#1a1a1a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+.phone{width:375px;background:#EDEDED;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px #0009;display:flex;flex-direction:column;position:relative;}
+.status-bar{background:#EBE9E7;padding:12px 20px 4px;display:flex;justify-content:space-between;font-size:13px;color:#333;}
+.wc-header{background:#EBE9E7;padding:8px 15px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D5D5D5;}
+.wc-back{color:#576B95;font-size:24px;cursor:pointer;text-decoration:none;line-height:1;}
+.wc-header-center{flex:1;text-align:center;}
+.wc-header-name{font-size:17px;font-weight:500;color:#111;}
+.wc-msgs{flex:1;padding:10px 12px;overflow-y:auto;max-height:520px;}
+.wc-time{text-align:center;font-size:11px;color:#B0B0B0;margin:12px 0;}
+.wc-row{display:flex;margin:5px 0;align-items:flex-end;gap:8px;}
+.wc-row.sent{flex-direction:row-reverse;}
+.wc-avatar{width:38px;height:38px;border-radius:6px;background:#3a3a3a;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.bubble{padding:9px 13px;border-radius:6px;max-width:220px;font-size:14px;line-height:1.55;word-break:break-all;position:relative;}
+.recv .bubble{background:#fff;border-radius:0 6px 6px 6px;}
+.recv .bubble::before{content:'';position:absolute;left:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-right-color:#fff;border-left-width:0;}
+.sent .bubble{background:#95EC69;border-radius:6px 0 6px 6px;}
+.sent .bubble::after{content:'';position:absolute;right:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-left-color:#95EC69;border-right-width:0;}
+.wc-retract{text-align:center;font-size:12px;color:#ADADAD;margin:6px 0;background:#E0E0E0;padding:4px 10px;border-radius:3px;}
+.wc-footer{background:#EBE9E7;padding:8px 12px;display:flex;gap:10px;align-items:center;border-top:1px solid #D5D5D5;}
+.wc-footer-input{flex:1;background:#fff;border-radius:18px;padding:6px 14px;font-size:14px;color:#AAA;min-height:34px;}
+.wc-back-btn{display:block;text-align:center;padding:12px;background:#EBE9E7;border-top:1px solid #D5D5D5;color:#576B95;font-size:14px;cursor:pointer;text-decoration:none;}
+.timestamp-anomaly{background:#FFF8E6;border:1px solid #F0D060;padding:6px 10px;font-size:11px;color:#886;border-radius:4px;margin:4px 0 4px 46px;cursor:pointer;}
+.timestamp-anomaly:hover{background:#FFF0C0;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>09:41</span><span>📶 🔋</span></div>
+  <div class="wc-header">
+    <a class="wc-back" href="../p/last.html">‹</a>
+    <div class="wc-header-center"><div class="wc-header-name">Z</div></div>
+    <div style="color:#576B95;font-size:22px;">···</div>
+  </div>
+  <div class="wc-msgs">
+    <div class="wc-time">2024年11月15日 02:31</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你的博客，那篇关于白光会的。</div>
+    </div>
+    <div class="timestamp-anomaly" onclick="findClue('c08')">⚠ 注意时间：02:31。陈苒那篇文章是11月15日下午发布的，这条消息是11月15日凌晨两点半——比文章早了十多个小时。（点击记录）</div>
+    <div class="wc-row sent"><div class="bubble">你是谁</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">叫我Z就好。我查过这件事，在你之前。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">你查到了什么</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">比你查到的多。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">但我已经停下来了。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">为什么停</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">因为我到了一个如果再往前走就必须做某种决定的地方，而我没有准备好做那个决定。</div>
+    </div>
+    <div class="wc-time">2024年11月17日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你还在调查吗</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">是的</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你联系到了方正涛？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">你怎么知道这个名字</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">我说了，我查过。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">他能告诉你1999年的事，但他不知道现在的情况。他出去太久了。</div>
+    </div>
+    <div class="wc-time">2024年12月4日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你去档案馆了？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">是的。你监视我的行踪？</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">没有。但梁永光的人在看你的博客。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你的博客后台记录了所有来源IP，我猜你没有去看过。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我看过。有个成都的IP持续访问</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">那就是他们。</div>
+    </div>
+    <div class="wc-time">2024年12月10日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你现在进展到哪了</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">有了大致位置，在成都双流区，但还不够具体</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">龙泉村东一组。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">红色铁门，门口一棵枯了的银杏树，树干上有字。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">树干上有什么字</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">清。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">他们在那里住了十几年了，最初来的时候，树还活着，有人在上面刻了那个字。后来树死了，字还在。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">你怎么知道这些细节</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">因为我去过。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">你去过里面？</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">待了一段时间。我是2021年离开的。</div>
+    </div>
+    <div class="wc-time">2024年12月13日</div>
+    <div class="wc-row sent"><div class="bubble">你能告诉我更多吗。里面是什么情况</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">梁永光把他父亲的那套东西重新组织了一遍。没有末日论了，那部分他去掉了。但其他的留着——集体生活，不对外，所有人的财产归公，每周的礼拜和冥想。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">他非常聪明。他让里面的人觉得是自愿的，是有意义的。外面的人没有办法指控他什么，因为那些人不愿意说话。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">那1999年失踪的那17个人在里面吗</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">部分。有些人2000年代就离开了，各自散了。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">现在里面大概三十人，不全是当年的人，有些是后来加入的。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你不要去。</div>
+    </div>
+    <div class="wc-time">2024年12月14日</div>
+    <div class="wc-row sent"><div class="bubble">我买了明天早上去成都的机票</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你不要去。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我只是去外面看看，不进去</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">他们已经知道你的名字，知道你长什么样。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">梁永光让里面的人监视来监视的人。"外面看看"这件事他们会知道。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">那我能怎么办。就什么都不做吗</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">你把你有的东西给警察，然后你停下来。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">警察不会因为一个合法营业的合作社就介入的</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">那就给媒体。</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">🔲</div>
+      <div class="bubble">但不要自己去。</div>
+    </div>
+    <div class="wc-retract">对方撤回了一条消息</div>
+    <div class="wc-row sent"><div class="bubble">你撤回了什么</div></div>
+    <div class="wc-time">消息在此中断</div>
+    <div style="height:20px;"></div>
+  </div>
+  <div class="wc-footer">
+    <div class="wc-footer-input">发消息</div>
+  </div>
+  <a class="wc-back-btn" href="../p/last.html">← 返回文章</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('c-z');</script>
+</body>
+</html>

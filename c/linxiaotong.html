@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>与林晓彤的对话 — 深夜档案室</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+body{background:#EDEDED;font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+.wc-wrap{max-width:540px;margin:0 auto;padding:0;min-height:100vh;display:flex;flex-direction:column;}
+.wc-topbar{background:#2A2A2A;color:#EEE;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
+.wc-back{font-size:22px;cursor:pointer;color:#AAA;line-height:1;}
+.wc-back:hover{color:#FFF;}
+.wc-avatar{width:36px;height:36px;border-radius:6px;background:#4A4A4A;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.wc-title{font-size:16px;font-weight:500;}
+.wc-sub{font-size:11px;color:#888;margin-top:2px;}
+.chat-body{flex:1;padding:14px 12px;background:#EDEDED;display:flex;flex-direction:column;gap:16px;}
+.msg-row{display:flex;gap:10px;align-items:flex-start;max-width:100%;}
+.msg-row.self{flex-direction:row-reverse;}
+.msg-avatar{width:36px;height:36px;border-radius:6px;background:#3A7A3A;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.msg-avatar.self-av{background:#3A7D44;}
+.msg-bubble{max-width:68%;background:#FFF;border-radius:8px;padding:10px 12px;font-size:14px;color:#333;line-height:1.7;box-shadow:0 1px 4px #0001;position:relative;}
+.msg-row.self .msg-bubble{background:#95EC69;border-radius:8px;}
+.msg-bubble::after{content:'';position:absolute;top:10px;left:-6px;border:6px solid transparent;border-right-color:#FFF;border-left:none;}
+.msg-row.self .msg-bubble::after{left:auto;right:-6px;border-right:none;border-left-color:#95EC69;}
+.msg-time{font-size:10px;color:#AAAAAA;text-align:center;margin:8px 0;}
+.day-divider{text-align:center;font-size:11px;color:#AAA;margin:4px 0;background:#EDEDED;position:relative;}
+.day-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#DDD;}
+.day-divider span{background:#EDEDED;padding:0 12px;position:relative;}
+/* 已读、时间戳 */
+.msg-meta{font-size:10px;color:#AAA;margin-top:3px;text-align:right;}
+/* 陈苒删除的消息 */
+.msg-deleted{font-size:13px;color:#AAAAAA;font-style:italic;background:#F0F0F0!important;}
+/* 异常消息 */
+.msg-horror{background:#FFF0F0!important;border:1px solid #F0C0C0;}
+.msg-horror.self{background:#FFECEC!important;}
+/* 提示框 */
+.chat-notice{background:#F5F5F5;border-radius:6px;padding:8px 12px;font-size:12px;color:#999;text-align:center;margin:4px 0;}
+/* 底部注释 */
+.chat-footer{background:#E8E8E8;border-top:1px solid #D5D5D5;padding:12px 16px;font-size:12px;color:#888;text-align:center;}
+/* 证据标记 */
+.clue-notice{background:#FFFBE0;border:1px solid #E0D080;border-radius:6px;padding:10px 14px;margin:4px 12px;font-size:12px;color:#7A6A20;cursor:pointer;text-align:center;}
+.clue-notice:hover{background:#FFF5C0;}
+/* 陈苒发的音频消息 -->
+.audio-msg{display:flex;align-items:center;gap:10px;padding:8px 12px;}
+.audio-wave{flex:1;height:24px;background:repeating-linear-gradient(90deg,#3A7D44 0,#3A7D44 2px,transparent 2px,transparent 6px);opacity:0.4;border-radius:2px;}
+/* 最后的消息 - 恐怖 */
+.horror-final{
+  background:#1A0000;color:#CC2020;font-family:'Courier New',monospace;font-size:14px;
+  border-radius:8px;padding:12px 14px;letter-spacing:1px;
+  box-shadow:0 0 12px #500;
+}
+</style>
+</head>
+<body>
+<div class="wc-wrap">
+  <div class="wc-topbar">
+    <div class="wc-back" onclick="history.back()">‹</div>
+    <div class="wc-avatar">🌙</div>
+    <div>
+      <div class="wc-title">林晓彤</div>
+      <div class="wc-sub">上次在线：2024年12月22日 · 最后见面：大学毕业前</div>
+    </div>
+  </div>
+
+  <div class="chat-body">
+    <div class="chat-notice">以下为林晓彤向记者提供的对话记录<br>（陈苒失踪后，林晓彤保存了所有消息截图）</div>
+
+    <div class="day-divider"><span>2024年11月15日</span></div>
+
+    <div class="msg-time">09:22</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤彤，你还记得我当时在旧书市场买到那本书吗，就是那本写四川民俗的，里面有一篇写到了一个失踪教派。我写文章去了。</div><div class="msg-meta">已读 09:24</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">记得记得！就你买那本破旧书花了八十块钱那个？你之前说过要写，结果拖了大半年哈哈哈</div><div class="msg-meta">09:26</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">嗯，拖是拖，但现在有新进展了。我找到了一个当年从里面跑出来的人，他愿意见我聊</div><div class="msg-meta">已读 09:28</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">等等认真的？你要去采访他？安全吗……</div><div class="msg-meta">09:29</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">安全的，在咖啡馆见面。这件事都过去二十多年了，他现在是保险公司的客户经理，正常人。</div><div class="msg-meta">已读 09:31</div></div>
+    </div>
+
+    <div class="day-divider"><span>2024年11月26日</span></div>
+
+    <div class="msg-time">21:14</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我今天见了那个方叔。<br>见面之前我觉得可能没什么，就是个普通的采访，结果……比我预期的奇怪很多。<br>他说那年他们的仪式要喝血。</div><div class="msg-meta">已读 21:16</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">!!!<br>喝血？？？？</div><div class="msg-meta">21:17</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">对。把血混在碗里，每个人喝一口。"血的圣约"。他说他就是在那一刻反应过来自己不信这些，然后跑了。</div><div class="msg-meta">已读 21:19</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">他走的时候说了一句话——你要小心梁永光。他说梁德福是真信徒，但梁永光是在用这件事做别的什么。这个人比信徒危险。<br><br>这句话我一直在想。</div><div class="msg-meta">已读 21:22</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒……你小心点。这些人听起来不正常，你不要单独去见任何人了。</div><div class="msg-meta">21:23</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">我知道我知道。不过我调查到现在，感觉梁永光可能不在四川了。他现在在成都双流区开了个什么农业合作社。</div><div class="msg-meta">已读 21:26</div></div>
+    </div>
+
+    <div class="day-divider"><span>2024年12月8日</span></div>
+
+    <div class="msg-time">23:41</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我刚从图书馆回来。我发现了一个东西。</div><div class="msg-meta">已读 23:42</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">清泉大学1999年的校园BBS里有一个帖子，一个学生说他暑假去了那个院子，透过铁门的缝隙，他看见了白光。他拍了一张照片。<br>两个白色的眼睛站在光里面。</div><div class="msg-meta">已读 23:44</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">还有一个社会学系的教授，叫徐明远，在帖子里持续跟踪这件事一年多，最后一条帖子发于2000年8月31日凌晨三点，说他"开始理解那些人为什么愿意消失了"。然后他就消失了。</div><div class="msg-meta">已读 23:48</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">等等，那个教授也失踪了？？？</div><div class="msg-meta">23:49</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">嗯。他的学术页面被删了，办公室被清空了。系里说他请了长期病假。<br>他在帖子里说，那个白光"不是梁德福发明的"——梁德福只是第一个知道怎么让别人也感知到它的人。<br>它本身，比梁德福更早就在了。</div><div class="msg-meta">已读 23:53</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒你这是在写什么啊……<br>那个"它"是什么？宗教象征？心理暗示？</div><div class="msg-meta">23:55</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">我不知道。<br>但我看BBS的时候有一刻，我觉得我好像感觉到……什么东西。不是幻觉，就是一种感觉，像是有什么东西在等我注意到它。<br>然后那种感觉就消失了。<br><br>可能是太晚了太累了。</div><div class="msg-meta">已读 00:01</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">快去睡觉！！！！</div><div class="msg-meta">00:01</div></div>
+    </div>
+
+    <div class="day-divider"><span>2024年12月14日</span></div>
+
+    <div class="msg-time">15:33</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我有一些话想先告诉你，以防万一。<br>我博客的草稿箱里有一份整理好的文件，包含了我目前所有的调查资料。<br>密码是：陈苒出生年份+方叔的真实姓名</div><div class="msg-meta">已读 15:40</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">如果我三天没有回复你的消息，就去看一下。</div><div class="msg-meta">已读 15:40</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒你说什么啊，你让我有点担心……<br>你不会真的要去成都找那些人吧？</div><div class="msg-meta">15:45</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">不会不会。我只是做个记录，调查嘛总要留备份。<br>放心，我很谨慎的。</div><div class="msg-meta">已读 15:47</div></div>
+    </div>
+
+    <div class="day-divider"><span>2024年12月15日</span></div>
+
+    <div class="msg-time">10:22</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我找到梁永光了。他的合作社在成都，网站在线。我注册了一个访客账号……<br>那个网站上有一个"会员专区"，需要密码才能进去。</div><div class="msg-meta">已读 10:25</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">有个校园BBS里的损坏数据里面藏着摩斯密码。我解出来了。里面说的是 MEMBERS ONLY。<br><br>密码是 membersonly。</div><div class="msg-meta">已读 10:28</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我进去了。里面有内部论坛。<br>里面的内容……</div><div class="msg-meta">已读 10:31</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">里面有人在讨论"那个体验"，和白光会的描述一模一样。<br>梁永光在里面发帖说他们在"准备"什么，但没说准备什么。<br>有一个成员帖子说她想离开，后来梁永光说她"已经被安置好了"。<br><br>彤，我需要再查一些东西。我等下给你说。</div><div class="msg-meta">已读 10:45</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒你别进去那个网站了，很危险！！你不要去成都！</div><div class="msg-meta">10:46</div></div>
+    </div>
+
+    <div class="day-divider"><span>2024年12月15日 傍晚</span></div>
+
+    <div class="msg-time">18:09</div>
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">彤，我知道你担心。但我想，如果我不去确认，我会一直不安心的。<br>我只是去看一眼那个地方，不进门，不接触任何人。<br>拍几张照片就回来。</div><div class="msg-meta">已读 18:14</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">你不能去！！你那个方叔说那个梁永光很危险！！<br>你不是说你不去的吗！</div><div class="msg-meta">18:15</div></div>
+    </div>
+
+    <div class="msg-row self">
+      <div class="msg-avatar self-av">苒</div>
+      <div><div class="msg-bubble">可以了不用了。<br>我要见他们了。</div><div class="msg-meta">已读 18:17</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒？？？<br>苒等等你是什么意思？！</div><div class="msg-meta">18:17</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">苒！！！</div><div class="msg-meta">18:20</div></div>
+    </div>
+
+    <div class="msg-row">
+      <div class="msg-avatar">🌸</div>
+      <div><div class="msg-bubble">接电话！！！</div><div class="msg-meta">18:22</div></div>
+    </div>
+
+    <div class="msg-time" style="margin-top:12px;">↓ 陈苒未回复</div>
+
+    <!-- 7天后 -->
+    <div class="day-divider"><span>2024年12月22日（7天后）</span></div>
+
+    <div class="msg-time">03:11</div>
+    <div class="msg-row">
+      <div class="msg-avatar" style="background:#1A0A0A;">苒</div>
+      <div>
+        <div class="msg-bubble horror-final" id="final-horror-msg" style="opacity:0;transition:opacity 0.8s;">
+          你在看我
+        </div>
+        <div class="msg-meta" style="color:#800;font-size:10px;">来自陈苒的号码 · 03:11</div>
+      </div>
+    </div>
+
+    <div class="chat-notice" style="background:#FFF0F0;color:#A02020;border-color:#F0B0B0;margin-top:8px;">
+      林晓彤在当天上午报了警。<br>
+      警方无法定位陈苒的位置——她的手机最后信号出现在成都双流区，2024年12月15日下午3点22分。
+    </div>
+
+    <!-- 线索提示 -->
+    <div class="clue-notice" onclick="findClue('c06');this.style.background='#F0FFE0';this.textContent='✓ 已记录：陈苒的最后消息（线索已添加到笔记本）';" id="clue-lxt">
+      📌 记录关键线索：陈苒在消失前曾提到博客草稿密码<br>
+      <span style="font-size:11px;color:#8A7020;">（提示：密码 = 陈苒出生年份 + 方叔真实姓名）</span>
+    </div>
+
+  </div>
+
+  <div class="chat-footer">
+    此对话记录由林晓彤于2024年12月23日向调查者提供<br>
+    陈苒目前状态：下落不明
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('c-linxiaotong');
+
+// 最后一条消息延迟显示
+setTimeout(() => {
+  const msg = document.getElementById('final-horror-msg');
+  if (msg) {
+    msg.style.opacity = '1';
+    loseSan(5, '陈苒最后的消息');
+    // 短暂闪烁效果
+    setTimeout(() => nightmareFlash(2), 1000);
+  }
+}, 2500);
+
+// 草稿密码提示
+document.getElementById('clue-lxt') && document.getElementById('clue-lxt').addEventListener('click', function() {
+  if (!hasClue('c06')) {
+    // c06 is claimed in qingyuan.html normally, but we allow claiming it here too
+  }
+});
+</script>
+</body>
+</html>

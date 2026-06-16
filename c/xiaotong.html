@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>微信 · 林晓彤</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+.phone{width:375px;background:#EDEDED;min-height:680px;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px #0006;display:flex;flex-direction:column;position:relative;}
+.status-bar{background:#EBE9E7;padding:12px 20px 4px;display:flex;justify-content:space-between;font-size:13px;color:#333;}
+.wc-header{background:#EBE9E7;padding:8px 15px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D5D5D5;}
+.wc-back{color:#576B95;font-size:24px;cursor:pointer;text-decoration:none;line-height:1;}
+.wc-header-center{flex:1;text-align:center;}
+.wc-header-name{font-size:17px;font-weight:500;color:#111;}
+.wc-header-more{color:#576B95;font-size:22px;}
+.wc-msgs{flex:1;padding:10px 12px;overflow-y:auto;max-height:500px;}
+.wc-time{text-align:center;font-size:11px;color:#B0B0B0;margin:12px 0;user-select:none;}
+.wc-row{display:flex;margin:5px 0;align-items:flex-end;gap:8px;}
+.wc-row.sent{flex-direction:row-reverse;}
+.wc-avatar{width:38px;height:38px;border-radius:6px;background:#D0D0D0;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.bubble{padding:9px 13px;border-radius:6px;max-width:220px;font-size:14px;line-height:1.55;word-break:break-all;position:relative;}
+.recv .bubble{background:#fff;border-radius:0 6px 6px 6px;}
+.recv .bubble::before{content:'';position:absolute;left:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-right-color:#fff;border-left-width:0;}
+.sent .bubble{background:#95EC69;border-radius:6px 0 6px 6px;}
+.sent .bubble::after{content:'';position:absolute;right:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-left-color:#95EC69;border-right-width:0;}
+.wc-read{font-size:10px;color:#B0B0B0;align-self:flex-end;padding-bottom:3px;}
+.wc-retract{text-align:center;font-size:12px;color:#ADADAD;margin:6px 0;}
+.wc-footer{background:#EBE9E7;padding:8px 12px;display:flex;gap:10px;align-items:center;border-top:1px solid #D5D5D5;}
+.wc-footer-input{flex:1;background:#fff;border-radius:18px;padding:6px 14px;font-size:14px;color:#AAA;min-height:34px;}
+.wc-back-btn{display:block;text-align:center;padding:12px;background:#EBE9E7;border-top:1px solid #D5D5D5;color:#576B95;font-size:14px;cursor:pointer;text-decoration:none;}
+.wc-back-btn:hover{background:#DDD;}
+/* 消息未读提示 */
+.post-disappear{background:#FFE;padding:10px 14px;text-align:center;font-size:12px;color:#886;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>09:41</span><span>📶 🔋</span></div>
+  <div class="wc-header">
+    <a class="wc-back" href="../p/last.html">‹</a>
+    <div class="wc-header-center"><div class="wc-header-name">林晓彤</div></div>
+    <div class="wc-header-more">···</div>
+  </div>
+  <div class="wc-msgs">
+    <div class="wc-time">2024年12月10日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒！你还活着吗，三天没回我消息了</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你在忙什么呢</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">在写东西，忙死了，抱歉啊</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">还是那个白光会的事？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">嗯。找到了一个曾经的成员，上周去成都见了他</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你一个人去的成都？！为什么不叫我</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">临时定的，而且就是去见面聊天，又不是去做什么危险的事</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">那人说了什么</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">说了很多。那个仪式比我想象的要更……实质性。不只是精神上的东西</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">什么意思实质性</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">他们当时要做血的仪式。他跑掉了所以没做，但其他人……他不知道</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">血的仪式是什么意思</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">就是，划破皮肤，混血，喝掉。他说不是大伤，就是一个仪式性的东西</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">天啊苒苒</div>
+    </div>
+    <div class="wc-time">2024年12月12日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你今天有没有想过这件事其实你可以不管的</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">想过</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">那你为什么还在查</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">因为有十七个人消失了二十五年，除了你我没有人还记得他们</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">……</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你最近睡得好吗</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">还好。有时候会在凌晨两三点突然清醒，但这不是第一次了</div></div>
+    <div class="wc-time">2024年12月14日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒你在哪儿</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">家里。在收拾东西</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">要出门？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">明天去成都。六点二十的飞机</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">为什么？！又去见那个方叔？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">不是。我找到地址了。我想去亲眼看看那个地方</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">什么地址</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">他们现在待的地方。成都双流区一个合作社</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你不是说不进去的吗</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">对，我不进去。就在外面拍几张照片，确认一下</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒我说真的 我有点担心你</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你最近睡得少，一个人去，什么事都没有告诉我</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">现在告诉你了啊</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">地址是哪里</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">双流区龙泉村。合作社叫"清源"，我博客上有梁永光的工商登记信息，你要的话去看</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">好</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你到了之后必须给我发消息</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">好</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">上飞机之前也发消息</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">好的好的😅</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">我是认真的啊</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我知道。晚安，明天见</div></div>
+    <div class="wc-time">2024年12月15日 06:23</div>
+    <div class="wc-row sent"><div class="bubble">上飞机了，安全</div></div>
+    <div class="wc-read" style="text-align:right;padding-right:52px;padding-bottom:4px;font-size:10px;color:#B0B0B0;">已送达</div>
+    <div class="wc-time">2024年12月15日 10:05</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒到了吗</div>
+    </div>
+    <div class="wc-time">2024年12月15日 14:32</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒？</div>
+    </div>
+    <div class="wc-time">2024年12月15日 19:47</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">你还好吗 回我一下</div>
+    </div>
+    <div class="wc-time">2024年12月16日 08:14</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒我已经打了你电话很多次了，关机还是不接我不知道，我很担心你，你看到这条消息请马上回我</div>
+    </div>
+    <div class="wc-time">2024年12月16日 23:01</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👩</div>
+      <div class="bubble">苒苒我今天去了你家，你妈妈说你出差，但你妈妈联系不上你。我已经去派出所了，他们说要满48小时才能立案。我在等。你看到这条消息，不管在哪里，请告诉我你还好</div>
+    </div>
+    <div class="wc-time">消息到此为止</div>
+    <div style="height:20px;"></div>
+  </div>
+  <div class="wc-footer">
+    <div class="wc-footer-input">发消息</div>
+  </div>
+  <a class="wc-back-btn" href="../p/last.html">← 返回文章</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('c-xiaotong');</script>
+</body>
+</html>

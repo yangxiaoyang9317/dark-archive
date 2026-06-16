@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>网易邮箱 · 陈苒的收件箱</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#E8ECF0;font-family:'Microsoft YaHei','PingFang SC',sans-serif;}
+/* 邮件头部 */
+.mail-header{background:#C0392B;padding:0;height:52px;display:flex;align-items:center;padding:0 24px;}
+.mail-logo{font-size:20px;color:#fff;font-weight:700;letter-spacing:1px;}
+.mail-user{margin-left:auto;font-size:13px;color:#fff;opacity:.85;}
+/* 主布局 */
+.mail-layout{display:flex;min-height:calc(100vh - 52px);}
+/* 左侧菜单 */
+.mail-sidebar{width:180px;background:#fff;padding:16px 0;border-right:1px solid #E0E0E0;flex-shrink:0;}
+.mail-compose{background:#C0392B;color:#fff;font-size:14px;padding:9px 0;text-align:center;margin:0 16px 16px;border-radius:3px;cursor:pointer;}
+.mail-folder{padding:9px 20px;font-size:13px;color:#555;cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+.mail-folder:hover{background:#F5F5F5;}
+.mail-folder.active{background:#FFF0EE;color:#C0392B;font-weight:600;}
+.mail-folder .count{background:#C0392B;color:#fff;font-size:11px;border-radius:9px;padding:1px 7px;}
+/* 邮件列表 */
+.mail-list{width:300px;background:#F8F8F8;border-right:1px solid #E0E0E0;flex-shrink:0;}
+.mail-list-header{padding:14px 16px;font-size:13px;color:#999;border-bottom:1px solid #E8E8E8;background:#fff;}
+.mail-item{padding:12px 16px;border-bottom:1px solid #EAEAEA;cursor:pointer;background:#fff;}
+.mail-item:hover{background:#FFF5F5;}
+.mail-item.active{background:#FFF0EE;border-left:3px solid #C0392B;}
+.mail-item.unread .mail-item-subject{font-weight:700;color:#1A1A1A;}
+.mail-item-from{font-size:12px;color:#888;margin-bottom:3px;}
+.mail-item-subject{font-size:13px;color:#333;margin-bottom:4px;}
+.mail-item-preview{font-size:12px;color:#AAA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mail-item-meta{display:flex;justify-content:space-between;align-items:center;}
+.mail-item-time{font-size:11px;color:#BBB;}
+/* 邮件详情 */
+.mail-detail{flex:1;background:#fff;display:flex;flex-direction:column;}
+.mail-detail-header{padding:24px 32px 20px;border-bottom:1px solid #EEE;}
+.mail-detail-subject{font-size:20px;color:#1A1A1A;font-weight:400;margin-bottom:14px;}
+.mail-detail-meta{font-size:13px;color:#888;line-height:2;}
+.mail-detail-meta span{color:#333;font-weight:500;}
+.mail-detail-body{padding:28px 32px;font-size:14px;line-height:2;color:#333;flex:1;}
+.mail-detail-body p{margin-bottom:16px;}
+/* 可疑时间戳高亮 */
+.mail-timestamp-anomaly{background:#FFF8E0;border:1px solid #F0C040;padding:10px 14px;margin:16px 0;border-radius:3px;font-size:13px;cursor:pointer;color:#666;}
+.mail-timestamp-anomaly:hover{background:#FFF0C0;}
+.mail-timestamp-anomaly .label{font-size:11px;color:#C0A030;margin-bottom:4px;font-weight:600;}
+/* 回复无法发出 */
+.mail-footer-bar{padding:16px 32px;border-top:1px solid #EEE;display:flex;gap:10px;}
+.mail-action-btn{background:#C0392B;color:#fff;border:none;padding:8px 20px;font-size:13px;cursor:pointer;border-radius:2px;}
+.mail-action-btn.ghost{background:#fff;color:#888;border:1px solid #CCC;}
+/* 弹出提示 */
+#reply-notice{display:none;background:#FFF0EE;border:1px solid #E08070;padding:12px 16px;font-size:13px;color:#A03020;border-radius:3px;margin:8px 32px;}
+/* 侧边备注 */
+.mail-detail-body .ann{font-size:12px;color:#C0392B;background:#FFF5F5;border-left:3px solid #C0392B;padding:8px 12px;margin:12px 0;}
+</style>
+</head>
+<body>
+<div class="mail-header">
+  <div class="mail-logo">163邮箱</div>
+  <div class="mail-user">chen_ran_2024@163.com ▾</div>
+</div>
+
+<div class="mail-layout">
+  <!-- 左侧菜单 -->
+  <div class="mail-sidebar">
+    <div class="mail-compose">+ 写信</div>
+    <div class="mail-folder active">收件箱 <span class="count">1</span></div>
+    <div class="mail-folder">已发送</div>
+    <div class="mail-folder">草稿箱 <span class="count">2</span></div>
+    <div class="mail-folder">垃圾邮件</div>
+    <div class="mail-folder" style="margin-top:auto;color:#CCC;padding-top:30px;">⚙ 设置</div>
+  </div>
+
+  <!-- 邮件列表 -->
+  <div class="mail-list">
+    <div class="mail-list-header">收件箱 · 1封未读</div>
+    <!-- 陌生邮件 -->
+    <div class="mail-item unread active">
+      <div class="mail-item-from">no-reply@qingyuan-sc.org</div>
+      <div class="mail-item-subject">关于您的调查——我们知道</div>
+      <div class="mail-item-preview">您好。我们知道您在写那篇文章。我们也知道您的名字、您的脸、您的…</div>
+      <div class="mail-item-meta">
+        <span class="mail-item-time">11月15日 02:17</span>
+        <span style="background:#C0392B;color:#fff;font-size:10px;padding:1px 5px;border-radius:2px;">未读</span>
+      </div>
+    </div>
+    <!-- 订阅推广 -->
+    <div class="mail-item" onclick="alert('[推广邮件 · 无关内容]')">
+      <div class="mail-item-from">service@jd.com</div>
+      <div class="mail-item-subject">您的订单已发货</div>
+      <div class="mail-item-meta"><span class="mail-item-time">11月14日</span></div>
+    </div>
+    <div class="mail-item" onclick="alert('[系统邮件 · 无关内容]')">
+      <div class="mail-item-from">notice@163.com</div>
+      <div class="mail-item-subject">您的账户已成功登录</div>
+      <div class="mail-item-meta"><span class="mail-item-time">11月13日</span></div>
+    </div>
+  </div>
+
+  <!-- 邮件详情 -->
+  <div class="mail-detail">
+    <div class="mail-detail-header">
+      <div class="mail-detail-subject">关于您的调查——我们知道</div>
+      <div class="mail-detail-meta">
+        <b>发件人：</b><span>no-reply@qingyuan-sc.org</span><br>
+        <b>收件人：</b><span>chen_ran_2024@163.com</span><br>
+        <!-- C08触点2：时间异常 -->
+        <div class="mail-timestamp-anomaly" onclick="findClue('c08_email')">
+          <div class="label">⚠ 时间异常（点击记录线索）</div>
+          <b>发送时间：2024年11月15日 02:17:43</b><br>
+          注意：陈苒的博文首次提到白光会是在2024年11月15日<strong>下午14:30</strong>发布的。<br>
+          此邮件发送于博文发布前<strong>约12小时</strong>——对方如何提前知道？
+        </div>
+        <b>发件IP归属：</b><span>四川省成都市双流区 · 电信宽带</span>
+      </div>
+    </div>
+    <div class="mail-detail-body">
+      <p>陈苒，</p>
+      <p>您好。</p>
+      <p>我们知道您正在写关于1999年那件事的文章。</p>
+      <p>我们也知道您的名字。您的脸。您的工作单位，您的手机号码，以及您每天晚上几点关灯睡觉。</p>
+      <p>这不是威胁。这只是一个提醒：<strong>世界上有些事情，不是每个人都适合去触碰的。</strong></p>
+      <p>您的调查里有一些错误。如果您想要更准确的信息，我们可以面对面聊。</p>
+      <p>成都是个好地方，冬天也不太冷。</p>
+      <p style="margin-top:24px;color:#888;">
+        — 清源
+      </p>
+      <div class="ann">
+        ※ 陈苒在博客中提到，收到这封邮件后她感到"手在抖，但没有停止调查"。<br>她没有回复这封邮件。两天后，她又收到了来自Z的第一条微信消息。
+      </div>
+      <p style="font-size:12px;color:#CCC;margin-top:30px;">
+        [此邮件由系统自动发送，回复将被忽略]<br>
+        qingyuan-sc.org · 2024
+      </p>
+    </div>
+    <div id="reply-notice">
+      ⚠ 回复发送失败：对方邮件地址不接受来信。
+    </div>
+    <div class="mail-footer-bar">
+      <button class="mail-action-btn" onclick="document.getElementById('reply-notice').style.display='block';setTimeout(()=>document.getElementById('reply-notice').style.display='none',4000)">回复</button>
+      <button class="mail-action-btn ghost" onclick="history.back()">← 返回</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('d-email');
+// c08_email 是补充线索，用同一c08 id
+function findClue_email(){ findClue('c08'); }
+// 覆盖 findClue 针对 c08_email
+const _orig = window.findClue;
+window.findClue = function(id){
+  if(id === 'c08_email') _orig('c08');
+  else _orig(id);
+};
+</script>
+</body>
+</html>

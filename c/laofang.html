@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>微信 · 方叔</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#2a2a2a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+.phone{width:375px;background:#EDEDED;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px #0008;display:flex;flex-direction:column;}
+.status-bar{background:#EBE9E7;padding:12px 20px 4px;display:flex;justify-content:space-between;font-size:13px;color:#333;}
+.wc-header{background:#EBE9E7;padding:8px 15px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D5D5D5;}
+.wc-back{color:#576B95;font-size:24px;cursor:pointer;text-decoration:none;line-height:1;}
+.wc-header-center{flex:1;text-align:center;}
+.wc-header-name{font-size:17px;font-weight:500;color:#111;}
+.wc-msgs{flex:1;padding:10px 12px;overflow-y:auto;max-height:530px;}
+.wc-time{text-align:center;font-size:11px;color:#B0B0B0;margin:12px 0;}
+.wc-row{display:flex;margin:5px 0;align-items:flex-end;gap:8px;}
+.wc-row.sent{flex-direction:row-reverse;}
+.wc-avatar{width:38px;height:38px;border-radius:6px;background:#D5C5A0;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.bubble{padding:9px 13px;border-radius:6px;max-width:220px;font-size:14px;line-height:1.55;word-break:break-all;position:relative;}
+.recv .bubble{background:#fff;border-radius:0 6px 6px 6px;}
+.recv .bubble::before{content:'';position:absolute;left:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-right-color:#fff;border-left-width:0;}
+.sent .bubble{background:#95EC69;border-radius:6px 0 6px 6px;}
+.sent .bubble::after{content:'';position:absolute;right:-5px;top:12px;width:0;height:0;border:5px solid transparent;border-left-color:#95EC69;border-right-width:0;}
+.wc-footer{background:#EBE9E7;padding:8px 12px;display:flex;gap:10px;align-items:center;border-top:1px solid #D5D5D5;}
+.wc-footer-input{flex:1;background:#fff;border-radius:18px;padding:6px 14px;font-size:14px;color:#AAA;min-height:34px;}
+.wc-back-btn{display:block;text-align:center;padding:12px;background:#EBE9E7;border-top:1px solid #D5D5D5;color:#576B95;font-size:14px;cursor:pointer;text-decoration:none;}
+.key-msg{border:1px solid #F0D080;background:#FFFCE0;border-radius:4px;padding:5px 8px;margin:2px 0;font-size:12px;color:#886;cursor:pointer;}
+.key-msg:hover{background:#FFF5C0;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>09:41</span><span>📶 🔋</span></div>
+  <div class="wc-header">
+    <a class="wc-back" href="../p/last.html">‹</a>
+    <div class="wc-header-center"><div class="wc-header-name">方叔</div></div>
+    <div style="color:#576B95;font-size:22px;">···</div>
+  </div>
+  <div class="wc-msgs">
+    <div class="wc-time">2024年11月18日 · 见面后</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">今天聊了很多，你整理成文章的话，希望你能保护我的身份</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">当然，我不会用你的名字，你放心</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">好。如果还有问题可以发消息，但我只能回复我知道的</div>
+    </div>
+    <div class="wc-time">2024年11月22日</div>
+    <div class="wc-row sent"><div class="bubble">方叔我想问一下，梁德福的身体当时怎么样，他有没有什么基础病</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">他当时应该有心脏问题，我们聚会的时候他有时候会拍胸口，喘不上来气。但他从来不说，说"神会照顾他"</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">那仪式当晚他的状态如何，你跑掉了，有没有听到什么</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">我走的时候他们还没开始，我不知道后来发生了什么。你是从哪里找到那些人的线索的？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">还在找。梁永光的工商信息在双流区有个合作社</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">梁永光…</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">我当时就觉得他和他父亲不一样。梁先知是真的信，但永光从来不像个信徒，他更像是一个……管理者</div>
+    </div>
+    <div class="wc-time">2024年12月2日</div>
+    <div class="wc-row sent"><div class="bubble">方叔，警方当时找到了两个人，一个是你，另一个你知道是谁吗</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">我猜是吴明珍。她是里面年纪最小的，当时才19岁。仪式过后不久，她一个人跑了，被家人找到了</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">但她不愿意说那晚发生了什么。她家人跟我说过，她到现在偶尔还会做噩梦</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">仪式到底发生了什么，你知道吗</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">我是后来从吴明珍那里知道的一点。她只说了一句话就哭了，说不下去了</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">她说，仪式进行到一半，梁先知倒下了，然后一切都乱了</div>
+    </div>
+    <div class="wc-time">2024年12月8日</div>
+    <div class="wc-row sent"><div class="bubble">方叔我觉得梁德福当晚可能死了</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">……我也这么想过</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">如果梁先知当晚死了，梁永光就是唯一一个知道真相同时又不在现场的人。他可以用任何方式解释那件事</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">对。他可以告诉剩下的人"仪式成功了，先知已经升天"，然后他接管所有人</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">如果是这样，那些人留下来，不是因为他们信梁永光，是因为他们没有别的选择。他们参与了那晚的事，他们怎么回家？怎么解释自己在哪里？</div>
+    </div>
+    <div class="wc-time">2024年12月13日</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">苒，你在找什么，找到什么了？</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我找到了地址，明天去成都</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">不要去。</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我只是去看看，不进去</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">苒，我认真的</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble" style="background:#FFF0F0;border:1px solid #FFA0A0;">千万不要让梁永光见到你的脸。</div>
+    </div>
+    <div class="key-msg" onclick="findClue('c09')">⚠ 关键信息：方叔说"千万不要让梁永光见到你的脸"——为什么？（点击记录此线索）</div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">他只要见过一个人，那个人就走不掉了。我说不清楚怎么回事，就是那种感觉</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">他父亲是真的信，所以他父亲的那些话有力量。永光不信，但他知道怎么用那些话</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我会小心的，我答应你</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">你知道你在调查这件事让我想起什么吗</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">什么</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">2019年也有个人在查这件事。网上发了帖子，然后账号没了，帖子也没了。人我不知道去了哪里</div>
+    </div>
+    <div class="wc-row sent"><div class="bubble">我知道那个帖子，有缓存</div></div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">去看看那个帖子。他写的比你查到的详细，他去了那里</div>
+    </div>
+    <div class="wc-row recv">
+      <div class="wc-avatar">👴</div>
+      <div class="bubble">苒，保重</div>
+    </div>
+    <div class="wc-time">此后方叔未再回复消息</div>
+    <div style="height:20px;"></div>
+  </div>
+  <div class="wc-footer">
+    <div class="wc-footer-input">发消息</div>
+  </div>
+  <a class="wc-back-btn" href="../p/last.html">← 返回文章</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('c-laofang');</script>
+</body>
+</html>

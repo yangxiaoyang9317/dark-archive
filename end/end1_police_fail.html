@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>结局 · 石沉大海</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#050505;color:#AAA;font-family:'PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:60px 20px 100px;}
+.end-tag{font-size:11px;color:#333;letter-spacing:4px;margin-bottom:40px;border:1px solid #1A1A1A;padding:4px 16px;}
+.end-title{font-size:32px;color:#666;font-weight:300;margin-bottom:8px;text-align:center;}
+.end-subtitle{font-size:13px;color:#333;letter-spacing:2px;margin-bottom:50px;text-align:center;}
+.story{max-width:620px;font-size:14px;line-height:2.4;color:#666;}
+.story p{margin-bottom:20px;}
+.story .dim{color:#444;}
+hr{border:none;border-top:1px dashed #1A1A1A;margin:30px 0;}
+.end-quote{text-align:center;font-size:15px;color:#333;font-style:italic;margin:40px 0;line-height:2;}
+.end-nav{margin-top:50px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px;}
+.end-nav a{display:block;text-align:center;padding:12px;font-size:13px;cursor:pointer;text-decoration:none;}
+.end-nav a.restart{background:#0A0A0A;border:1px solid #222;color:#555;}
+.end-nav a.back{color:#333;}
+.hint-box{background:#0A0800;border:1px dashed #3A3010;padding:16px 20px;margin:20px 0;font-size:13px;color:#5A4A20;line-height:2;}
+</style>
+</head>
+<body>
+
+<div class="end-tag">结局 · 证据不足</div>
+<div class="end-title">石沉大海</div>
+<div class="end-subtitle">ENDING · INCOMPLETE</div>
+
+<div class="story">
+  <p>你把能找到的东西发给了警方。</p>
+  <p>但那份材料，并不完整。</p>
+  <p>两周后，你收到了一封自动回复邮件，说你的举报已经被记录，"将依程序处理"。</p>
+  <p class="dim">这之后，再没有任何消息。</p>
+  <p>案件编号 CJ-2001-8892 二十年前就已经结案，在没有充分新证据的情况下，警方没有理由重新启动调查。</p>
+  <p>陈苒的家人在第七天报了警，警方去龙泉村核查，那里的院子锁着门，没有人。据附近居民说，那些人已经搬走好几天了。</p>
+  <p class="dim">他们知道有人找来了。</p>
+
+  <hr>
+
+  <p>林晓彤一直在等消息。</p>
+  <p>直到三个月后的一天，她收到一封邮件，发件人是一个陌生地址，只有一句话：</p>
+  <p>"她很好，不要找了。"</p>
+
+  <div class="hint-box">
+    💡 提示：你收集的线索不够多，证据链不完整。<br>
+    回到调查，找到更多隐藏的线索（尤其是档案室、WeChat记录和网站源代码中的内容），再试一次。<br>
+    你需要至少 10 条线索才能说服警方。
+  </div>
+</div>
+
+<div class="end-quote">"她很好，不要找了。"<br>——一封来历不明的邮件</div>
+
+<div class="end-nav">
+  <a class="restart" onclick="location.href='../index.html'">继续调查（不重置进度）</a>
+  <a class="restart" onclick="localStorage.removeItem('dark_archive_v2');location.href='../index.html'">重新开始</a>
+  <a class="back" onclick="location.href='decision.html'">← 回到选择</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('end1-fail');</script>
+</body>
+</html>

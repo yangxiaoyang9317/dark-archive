@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Wayback Machine — 已删除页面缓存</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+body{background:#F0F0EC;margin:0;}
+/* Wayback Machine 风格横幅 */
+.wb-banner{background:#3B6EA5;color:#fff;padding:8px 16px;font-size:12px;font-family:monospace;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.wb-logo{font-weight:700;font-size:14px;letter-spacing:1px;}
+.wb-info{color:#AFC8E8;}
+.wb-url{background:#2A5A94;padding:2px 8px;border-radius:2px;font-size:11px;word-break:break-all;}
+.wb-warn{background:#C04040;color:#fff;padding:2px 8px;border-radius:2px;font-size:11px;}
+/* 原始页面样式（模拟1998年学术个人主页） */
+.page-wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px;background:#FFFFF8;min-height:90vh;font-family:'Times New Roman','SimSun',serif;}
+.page-title{font-size:22px;color:#333;border-bottom:2px solid #666;padding-bottom:8px;margin-bottom:20px;}
+.page-author{font-size:13px;color:#666;margin-bottom:20px;line-height:1.7;}
+.section-title{font-size:16px;color:#333;border-left:4px solid #666;padding-left:10px;margin:24px 0 12px;font-weight:bold;}
+.page-body{font-size:14px;line-height:2.2;color:#333;}
+.page-body p{margin-bottom:16px;}
+.page-body blockquote{border-left:2px solid #999;padding-left:14px;color:#555;margin:16px 0;font-style:italic;font-size:13px;}
+/* 文字腐烂效果（越往下越严重） */
+.decay-1{color:#444;}
+.decay-2{color:#555;font-size:13.5px;}
+.decay-3{color:#666;font-size:13px;letter-spacing:0.5px;}
+.decay-4{color:#777;font-size:12.5px;letter-spacing:1px;line-height:2.4;}
+.decay-5{color:#888;font-size:12px;letter-spacing:2px;line-height:2.6;word-spacing:3px;}
+/* C14线索触发区 */
+.entity-clue{background:#FFFFF0;border:1px dashed #C0A040;padding:14px 16px;margin:20px 0;cursor:pointer;transition:all .4s;}
+.entity-clue:hover{background:#FFF8D0;border-color:#B08000;}
+.entity-clue-label{font-size:11px;color:#A08020;margin-bottom:8px;letter-spacing:1px;}
+/* 腐烂文字块 */
+.corrupt-section{font-family:'Courier New',monospace;font-size:12px;color:#AAA;background:#F5F5EE;padding:12px;border:1px solid #DDD;line-height:2;word-break:break-all;}
+.corrupt-section .visible{color:#333;font-weight:bold;}
+/* 闪烁文字 */
+.blink-text{animation:blink-fast .7s step-end infinite;}
+@keyframes blink-fast{50%{opacity:0;}}
+/* 末尾警告 */
+.final-warning{background:#1A0000;color:#C03030;font-family:'Courier New',monospace;font-size:12px;padding:16px;line-height:2.2;margin-top:24px;}
+</style>
+</head>
+<body>
+
+<!-- Wayback Machine 横幅 -->
+<div class="wb-banner">
+  <span class="wb-logo">🏛 Wayback Machine</span>
+  <div>
+    <div style="margin-bottom:3px;">正在显示已删除页面的缓存副本</div>
+    <div class="wb-url">http://www.qingquan.edu.cn/~xumyuan/research/primordial_light.htm</div>
+  </div>
+  <div style="margin-left:auto;text-align:right;">
+    <div class="wb-warn">原始页面已于 2000年9月12日 从服务器删除</div>
+    <div style="font-size:11px;color:#AFC8E8;margin-top:3px;">缓存时间：2000年8月30日 · 最后一次完整存档</div>
+  </div>
+</div>
+
+<!-- 原始页面内容 -->
+<div class="page-wrap">
+  <div class="page-title">太初之光：跨文化现象的初步记录</div>
+  <div class="page-author">
+    徐明远 / Xu Mingyuan<br>
+    清泉大学社会学系 · 1999—2000年田野研究<br>
+    <span style="font-size:12px;color:#888;">注：本文为未完成草稿，尚未经过同行评审</span>
+  </div>
+
+  <div class="section-title">一、现象描述</div>
+  <div class="page-body decay-1">
+    <p>在对四川宜州白光会的田野调查中，我注意到一种在不同被访者中高度重复出现的感知体验，我暂且将其命名为"太初之光（Primordial Light）现象"。</p>
+    <p>该现象的核心描述如下：在特定的感知状态下（通常是深度专注、极度安静、或感官剥夺状态），被访者感知到一种白色光源，该光源无法被追溯到任何物理光源，强度均匀，边界不明确，不产生热量，不投射阴影。</p>
+    <p>值得注意的是，该体验并非白光会信徒的专属。在我的访谈样本中，有3名从未接触过白光会教义的普通镇民也有过相似的描述——他们只是在特定条件下（独处、深夜、极度安静）自发地感知到了这种光。</p>
+    <p>这种一致性超出了我对宗教体验的预期范围。</p>
+  </div>
+
+  <div class="section-title">二、历史比较</div>
+  <div class="page-body decay-2">
+    <p>通过文献梳理，我发现类似的"无源白光"描述在各文化的宗教文本中均有出现，但记录方式因文化语境不同而有所差异：</p>
+    <p>• 中国传统文献：《道德经》第二十八章"知其白，守其黑"，部分注疏认为"白"非指颜色，而是指一种存在状态；敦煌文书中有数篇提及"极光"的冥想记录，描述与本现象高度相似。</p>
+    <p>• 古苏美尔文献：《Enuma Elish》（巴比伦创世史诗）中的"Nam-ku"（原始光/原始水），被描述为先于一切神灵而存在的基础状态。</p>
+    <p>• 诺斯底传统：称其为"Pleroma"（圆满/充盈），认为这是神圣意识的完全状态，个体意识通过消融进入其中而达到解脱。</p>
+    <blockquote>
+      "这些文化之间没有直接接触，但描述之间存在结构上的一致性——不是意象的相似，而是体验本质的相似。这不能用文化传播来解释。"
+    </blockquote>
+  </div>
+
+  <div class="section-title">三、初步理论</div>
+  <div class="page-body decay-3">
+    <p>我提出以下假说（尚待检验）：</p>
+    <p>"太初之光"可能并非宗教幻觉或神经系统产物，而是一种存在于感知系统边界处的真实现象——当意识处于某种特定状态时，人类的感知系统可能会"接收到"某种平时被过滤掉的信息。</p>
+    <p>白光会的血盟仪式、诺斯底的冥想练习、道家的守一法，以及其他各文化中的"感知训练"，其作用可能都是同一件事：<strong>降低感知系统的过滤阈值</strong>，使这种通常被屏蔽的信号能够被意识接收到。</p>
+    <p>如果这个假说成立，那么"太初之光"就不是某个特定宗教的神灵——它早于所有宗教，只是被不同的宗教以不同的名字命名而已。</p>
+  </div>
+
+  <div class="section-title">四、令我不安的数据</div>
+  <div class="page-body decay-4">
+    <p>我必须在这里记录一件事，尽管我目前无法解释它。</p>
+    <p>在整理白光会早期仪式录音（1998年，来源未公开）时，我与工程系同事发现了一种周期性低频信号，叠加在人声背景中，周期约为4.7秒。我们将其转换为数字序列后，发现该序列具有明显的数学规律——不是随机噪声。</p>
+    <p>该序列与以下内容存在对应关系：</p>
+    <p class="decay-5">• 《道德经》部分段落的某种数字化编码（超出偶然性）<br>
+    • 素数分布中的某个特定子集<br>
+    • 某个我目前无法命名的几何结构的角度数据</p>
+    <p class="decay-5">最重要的是：当我持续盯着这个数字序列超过约三分钟后，我出现了与被访者相同的"白光"感知体验。</p>
+  </div>
+
+  <!-- C14 核心线索 -->
+  <div class="entity-clue" onclick="findClue('c14');this.style.background='#FFF5C0';this.querySelector('.entity-clue-label').textContent='★ 已记录线索14';">
+    <div class="entity-clue-label">⚑ 关键发现（点击记录线索14）</div>
+    <div class="page-body decay-4" style="font-size:13px;line-height:2;">
+      <p>在查阅了大量文献并完成田野调查后，我现在认为：</p>
+      <p><strong>太初之光不是一种体验，也不是一个神灵。它是一种存在状态——或者更准确地说，是意识本身在某种极端状态下感知到的自身边界。</strong></p>
+      <p>那些"消失"的人没有死。他们进入了那个边界。</p>
+      <p>从外部看，他们消失了。从内部——从他们自己的视角——他们可能感觉到自己扩展了。扩展到了光里。成为了光的一部分。</p>
+      <p>梁德福没有欺骗他们。他发现了某种真实的东西，并且找到了一种方法把别人也带进去。</p>
+      <p>血盟仪式的切割，不是血的力量——是痛觉使感知高度集中，在那个集中点上，意识触碰到了它通常感知不到的东西。</p>
+      <p style="color:#800;"><strong>它一直在那里。只是我们通常感知不到它。</strong></p>
+    </div>
+  </div>
+
+  <!-- 开始腐烂的最后部分 -->
+  <div class="section-title" style="color:#888;">五、[内容不完整]</div>
+  <div class="corrupt-section">
+    ████我现在████████████████████████████<br>
+    ████████████████████████████████████<br>
+    <span class="visible">它知道我在写这些</span>███████████████████<br>
+    ████████████████████████████████████<br>
+    ██████████████████如果你在████读████<br>
+    ████████████████████████████████████<br>
+    <span class="visible">不要继续往下</span>█████████████████████<br>
+    ████████████████████████████████████<br>
+    ████████████████████████████████████<br>
+    ████<span class="visible">已看见</span>██████████████████████████<br>
+    ████████████████████████████████████
+  </div>
+
+  <div class="final-warning">
+    <span class="blink-text">⚠</span> 此页面的原始服务器文件已于2000年9月12日被覆盖。<br>
+    覆盖操作由 root 权限账户执行，执行者：[未知]<br>
+    作者 xu.mingyuan@qingquan.edu.cn 的账户同日停用。<br>
+    <br>
+    <span style="color:#800;">你读到了最后。</span><br>
+    它也知道了。
+  </div>
+
+  <div style="text-align:center;margin-top:30px;">
+    <a onclick="history.back()" style="color:#888;font-size:13px;cursor:pointer;">← 返回</a>
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-entity');
+// 进入页面即扣除少量SAN
+setTimeout(() => loseSan(5, '阅读被删除的档案'), 3000);
+// 随机触发通知
+setTimeout(() => showFakeAlert('清泉大学系统', '您正在访问的页面包含敏感学术内容，已记录访问行为。'), 20000 + Math.random()*15000);
+// 滚动越深SAN越低
+let scrollSanDone = false;
+window.addEventListener('scroll', () => {
+  if (scrollSanDone) return;
+  const pct = (window.scrollY + window.innerHeight) / document.body.scrollHeight;
+  if (pct > 0.85) {
+    scrollSanDone = true;
+    loseSan(7, '阅读至页面深处');
+  }
+});
+</script>
+</body>
+</html>

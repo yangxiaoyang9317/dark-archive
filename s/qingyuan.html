@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>清源农业合作社 — 共生·共耕·共长</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F4F7F4;font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+/* 顶栏 */
+.qy-topbar{background:#fff;border-bottom:1px solid #E0EBE0;padding:0 40px;}
+.qy-topbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.qy-logo{display:flex;align-items:center;gap:12px;}
+.qy-logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#3A7D44,#6BAF5A);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;}
+.qy-logo-text{font-size:20px;font-weight:700;color:#2A5A30;letter-spacing:1px;}
+.qy-logo-sub{font-size:12px;color:#888;display:block;margin-top:-2px;}
+.qy-nav{display:flex;gap:0;}
+.qy-nav-item{padding:22px 20px;font-size:14px;color:#555;cursor:pointer;transition:all .2s;border-bottom:3px solid transparent;}
+.qy-nav-item:hover,.qy-nav-item.active{color:#3A7D44;border-bottom-color:#3A7D44;}
+/* 横幅 */
+.qy-banner{background:linear-gradient(135deg,#2A5A30,#4A8A54);color:#fff;padding:60px 40px;text-align:center;}
+.qy-banner-title{font-size:36px;font-weight:700;margin-bottom:10px;letter-spacing:2px;}
+.qy-banner-sub{font-size:16px;opacity:.8;}
+/* 内容区 */
+.qy-content{max-width:1000px;margin:40px auto;padding:0 20px;}
+.qy-section-title{font-size:24px;font-weight:700;color:#2A5A30;margin-bottom:6px;}
+.qy-section-sub{font-size:14px;color:#888;margin-bottom:28px;}
+.qy-text{font-size:15px;line-height:1.9;color:#444;}
+.qy-text p{margin-bottom:14px;}
+/* 卡片 */
+.qy-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0;}
+.qy-card{background:#fff;border-radius:8px;padding:24px;box-shadow:0 2px 8px #0001;}
+.qy-card-icon{font-size:32px;margin-bottom:12px;}
+.qy-card-title{font-size:16px;font-weight:600;color:#2A5A30;margin-bottom:8px;}
+.qy-card-text{font-size:14px;color:#666;line-height:1.7;}
+/* 团队 */
+.qy-team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0;}
+.qy-member{background:#fff;border-radius:8px;padding:20px;text-align:center;box-shadow:0 2px 8px #0001;}
+.qy-member-photo{width:80px;height:80px;border-radius:50%;background:#E0EBE0;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;}
+.qy-member-name{font-size:15px;font-weight:600;color:#333;margin-bottom:4px;}
+.qy-member-role{font-size:12px;color:#888;}
+.qy-member-bio{font-size:13px;color:#666;margin-top:8px;line-height:1.6;}
+/* 照片墙 */
+.qy-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0;}
+.qy-photo{background:#D0E8D0;border-radius:6px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#668866;padding:10px;text-align:center;}
+.qy-photo .ph-icon{font-size:28px;margin-bottom:6px;}
+/* 特别的一张照片 */
+.qy-photo.special{cursor:pointer;transition:all .2s;}
+.qy-photo.special:hover{background:#B8D8B8;transform:scale(1.02);}
+/* 联系 */
+.qy-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:28px 0;}
+.qy-contact-item{font-size:14px;color:#444;padding:10px 0;border-bottom:1px solid #E5E5E5;}
+.qy-contact-label{font-size:12px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;}
+/* 底部 */
+.qy-footer{background:#2A5A30;color:#A8C8A8;text-align:center;padding:24px;font-size:13px;}
+/* 隐藏的成员区 */
+.member-area-btn{display:block;margin:20px auto;width:200px;text-align:center;padding:10px;background:#F0F5F0;border:1px solid #C0D8C0;border-radius:4px;font-size:13px;color:#3A7D44;cursor:pointer;}
+.member-area-btn:hover{background:#E0EFE0;}
+/* 源码查看 */
+.source-viewer{background:#1E1E1E;color:#D4D4D4;font-family:monospace;font-size:12px;padding:20px;border-radius:6px;margin:20px 0;line-height:1.8;white-space:pre;overflow-x:auto;display:none;}
+.source-comment{color:#6A9955;}
+.source-tag{color:#569CD6;}
+.source-attr{color:#9CDCFE;}
+.source-val{color:#CE9178;}
+.view-source-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#888;border:1px solid #ddd;padding:5px 12px;border-radius:4px;cursor:pointer;background:#fff;margin-top:10px;}
+.view-source-btn:hover{border-color:#999;color:#333;}
+.back-btn{display:block;text-align:center;padding:12px;background:#3A7D44;color:#fff;font-size:14px;cursor:pointer;text-decoration:none;border:none;width:100%;}
+.back-btn:hover{background:#2A5A30;}
+</style>
+</head>
+<body>
+
+<div class="qy-topbar">
+  <div class="qy-topbar-inner">
+    <div class="qy-logo">
+      <div class="qy-logo-icon">🌿</div>
+      <div>
+        <div class="qy-logo-text">清源农业合作社</div>
+        <span class="qy-logo-sub">共生 · 共耕 · 共长</span>
+      </div>
+    </div>
+    <nav class="qy-nav">
+      <div class="qy-nav-item active" id="qy-home" onclick="showQySec('home')">首页</div>
+      <div class="qy-nav-item" id="qy-about" onclick="showQySec('about')">关于我们</div>
+      <div class="qy-nav-item" id="qy-life" onclick="showQySec('life')">合作社生活</div>
+      <div class="qy-nav-item" id="qy-team" onclick="showQySec('team')">我们的团队</div>
+      <div class="qy-nav-item" id="qy-join" onclick="showQySec('join')">加入我们</div>
+      <div class="qy-nav-item" id="qy-contact" onclick="showQySec('contact')">联系</div>
+    </nav>
+  </div>
+</div>
+
+<div class="qy-banner">
+  <div class="qy-banner-title">回归土地，回归本源</div>
+  <div class="qy-banner-sub">成都双流 · 自2012年起，我们一起耕作，一起生活</div>
+</div>
+
+<div class="qy-content">
+
+  <!-- 首页 -->
+  <div id="qy-sec-home">
+    <div style="text-align:center;padding:20px 0 10px;">
+      <div class="qy-section-title">清源，是一种生活方式</div>
+      <div class="qy-section-sub">不只是种地，而是与志同道合的人一起，慢下来，活得更真实</div>
+    </div>
+    <div class="qy-cards">
+      <div class="qy-card">
+        <div class="qy-card-icon">🌾</div>
+        <div class="qy-card-title">有机农耕</div>
+        <div class="qy-card-text">我们在双流区龙泉村的土地上实践无农药、无化肥的自然农耕，遵循节气作息，尊重土地本来的节律。</div>
+      </div>
+      <div class="qy-card">
+        <div class="qy-card-icon">🏘️</div>
+        <div class="qy-card-title">共同居住</div>
+        <div class="qy-card-text">社区成员共同生活在园区内，共享餐饮、空间和资源，建立真实的邻里关系，减少不必要的物质消耗。</div>
+      </div>
+      <div class="qy-card">
+        <div class="qy-card-icon">🧘</div>
+        <div class="qy-card-title">精神修养</div>
+        <div class="qy-card-text">每周有定期的冥想和集体反思。我们相信，安静下来与自己在一起，是现代人最需要也最难得的事。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <div id="qy-sec-about" style="display:none;">
+    <div class="qy-section-title">关于清源</div>
+    <div class="qy-section-sub">一个从成都出发的有机生活实验</div>
+    <div class="qy-text">
+      <p>清源农业合作社成立于2012年，位于四川省成都市双流区龙泉村，占地约三十亩，包含农业生产区、居住区和公共活动区。</p>
+      <p>我们的创立初衷，是探索一种比城市生活更可持续、更有连结感的生活方式。我们相信，回到土地，与自然和他人建立真实的关系，是现代人缺失的重要部分。</p>
+      <p>合作社目前有成员三十余名，以长期居住成员为主，也有定期来访问的短期参与者。成员来自各行各业，有退休教师、前程序员、艺术家、医护人员……我们之间没有职业等级，只有分工不同。</p>
+      <p>我们不公开成员名单，以保护每位成员的个人隐私。如有意加入，请通过本站联系方式与我们取得联络。</p>
+    </div>
+    <div class="view-source-btn" onclick="toggleSource()">
+      &lt;/&gt; 查看本页面部分源代码
+    </div>
+    <div class="source-viewer" id="source-view">
+<span class="source-tag">&lt;!-- </span><span class="source-comment">清源农业合作社官方网站 v2.1 · 由梁永光维护</span><span class="source-tag"> --&gt;</span>
+<span class="source-tag">&lt;!-- </span><span class="source-comment">成员管理系统登录：/admin/login.php（内部使用）</span><span class="source-tag"> --&gt;</span>
+<span class="source-tag">&lt;!-- </span><span class="source-comment">2024年12月访客记录：博客主"深夜档案室"陈苒，IP追踪已完成</span><span class="source-tag"> --&gt;</span>
+<span class="source-tag">&lt;!-- </span><span class="source-comment" id="secret-comment" onclick="findClue('c05')" style="cursor:pointer;">2024年12月新成员备注：苒 · 自愿入组 · 12月15日 ← 点击记录</span><span class="source-tag"> --&gt;</span>
+<span class="source-tag">&lt;meta </span><span class="source-attr">name</span>=<span class="source-val">"description"</span> <span class="source-attr">content</span>=<span class="source-val">"清源农业合作社官网"</span><span class="source-tag">&gt;</span>
+<span class="source-tag">&lt;link </span><span class="source-attr">rel</span>=<span class="source-val">"stylesheet"</span> <span class="source-attr">href</span>=<span class="source-val">"style.css"</span><span class="source-tag">&gt;</span></div>
+  </div>
+
+  <!-- 生活 -->
+  <div id="qy-sec-life" style="display:none;">
+    <div class="qy-section-title">合作社生活</div>
+    <div class="qy-section-sub">我们的一天，从日出开始</div>
+    <div class="qy-text">
+      <p>清源的一天从早上六点开始，所有成员在公共院子里做晨练，然后共同准备早餐。早餐后，根据当天的工作安排，分组进行农耕、维护或其他工作。</p>
+      <p>每周三晚上是我们的集体冥想和反思时间，每周六是集体学习课，由不同的成员分享各自的知识或体验。每月最后一个周六，是我们的"清源之夜"，一起唱歌、表演，是大家最期待的时刻。</p>
+      <p>我们不使用手机——或者说，成员自愿选择在园区内不使用手机，以减少外部干扰。这是我们的约定，不是规定。</p>
+    </div>
+    <div class="qy-photos">
+      <div class="qy-photo"><div class="ph-icon">🌅</div>每日晨练</div>
+      <div class="qy-photo"><div class="ph-icon">🍳</div>共同厨房</div>
+      <div class="qy-photo"><div class="ph-icon">🌾</div>秋收季节</div>
+      <div class="qy-photo special" id="group-photo-cell" onclick="showGroupPhoto()" style="padding:4px;height:auto;min-height:140px;position:relative;overflow:hidden;background:#B0C4B0;">
+        <svg id="group-svg" viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;filter:saturate(0.5) brightness(0.92) contrast(1.05);">
+          <!-- Background: greenish field/garden, washed out like 2000s digital camera -->
+          <rect width="260" height="170" fill="#8AAA88"/>
+          <rect width="260" height="80" fill="#A8C0C0"/>
+          <!-- Building behind -->
+          <rect x="10" y="50" width="240" height="90" fill="#C8C0B0" stroke="#B0A898" stroke-width="0.5"/>
+          <rect x="25" y="62" width="35" height="26" fill="#7A90A8" opacity="0.8"/>
+          <rect x="75" y="62" width="35" height="26" fill="#7A90A8" opacity="0.8"/>
+          <rect x="155" y="62" width="35" height="26" fill="#7A90A8" opacity="0.8"/>
+          <rect x="205" y="62" width="35" height="26" fill="#7A90A8" opacity="0.8"/>
+          <!-- Ground -->
+          <rect y="140" width="260" height="30" fill="#6A8868"/>
+          <!-- PERSON 1 (normal) x=28 -->
+          <circle cx="28" cy="110" r="12" fill="#D0A890"/>
+          <rect x="20" y="122" width="16" height="28" fill="#6A7890" rx="2"/>
+          <circle cx="24" cy="108" r="2.5" fill="#2A1808"/>
+          <circle cx="32" cy="108" r="2.5" fill="#2A1808"/>
+          <path d="M23,114 Q28,117 33,114" fill="none" stroke="#8A5040" stroke-width="1"/>
+          <!-- PERSON 2 (normal) x=68 -->
+          <circle cx="68" cy="108" r="11" fill="#C4A080"/>
+          <rect x="61" y="119" width="14" height="26" fill="#888060" rx="2"/>
+          <circle cx="64" cy="106" r="2.3" fill="#1A1010"/>
+          <circle cx="72" cy="106" r="2.3" fill="#1A1010"/>
+          <path d="M63,112 Q68,115 73,112" fill="none" stroke="#7A4838" stroke-width="1"/>
+          <!-- PERSON 3 - WHITE EYES, smile too wide x=110 -->
+          <circle cx="110" cy="106" r="13" fill="#C8A288"/>
+          <rect x="102" y="119" width="16" height="29" fill="#707898" rx="2"/>
+          <!-- WHITE eyes (no pupils) -->
+          <circle cx="105" cy="103" r="3.8" fill="#FFFFFF"/>
+          <circle cx="115" cy="103" r="3.8" fill="#FFFFFF"/>
+          <!-- Too-wide smile -->
+          <path d="M101,112 Q110,121 119,112" fill="none" stroke="#7A3030" stroke-width="1.5"/>
+          <!-- Person 3's arms slightly different angle -->
+          <line x1="102" y1="126" x2="89" y2="138" stroke="#707898" stroke-width="4" stroke-linecap="round"/>
+          <line x1="118" y1="126" x2="130" y2="136" stroke="#707898" stroke-width="4" stroke-linecap="round"/>
+          <!-- PERSON 4 (normal) x=152 -->
+          <circle cx="152" cy="109" r="11" fill="#D2A888"/>
+          <rect x="145" y="120" width="14" height="26" fill="#7A8868" rx="2"/>
+          <circle cx="148" cy="107" r="2.3" fill="#1A1808"/>
+          <circle cx="156" cy="107" r="2.3" fill="#1A1808"/>
+          <path d="M147,113 Q152,116 157,113" fill="none" stroke="#8A5040" stroke-width="0.9"/>
+          <!-- PERSON 5 - arms raised slightly unnatural x=192 -->
+          <circle cx="192" cy="107" r="12" fill="#C09878"/>
+          <rect x="185" y="119" width="14" height="27" fill="#5A6880" rx="2"/>
+          <circle cx="188" cy="104" r="2.4" fill="#1A1810"/>
+          <circle cx="196" cy="104" r="2.4" fill="#1A1810"/>
+          <!-- Arms slightly raised (unnatural) -->
+          <line x1="185" y1="125" x2="174" y2="116" stroke="#5A6880" stroke-width="4" stroke-linecap="round"/>
+          <line x1="199" y1="125" x2="210" y2="115" stroke="#5A6880" stroke-width="4" stroke-linecap="round"/>
+          <!-- PERSON 6 (normal) x=232 -->
+          <circle cx="232" cy="110" r="11" fill="#C8A080"/>
+          <rect x="225" y="121" width="14" height="26" fill="#7A5848" rx="2"/>
+          <circle cx="228" cy="108" r="2.2" fill="#1A0808"/>
+          <circle cx="236" cy="108" r="2.2" fill="#1A0808"/>
+          <path d="M227,113 Q232,116 237,113" fill="none" stroke="#8A4838" stroke-width="0.9"/>
+          <!-- Timestamp/caption -->
+          <text x="5" y="165" font-size="7.5" fill="#FFFFFF" font-family="Courier New,monospace" opacity="0.7">2024-12-16 14:33</text>
+        </svg>
+        <div style="text-align:center;font-size:10px;color:#447744;padding:4px;background:#E8F0E8;">迎接新成员 · 点击放大</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 团队 -->
+  <div id="qy-sec-team" style="display:none;" data-camera-triggered="0">
+    <div class="qy-section-title">我们的团队</div>
+    <div class="qy-section-sub">没有领袖，只有引导者</div>
+    <div class="qy-team">
+      <div class="qy-member">
+        <div class="qy-member-photo">👨</div>
+        <div class="qy-member-name">梁永光</div>
+        <div class="qy-member-role">合作社创始人 · 日常协调</div>
+        <div class="qy-member-bio">1974年生，成都人。多年探索可持续生活方式，2012年创立清源，致力于建设一个真正的生活共同体。</div>
+      </div>
+      <div class="qy-member">
+        <div class="qy-member-photo">👩</div>
+        <div class="qy-member-name">小吴</div>
+        <div class="qy-member-role">农耕负责人</div>
+        <div class="qy-member-bio">在清源生活了六年，主要负责蔬菜种植和农耕课程，是园区里公认的"种菜能手"。</div>
+      </div>
+      <div class="qy-member">
+        <div class="qy-member-photo">👨</div>
+        <div class="qy-member-name">老赵</div>
+        <div class="qy-member-role">厨房与饮食</div>
+        <div class="qy-member-bio">退休厨师，来清源已有四年，负责园区的集体饮食，他的川菜是大家最喜欢的。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加入 -->
+  <div id="qy-sec-join" style="display:none;">
+    <div class="qy-section-title">加入清源</div>
+    <div class="qy-section-sub">我们欢迎真正有意愿改变生活方式的人</div>
+    <div class="qy-text">
+      <p>加入清源不是一个轻松的决定。我们不接受短期尝试者——我们寻找的是真正愿意长期投入的人，愿意把清源当作家的人。</p>
+      <p>加入流程：先通过邮件联系我们，描述你的背景和你为什么想加入。我们会安排一次初步的电话或视频交流，然后邀请你来参观三天。参观之后，双方都满意的话，再讨论正式加入的事宜。</p>
+      <p>加入后，成员需要把个人财产的一部分转入合作社的公共基金（比例根据个人情况协商），并承诺至少一年不离开园区，以确保集体生活的稳定性。</p>
+    </div>
+    <div style="background:#FFF5F0;border:1px solid #F0C0A0;border-radius:6px;padding:16px 18px;font-size:14px;color:#8A4020;line-height:1.8;">
+      ⚠ 注意：加入清源意味着你将在相当程度上切断与外界的日常联系。请在充分考虑后再行联系。
+    </div>
+    <div class="member-area-btn" onclick="promptMemberArea()">成员登录区域 →</div>
+  </div>
+
+  <!-- 联系 -->
+  <div id="qy-sec-contact" style="display:none;">
+    <div class="qy-section-title">联系我们</div>
+    <div class="qy-section-sub">我们会在三至五个工作日内回复</div>
+    <div class="qy-contact-grid">
+      <div>
+        <div class="qy-contact-item">
+          <div class="qy-contact-label">电子邮件</div>
+          qingyuan.coop@qq.com
+        </div>
+        <div class="qy-contact-item">
+          <div class="qy-contact-label">地址</div>
+          四川省成都市双流区龙泉村东一组
+        </div>
+        <div class="qy-contact-item">
+          <div class="qy-contact-label">联系方式</div>
+          电话联系请发邮件预约
+        </div>
+      </div>
+      <div>
+        <div class="qy-contact-item">
+          <div class="qy-contact-label">访客参观</div>
+          不接受未预约访客
+        </div>
+        <div class="qy-contact-item">
+          <div class="qy-contact-label">媒体采访</div>
+          谢绝
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="qy-footer">
+  © 2024 成都清源农业合作社 · 双流区龙泉村 · 沪ICP备XXXXXXXX号<br>
+  "万物并作，吾以观复。" —— 道德经
+</div>
+
+<a class="back-btn" onclick="history.back()">← 返回</a>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-qingyuan');
+function showQySec(t){
+  ['home','about','life','team','join','contact'].forEach(id=>{
+    const el=document.getElementById('qy-sec-'+id);
+    if(el)el.style.display='none';
+    const btn=document.getElementById('qy-'+id);
+    if(btn)btn.classList.remove('active');
+  });
+  const show=document.getElementById('qy-sec-'+t);
+  if(show)show.style.display='block';
+  const btn=document.getElementById('qy-'+t);
+  if(btn)btn.classList.add('active');
+  // 查看团队页时，延迟弹出摄像头恐吓
+  if(t==='team'){
+    const el=document.getElementById('qy-sec-team');
+    if(el&&el.getAttribute('data-camera-triggered')==='0'){
+      el.setAttribute('data-camera-triggered','1');
+      setTimeout(()=>{
+        showCameraAlertScare('qingyuan-sc.org');
+      }, 4500);
+    }
+  }
+}
+function toggleSource(){
+  const el=document.getElementById('source-view');
+  el.style.display=el.style.display==='none'?'block':'none';
+}
+function promptMemberArea(){
+  const pwd = prompt('成员专区 — 请输入访问密码：');
+  if (!pwd) return;
+  if (pwd.toLowerCase().replace(/\s/g,'') === 'membersonly') {
+    window.location.href = '../s/intern.html';
+  } else {
+    alert('密码错误。\n\n如果你是真正的成员，你应该知道密码在哪里。');
+  }
+}
+function showGroupPhoto(){
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:#000A;z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+  overlay.onclick = () => overlay.remove();
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#0A0A0A;padding:10px 10px 32px;max-width:520px;width:90%;box-shadow:0 8px 40px #000;position:relative;';
+  box.innerHTML = document.getElementById('group-svg').outerHTML.replace('width="100%"','width="100%"');
+  const cap = document.createElement('div');
+  cap.style.cssText = 'text-align:center;font-size:10px;color:#555;font-family:monospace;margin-top:6px;';
+  cap.textContent = '2024-12-16 14:33 清源农业合作社 新成员迎接仪式';
+  box.appendChild(cap);
+  const note = document.createElement('div');
+  note.style.cssText = 'position:absolute;bottom:6px;right:10px;font-size:9px;color:#333;font-family:monospace;';
+  note.textContent = '← 仔细看第三个人';
+  box.appendChild(note);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+}
+</script>
+</body>
+</html>

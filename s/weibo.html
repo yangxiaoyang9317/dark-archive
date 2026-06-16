@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>微博 · 清源成员小吴的主页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F5F5F5;font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+.wb-header{background:#FA7D3C;padding:10px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;}
+.wb-logo{font-size:20px;font-weight:700;color:#fff;letter-spacing:1px;}
+.wb-search{background:#fff3;border:1px solid #fff5;border-radius:100px;padding:5px 16px;font-size:13px;color:#fff;width:220px;}
+.wb-main{max-width:980px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:240px 1fr;gap:16px;}
+/* 用户信息 */
+.wb-profile{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0001;}
+.wb-cover{height:80px;background:linear-gradient(135deg,#8BC34A,#4CAF50);}
+.wb-profile-body{padding:0 16px 16px;}
+.wb-avatar{width:70px;height:70px;border-radius:50%;background:#E5E5E5;border:3px solid #fff;margin-top:-35px;display:flex;align-items:center;justify-content:center;font-size:34px;}
+.wb-nickname{font-size:17px;font-weight:700;color:#1A1A1A;margin-top:8px;}
+.wb-handle{font-size:13px;color:#999;margin-top:2px;}
+.wb-bio{font-size:13px;color:#666;line-height:1.7;margin:10px 0;}
+.wb-stats{display:flex;gap:0;border-top:1px solid #F0F0F0;padding-top:12px;margin-top:10px;}
+.wb-stat{flex:1;text-align:center;}
+.wb-stat-num{font-size:16px;font-weight:700;color:#1A1A1A;}
+.wb-stat-label{font-size:11px;color:#999;margin-top:2px;}
+/* 微博内容 */
+.wb-feed{display:flex;flex-direction:column;gap:10px;}
+.wb-post{background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 3px #0001;}
+.wb-post-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.wb-post-avatar{width:38px;height:38px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.wb-post-name{font-size:14px;font-weight:600;color:#333;}
+.wb-post-time{font-size:12px;color:#BBB;}
+.wb-post-text{font-size:14px;line-height:1.8;color:#333;margin-bottom:12px;}
+.wb-post-text a{color:#FA7D3C;text-decoration:none;}
+.wb-img-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;}
+.wb-img-item{background:#E5E5E5;border-radius:4px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#888;text-align:center;padding:8px;cursor:pointer;}
+.wb-img-item:hover{background:#D5D5D5;}
+.wb-img-item .wi-icon{font-size:24px;margin-bottom:4px;}
+.wb-actions{display:flex;gap:20px;padding-top:10px;border-top:1px solid #F5F5F5;}
+.wb-action{font-size:12px;color:#BBB;cursor:pointer;}
+.wb-action:hover{color:#FA7D3C;}
+/* 特殊帖子 */
+.wb-post.key-post{border:2px solid #FFD070;}
+.wb-tag{background:#FFF5E0;color:#F0A020;font-size:11px;padding:2px 8px;border-radius:3px;display:inline-block;margin-bottom:8px;}
+.wb-location{font-size:12px;color:#BBB;display:flex;align-items:center;gap:4px;margin-top:6px;}
+.back-btn{display:block;text-align:center;padding:12px;background:#FA7D3C;color:#fff;font-size:14px;cursor:pointer;text-decoration:none;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wb-header">
+  <div class="wb-logo">微博</div>
+  <div class="wb-search">搜索</div>
+</div>
+
+<div class="wb-main">
+  <!-- 用户信息 -->
+  <div>
+    <div class="wb-profile">
+      <div class="wb-cover"></div>
+      <div class="wb-profile-body">
+        <div class="wb-avatar">🌿</div>
+        <div class="wb-nickname">清源成员小吴</div>
+        <div class="wb-handle">@qingyuan_wu · 认证：清源农业合作社成员</div>
+        <div class="wb-bio">
+          住在成都双流区的有机农场里，种菜、冥想、过安静的日子。<br>
+          偶尔发发生活，没事别来找我。
+        </div>
+        <div class="wb-stats">
+          <div class="wb-stat"><div class="wb-stat-num">171</div><div class="wb-stat-label">关注</div></div>
+          <div class="wb-stat"><div class="wb-stat-num">29</div><div class="wb-stat-label">粉丝</div></div>
+          <div class="wb-stat"><div class="wb-stat-num">84</div><div class="wb-stat-label">微博</div></div>
+        </div>
+      </div>
+    </div>
+    <a class="back-btn" onclick="history.back()" style="margin-top:10px;display:block;border-radius:8px;">← 返回</a>
+  </div>
+
+  <!-- 微博列表 -->
+  <div class="wb-feed">
+
+    <!-- 关键帖子：12月16日 -->
+    <div class="wb-post key-post">
+      <div class="wb-tag">⭐ 关键内容</div>
+      <div class="wb-post-header">
+        <div class="wb-post-avatar">🌿</div>
+        <div>
+          <div class="wb-post-name">清源成员小吴</div>
+          <div class="wb-post-time">2024年12月16日 14:22</div>
+        </div>
+      </div>
+      <div class="wb-post-text">
+        这周我们来了新朋友，从北京过来的，说是想换个生活方式。梁哥说，凡是被光引来的，都是该来的。<br>
+        新朋友挺安静的，不太说话，但看得出来很聪明。<br>
+        欢迎她来 🌱
+      </div>
+      <div class="wb-img-grid">
+        <div class="wb-img-item" onclick="findClue('c06')">
+          <div class="wi-icon">📸</div>
+          <div>迎接新成员<br><span style="color:#FA7D3C;font-size:10px;">点击查看说明（记录线索）</span></div>
+        </div>
+        <div class="wb-img-item"><div class="wi-icon">🌾</div>这周的菜</div>
+        <div class="wb-img-item"><div class="wi-icon">🕯️</div>晚间冥想</div>
+      </div>
+      <div class="wb-location">📍 四川省成都市双流区</div>
+      <div class="wb-actions">
+        <span class="wb-action">👍 3</span>
+        <span class="wb-action">💬 0</span>
+        <span class="wb-action">🔁 0</span>
+      </div>
+    </div>
+
+    <!-- 正常帖子 12月10日 -->
+    <div class="wb-post">
+      <div class="wb-post-header">
+        <div class="wb-post-avatar">🌿</div>
+        <div>
+          <div class="wb-post-name">清源成员小吴</div>
+          <div class="wb-post-time">2024年12月10日 08:15</div>
+        </div>
+      </div>
+      <div class="wb-post-text">
+        今天收完了最后一批白菜，冬天的院子空了很多。梁哥说，冬天是土地在休息，人也应该跟着休息。<br>
+        我在这里的第六年了，还是喜欢这里的冬天，安静，干净。
+      </div>
+      <div class="wb-img-grid">
+        <div class="wb-img-item"><div class="wi-icon">🥬</div>白菜收成</div>
+        <div class="wb-img-item"><div class="wi-icon">❄️</div>院子里的霜</div>
+      </div>
+      <div class="wb-location">📍 成都双流</div>
+      <div class="wb-actions">
+        <span class="wb-action">👍 5</span>
+        <span class="wb-action">💬 1</span>
+      </div>
+    </div>
+
+    <!-- 正常帖子 11月 -->
+    <div class="wb-post">
+      <div class="wb-post-header">
+        <div class="wb-post-avatar">🌿</div>
+        <div>
+          <div class="wb-post-name">清源成员小吴</div>
+          <div class="wb-post-time">2024年11月23日</div>
+        </div>
+      </div>
+      <div class="wb-post-text">
+        今晚梁哥带大家看了一个关于古代农耕文明的纪录片，他说现代人最失去的就是和土地的连结。<br>
+        我以前在成都市区上班，每天挤地铁，刷手机，根本感觉不到自己活着。<br>
+        来这里是对的。
+      </div>
+      <div class="wb-actions">
+        <span class="wb-action">👍 7</span>
+        <span class="wb-action">💬 2</span>
+      </div>
+    </div>
+
+    <!-- 冥想帖子 -->
+    <div class="wb-post">
+      <div class="wb-post-header">
+        <div class="wb-post-avatar">🌿</div>
+        <div>
+          <div class="wb-post-name">清源成员小吴</div>
+          <div class="wb-post-time">2024年11月6日 21:30</div>
+        </div>
+      </div>
+      <div class="wb-post-text">
+        今天是每月一次的"清源之夜"，我们一起唱歌，一起分享这一个月的感受。<br>
+        梁哥说，光在我们中间，只有静下来的人才能感受到。<br>
+        我想，我感受到了。
+      </div>
+      <div class="wb-actions">
+        <span class="wb-action">👍 4</span>
+        <span class="wb-action">💬 0</span>
+      </div>
+    </div>
+
+    <!-- 2023年帖子 - 外出 -->
+    <div class="wb-post">
+      <div class="wb-post-header">
+        <div class="wb-post-avatar">🌿</div>
+        <div>
+          <div class="wb-post-name">清源成员小吴</div>
+          <div class="wb-post-time">2023年3月11日</div>
+        </div>
+      </div>
+      <div class="wb-post-text">
+        今天进城买东西，好久没来市区了，感觉很吵。超市里的人都在看手机，没有人互相说话。<br>
+        买完赶紧回去，还是我们那里好。
+      </div>
+      <div class="wb-location">📍 成都市双流区</div>
+      <div class="wb-actions">
+        <span class="wb-action">👍 2</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('s-weibo');</script>
+</body>
+</html>

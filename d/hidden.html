@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>苒的最后准备 · 加密文件</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0D0D0D;font-family:'Courier New','SimSun',monospace;color:#CCC;padding:0;margin:0;}
+/* 锁定界面 */
+#locked{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:40px;}
+.lock-icon{font-size:64px;margin-bottom:30px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+.lock-title{font-size:18px;color:#888;letter-spacing:3px;margin-bottom:12px;}
+.lock-desc{font-size:13px;color:#555;line-height:2;max-width:440px;}
+.lock-progress{margin-top:30px;width:300px;background:#1A1A1A;height:8px;border-radius:4px;overflow:hidden;}
+.lock-bar{height:100%;background:linear-gradient(to right,#C04040,#808000);border-radius:4px;transition:width .5s;}
+.lock-count{font-size:12px;color:#666;margin-top:10px;}
+/* 解锁内容 */
+#content{display:none;max-width:780px;margin:0 auto;padding:48px 32px 100px;}
+.doc-toolbar{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #222;margin-bottom:32px;}
+.doc-toolbar button{background:#1A1A1A;color:#888;border:1px solid #333;padding:6px 16px;font-size:12px;cursor:pointer;font-family:monospace;}
+.doc-toolbar button:hover{color:#CCC;border-color:#555;}
+.doc-toolbar span{font-size:12px;color:#555;}
+.doc-h1{font-size:22px;color:#DDD;font-weight:400;margin-bottom:6px;letter-spacing:1px;}
+.doc-date{font-size:12px;color:#555;margin-bottom:32px;letter-spacing:1px;}
+.doc-divider{border:none;border-top:1px dashed #333;margin:28px 0;}
+.doc-body{font-size:14px;line-height:2.2;color:#AAA;}
+.doc-body p{margin-bottom:18px;}
+.doc-body h3{font-size:15px;color:#888;letter-spacing:2px;margin:28px 0 12px;border-left:3px solid #444;padding-left:12px;}
+.doc-body blockquote{border-left:3px solid #2A2A2A;padding-left:16px;color:#666;margin:16px 0;font-style:italic;font-size:13px;}
+/* C12 最终线索 */
+.final-clue{background:#0A0A00;border:1px solid #4A4A00;padding:20px 24px;margin:24px 0;cursor:pointer;}
+.final-clue:hover{background:#0F0F00;border-color:#6A6A10;}
+.final-clue .fc-label{font-size:11px;color:#8A8A20;letter-spacing:2px;margin-bottom:10px;}
+.final-clue .fc-text{font-size:14px;color:#B0B040;line-height:2;}
+.final-clue .fc-hint{font-size:12px;color:#555;margin-top:10px;}
+/* 附件 */
+.attach-list{background:#111;border:1px solid #222;padding:16px 20px;margin:20px 0;}
+.attach-title{font-size:12px;color:#666;margin-bottom:12px;letter-spacing:1px;}
+.attach-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #1A1A1A;font-size:13px;color:#888;cursor:pointer;}
+.attach-item:hover{color:#CCC;}
+.attach-item:last-child{border-bottom:none;}
+.attach-icon{font-size:18px;}
+/* 末尾 */
+.doc-end{text-align:center;padding:40px 0;font-size:12px;color:#333;letter-spacing:3px;}
+.nav-panel{background:#111;border:1px solid #222;padding:20px;margin-top:30px;}
+.nav-title{font-size:11px;color:#666;letter-spacing:2px;margin-bottom:14px;}
+.nav-link{display:block;font-size:13px;color:#666;text-decoration:none;padding:6px 0;border-bottom:1px solid #1A1A1A;cursor:pointer;}
+.nav-link:hover{color:#AAA;}
+.final-decision-btn{display:block;text-align:center;background:#1A0A0A;border:1px solid #5A1010;color:#C04040;padding:16px;font-size:15px;letter-spacing:2px;cursor:pointer;margin-top:20px;text-decoration:none;}
+.final-decision-btn:hover{background:#250D0D;border-color:#8A2020;}
+</style>
+</head>
+<body>
+
+<!-- 未解锁界面 -->
+<div id="locked">
+  <div class="lock-icon">🔒</div>
+  <div class="lock-title">此文件已加密</div>
+  <div class="lock-desc">
+    陈苒在最后一篇博文中提到，她在出发前整理了所有的证据。<br><br>
+    这个文件就是那份整理。<br><br>
+    但它需要你亲眼看到足够多的东西，才会对你开放。<br>
+    <em style="color:#444;">（收集至少 8 条线索后解锁）</em>
+  </div>
+  <div class="lock-progress">
+    <div class="lock-bar" id="lock-bar" style="width:0%"></div>
+  </div>
+  <div class="lock-count" id="lock-count">当前线索：0 / 12</div>
+  <div style="margin-top:30px;">
+    <a onclick="history.back()" style="color:#444;font-size:13px;cursor:pointer;text-decoration:none;">← 返回</a>
+  </div>
+</div>
+
+<!-- 解锁内容 -->
+<div id="content">
+  <div class="doc-toolbar">
+    <button onclick="history.back()">← 返回</button>
+    <span>文件：苒的最后整理.txt · 最后修改 2024-12-14 22:56</span>
+  </div>
+
+  <div class="doc-h1">如果你找到了这个文件</div>
+  <div class="doc-date">2024年12月14日 · 成都，明天出发</div>
+  <hr class="doc-divider">
+
+  <div class="doc-body">
+    <p>我不知道会有谁读到这个。</p>
+    <p>也许是我自己，回来之后，看着这份文件，笑着说"不过如此"。也许是林晓彤，如果我出了什么问题，她知道密码。也许是警察，如果事情最坏。</p>
+    <p>但也有可能是一个陌生人，某个比我更执着的人，沿着我留下的痕迹找到了这里。</p>
+    <p>如果是你，谢谢你。</p>
+
+    <h3>// 我知道的事情</h3>
+    <p>1999年除夕，白光会17名成员集体失联。官方结案，理由是"自愿离开"。</p>
+    <p>领导人梁德福在仪式当晚心脏病发，死亡时间、地点不明。他的儿子<strong>梁永光</strong>，1974年生，随后接管了这个组织。</p>
+    <p>这个组织没有消失。它换了名字，叫"清源农业合作社"，注册地在成都市双流区龙泉村东一组。门口是一扇<strong>红色铁门</strong>，院子里有一棵枯树，树上刻着一个"清"字。</p>
+    <p>唯一在事发当晚逃出来的成员是<strong>方正涛</strong>，现在以"方叔"的身份在某处生活，他告诉我，梁永光比他父亲更危险，因为梁德福是相信那套东西的，而梁永光只是在利用它。</p>
+
+    <h3>// 关于"Z"</h3>
+    <p>有个人在深夜给我发微信，自称是内部成员，2021年离开了组织。他给我提供了很多关键信息。</p>
+    <p>但有一件事始终让我不安：他第一次联系我，是在我发布博文的前12小时。</p>
+    <blockquote>他说他是在朋友圈看到转发才知道我的。但那篇文章当时还没发。</blockquote>
+    <p>我问过他，他说记错时间了。我没有再追问。但我把这件事记在这里，以备将来对照。</p>
+    <p>他最后撤回了一条消息。我没看到内容。</p>
+
+    <h3>// 清源合作社的异常</h3>
+    <p>注册了12年的农业合作社，没有任何农产品销售记录。</p>
+    <p>他们的网站"关于我们"页面源代码里有一行注释，记录了我的真名和IP地址，还有一行：<em>"苒 · 自愿入组 · 12月15日"</em>。</p>
+    <p>这是在我还没出发之前写下的。</p>
+    <p>他们已经知道我会去。</p>
+    <p>他们知道日期。</p>
+
+    <!-- C12 最终线索 -->
+    <div class="final-clue" onclick="findClue('c12')">
+      <div class="fc-label">★ 最终线索（点击记录）</div>
+      <div class="fc-text">
+        在整理材料的时候，我发现一件事。<br><br>
+        清源合作社的网站域名注册信息（whois）里，注册人联系邮箱是：<br>
+        <strong>liang.yg.1974@longcun.org</strong><br><br>
+        longcun.org——这和1999年白光会的电子邮件域名完全一样。<br>
+        baguang1999@longcun.org<br><br>
+        同一个域名，25年间没有更换。他们从来没有真正消失过。
+      </div>
+      <div class="fc-hint">点击将此关键线索记录到你的调查笔记本中</div>
+    </div>
+
+    <h3>// 我选择相信的事</h3>
+    <p>他们没有离开，没有觉醒，没有去任何比这里更好的地方。</p>
+    <p>他们被困在那里了，或者——也许更残忍——有一部分人是心甘情愿的。</p>
+    <p>我想知道，那17个人里，有多少人在1999年的夜晚，感到了某种庄严的自由；又有多少人，在离开之后，开始后悔，但已经无路可走。</p>
+    <p>梁永光今年五十岁了。他继续在那里，用另一套话语，重复着他父亲的游戏。</p>
+    <p>我想让这件事被更多人知道。</p>
+    <p>我明天去。</p>
+
+    <h3>// 如果我没有回来</h3>
+    <p>我把所有的链接和对话记录都存在这里了。</p>
+    <p>如果有人找到了这个文件，也找到了下面的这些内容，我希望你能去找警察，或者媒体，或者任何愿意听的人。</p>
+    <p style="color:#666;">不要自己去。不要一个人去。</p>
+    <p style="color:#555;font-style:italic;">——苒</p>
+  </div>
+
+  <hr class="doc-divider">
+
+  <div class="attach-list">
+    <div class="attach-title">// 附件 · 关键证据</div>
+    <div class="attach-item" onclick="location.href='../c/laofang.html'">
+      <span class="attach-icon">💬</span>与方叔的全部对话记录
+    </div>
+    <div class="attach-item" onclick="location.href='../c/z.html'">
+      <span class="attach-icon">💬</span>与Z的对话记录
+    </div>
+    <div class="attach-item" onclick="location.href='../s/qingyuan.html'">
+      <span class="attach-icon">🌐</span>清源合作社网站（含源代码）
+    </div>
+    <div class="attach-item" onclick="location.href='../d/police.html'">
+      <span class="attach-icon">📋</span>公安档案 CJ-2001-8892
+    </div>
+    <div class="attach-item" onclick="location.href='../s/baguang.html'">
+      <span class="attach-icon">🕸️</span>白光会1999年档案网站
+    </div>
+  </div>
+
+  <!-- 导航到结局 -->
+  <div class="nav-panel">
+    <div class="nav-title">// 你已经看到了陈苒所有留下的东西</div>
+    <a class="nav-link" onclick="location.href='../p/last.html'">→ 回到陈苒的最后一篇博文</a>
+    <a class="final-decision-btn" onclick="location.href='../end/decision.html'">→ 做出你的选择</a>
+  </div>
+
+  <div class="doc-end">— EOF —</div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('d-hidden');
+(function checkUnlock(){
+  const n = clueCount();
+  const pct = Math.round((n/12)*100);
+  const bar = document.getElementById('lock-bar');
+  const cnt = document.getElementById('lock-count');
+  if(bar) bar.style.width = Math.min(pct,100)+'%';
+  if(cnt) cnt.textContent = '当前线索：'+n+' / 12';
+  if(n >= 8){
+    document.getElementById('locked').style.display='none';
+    document.getElementById('content').style.display='block';
+  }
+})();
+</script>
+</body>
+</html>

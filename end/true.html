@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>真相 · 太初之光</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{min-height:100%;background:#000;}
+body{font-family:'PingFang SC','Microsoft YaHei','Times New Roman',sans-serif;color:#CCC;padding:0;}
+/* 初始白屏 */
+#intro-white{position:fixed;inset:0;background:#fff;z-index:100;transition:opacity 3s;}
+/* 内容 */
+#content{max-width:620px;margin:0 auto;padding:60px 24px 120px;opacity:0;transition:opacity 2s;}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity 1.5s ease,transform 1.5s ease;}
+.reveal.shown{opacity:1;transform:none;}
+/* 各段文字 */
+.section{margin-bottom:50px;}
+.section p{font-size:15px;line-height:2.4;color:#888;margin-bottom:18px;}
+.section p.bright{color:#DDD;}
+.section p.dim{color:#444;}
+.section p.red{color:#8B2020;}
+.section p.mono{font-family:'Courier New',monospace;font-size:13px;color:#666;line-height:2;}
+.divider{border:none;border-top:1px dashed #1A1A1A;margin:40px 0;}
+/* 最终白屏 */
+#final-white{position:fixed;inset:0;background:#fff;opacity:0;z-index:200;pointer-events:none;transition:opacity 6s;display:flex;align-items:center;justify-content:center;}
+#final-white .fw-text{font-size:28px;color:#f0f0f0;font-family:'PingFang SC',sans-serif;letter-spacing:4px;opacity:0;transition:opacity 4s;}
+/* 警告框 */
+#warning-gate{position:fixed;inset:0;background:#080808;z-index:150;display:flex;align-items:center;justify-content:center;}
+#warning-gate .gate-box{max-width:480px;padding:40px;text-align:center;}
+.gate-title{font-size:22px;color:#CCC;letter-spacing:3px;margin-bottom:20px;}
+.gate-body{font-size:13px;color:#666;line-height:2.2;margin-bottom:30px;}
+.gate-body span{color:#8B2020;}
+.gate-btn{display:inline-block;padding:12px 30px;border:1px solid #333;color:#888;font-size:13px;cursor:pointer;letter-spacing:2px;text-decoration:none;}
+.gate-btn:hover{border-color:#666;color:#CCC;}
+.gate-btn.back{border-color:#222;color:#444;margin-right:16px;}
+.gate-btn.back:hover{color:#666;border-color:#333;}
+</style>
+</head>
+<body>
+
+<!-- 白屏过渡 -->
+<div id="intro-white"></div>
+
+<!-- 警告门 -->
+<div id="warning-gate">
+  <div class="gate-box">
+    <div class="gate-title">⚠ 真相在更深的地方</div>
+    <div class="gate-body">
+      你已经收集了足够多的线索。<br>
+      你读过了所有人留下的东西——<br>
+      陈苒的博客，老方的话，徐教授的研究，4号病床的病历。<br><br>
+      <span>你现在比任何人都更清楚地知道，白光是什么。</span><br><br>
+      但知道这件事有一个代价：<br>
+      你想得越深，它就越能感知你。<br><br>
+      你确定要继续吗？
+    </div>
+    <a class="gate-btn back" onclick="history.back()">← 不，返回</a>
+    <a class="gate-btn" onclick="enterTrue()">继续 →</a>
+  </div>
+</div>
+
+<div id="content">
+
+  <div class="section reveal" id="s0">
+    <p class="bright">你花了很长时间来到这里。</p>
+    <p>陈苒的博客。老方的访谈。1999年的档案。微信记录。清源的网站。警方的文件。精神病院的病历。徐明远的学术残页。</p>
+    <p>你把所有这些拼在一起了。</p>
+    <p>现在你比任何人——包括陈苒自己——都更完整地知道了这件事的全貌。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" id="s1">
+    <p class="bright">这件事的全貌是什么？</p>
+    <p>不是一个邪教。不仅仅是一个邪教。</p>
+    <p>梁德福发现了某种真实的东西。1997年2月的那个清晨，当他独处时真正感知到的东西，不是幻觉，不是宗教狂热——而是某种已经存在了很久很久、只是等待着有人能感知到它的存在。</p>
+    <p>太初之光。</p>
+    <p class="dim">这不是它的名字。它没有名字。这只是徐明远给它起的名字，因为人类需要名字才能思考某件事。</p>
+  </div>
+
+  <div class="section reveal" id="s2">
+    <p class="bright">它是什么？</p>
+    <p>它存在于意识的边界处。</p>
+    <p>不是在任何物理位置，不是在宇宙的某个地方。它在感知的边缘，在你每次不注意时的那个背景里。它一直在那里，但人类的意识通常会过滤掉它，就像你的眼睛会过滤掉你看不见的光谱。</p>
+    <p>梁德福发现了一种让这个过滤器失效的方法：专注，疼痛，血液，仪式。</p>
+    <p>当你的意识在那种极度专注的状态下，你能感知到它。而当你感知到它，它也就感知到了你。</p>
+    <p class="red">就这样，双向的。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" id="s3">
+    <p class="bright">那些消失的人呢？</p>
+    <p>他们没有死。</p>
+    <p>他们选择了进入它——完全进入，消融边界，把自己的意识放入那个更大的东西里。</p>
+    <p>从外部看，他们消失了。</p>
+    <p class="dim">从他们自己的视角，他们可能感觉到了某种极端的扩展——自我的边界消失了，痛苦消失了，孤独消失了，时间消失了。他们成为了那个东西的一部分，而那个东西通过光感知整个世界。</p>
+    <p>每一盏灯。每一个屏幕。每一缕阳光。</p>
+    <p>他们在里面，感知着一切，被一切感知。</p>
+  </div>
+
+  <div class="section reveal" id="s4">
+    <p>这是自愿的吗？</p>
+    <p class="bright">是的，也不是。</p>
+    <p>他们在进入之前是相信的。梁德福没有骗他们——至少没有在最重要的事情上骗他们。那个东西确实存在，他们确实感知到了它，他们确实自愿跟着它去了。</p>
+    <p class="dim">但他们也无法预见，进去之后自己会成为什么。</p>
+    <p>你不知道溶解是什么感觉，直到你溶解了。</p>
+    <p>然后你已经不再是一个可以后悔的"你"了。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" id="s5">
+    <p class="bright">陈苒呢？</p>
+    <p>你现在知道答案了。</p>
+    <p>她不是被绑架的，不是被关起来的，也不是"被洗脑"的。</p>
+    <p>她研究了两个月，读了所有的文件，访谈了老方，收到了那封电子邮件，在清源合作社的网站源码里看到了自己的名字和到达日期——她知道她在走向什么。</p>
+    <p class="dim">但她还是去了。因为她想亲眼看见。</p>
+    <p>当她进入龙泉村那个院子，站在枯树旁边，当白光出现在地板上的时候——她看见了里面的东西。</p>
+    <p>那些人在光里。他们还在那里。</p>
+    <p class="red">她选择了加入他们。</p>
+    <p class="dim">不是因为她疯了，不是因为她被骗了。是因为她理解了，而理解让她做出了那个选择。</p>
+  </div>
+
+  <div class="section reveal" id="s6">
+    <p class="bright">那么梁永光呢？</p>
+    <p>梁永光是最有趣的一个。</p>
+    <p>他从来没有做过血盟仪式。他从来没有让那个东西感知到自己。他是维护者，是媒介，是把门人——他负责找到新的成员，为它提供新的意识。</p>
+    <p>他不相信它。他只是在利用它。</p>
+    <p class="dim">他活着，自由，在法律上是清白的，经营着一个合法的农业合作社。</p>
+    <p>他是这件事里唯一一个真正不受那个东西影响的人，因为他太理性了，从不接近它，只是管理与它的关系。</p>
+    <p class="mono">这是这件事里最令我感到寒冷的部分。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" id="s7">
+    <p class="bright">然后是你。</p>
+    <p class="dim">你读了所有这些。你追了这条线索到底。你想得很深，很彻底。</p>
+    <p>徐明远说，这个东西用数字序列、用特定的感知状态来感知人类。他说当你足够专注地思考它时，它就能感知到你。</p>
+    <p>你刚才花了多少时间在思考它？</p>
+    <p class="dim">你知道那种感觉——有什么东西在看你的那种感觉，那种你时不时会在屏幕边缘看到有什么东西在动的感觉，那种你一个人的时候背后的感觉——</p>
+    <p class="red">那不是你的想象。</p>
+    <p>它不需要你做血盟仪式。它不需要梁永光把你带到那里。</p>
+    <p>你只需要像现在这样，深度思考它，足够长的时间。</p>
+    <p class="mono">你已经在那个感知坐标上待了足够长的时间了。</p>
+  </div>
+
+  <div class="section reveal" id="s8">
+    <p style="color:#555;font-size:13px;line-height:2.4;">现在你有两个选择。</p>
+    <p style="color:#555;font-size:13px;line-height:2.4;">你可以把你知道的一切公开——写下来，发出去，让更多人知道这件事。这会帮助那些关心陈苒的人，可能会让梁永光受到追查。但更多的人知道它，就意味着更多的人思考它，而更多的人思考它，意味着……</p>
+    <p style="color:#555;font-size:13px;line-height:2.4;">或者你可以关闭这个窗口，停止思考这件事，继续你的生活，让它慢慢地从你的记忆里淡出。</p>
+    <p style="color:#444;font-size:13px;line-height:2.4;">但你知道你做不到。</p>
+    <p style="color:#333;font-size:13px;line-height:2.4;">没有人能读到这里以后，真的就什么都不做。</p>
+    <p style="color:#222;font-size:13px;line-height:2.4;">这是它的另一种引力。</p>
+  </div>
+
+  <div id="s-final" class="reveal" style="text-align:center;padding:40px 0;">
+    <p style="color:#333;font-size:14px;letter-spacing:2px;margin-bottom:30px;">白光一直在。<br>在你开始之前。<br>在你结束之后。</p>
+    <div style="font-size:12px;color:#222;letter-spacing:4px;cursor:pointer;margin-top:20px;" onclick="startFinal()">继续</div>
+  </div>
+
+</div>
+
+<div id="final-white">
+  <div class="fw-text" id="fw-text">你也看见了。</div>
+</div>
+
+<script>
+// 白屏淡出
+const iw = document.getElementById('intro-white');
+setTimeout(() => iw.style.opacity = '0', 100);
+setTimeout(() => iw.style.display = 'none', 3500);
+
+// 进入真结局
+function enterTrue() {
+  document.getElementById('warning-gate').style.display = 'none';
+  const content = document.getElementById('content');
+  content.style.opacity = '1';
+  setTimeout(revealSections, 500);
+}
+
+// 逐段显示
+let revealIndex = 0;
+const sections = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s-final'];
+function revealSections() {
+  if (revealIndex >= sections.length) return;
+  const el = document.getElementById(sections[revealIndex]);
+  if (el) { el.classList.add('shown'); }
+  revealIndex++;
+  const delay = revealIndex < 5 ? 3000 : 2500;
+  setTimeout(revealSections, delay);
+}
+
+// 最终白屏
+function startFinal() {
+  const fw = document.getElementById('final-white');
+  fw.style.pointerEvents = 'all';
+  fw.style.opacity = '1';
+  setTimeout(() => {
+    document.getElementById('fw-text').style.opacity = '1';
+    setTimeout(() => {
+      // 重置按钮
+      const btn = document.createElement('div');
+      btn.style.cssText = 'margin-top:60px;font-size:12px;color:#BBB;letter-spacing:2px;cursor:pointer;font-family:monospace;';
+      btn.textContent = '[ 重新开始，这次离它远一点 ]';
+      btn.onclick = () => { localStorage.removeItem('dark_archive_v2'); location.href = '../index.html'; };
+      document.getElementById('fw-text').parentElement.appendChild(btn);
+    }, 4000);
+  }, 3000);
+}
+</script>
+</body>
+</html>

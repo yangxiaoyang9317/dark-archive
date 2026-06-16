@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>结局一 · 真相浮出水面</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#050A05;color:#AAA;font-family:'PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:60px 20px 100px;}
+.end-tag{font-size:11px;color:#304530;letter-spacing:4px;margin-bottom:40px;border:1px solid #1A2A1A;padding:4px 16px;}
+.end-title{font-size:32px;color:#6A9A6A;font-weight:300;margin-bottom:8px;text-align:center;}
+.end-subtitle{font-size:13px;color:#345534;letter-spacing:2px;margin-bottom:50px;text-align:center;}
+.story{max-width:620px;font-size:14px;line-height:2.4;color:#888;}
+.story p{margin-bottom:20px;}
+.story .highlight{color:#6A9A6A;font-weight:500;}
+.story .news-box{background:#080F08;border:1px solid #1A3A1A;padding:20px 24px;margin:24px 0;font-size:13px;color:#6A8A6A;line-height:2;}
+.story .news-box .news-title{font-size:15px;color:#8ABB8A;margin-bottom:8px;font-style:italic;}
+.story em{color:#666;font-style:normal;}
+hr{border:none;border-top:1px dashed #1A2A1A;margin:30px 0;}
+.end-quote{text-align:center;font-size:16px;color:#3A5A3A;font-style:italic;margin:40px 0;line-height:2;}
+.end-nav{margin-top:50px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px;}
+.end-nav a{display:block;text-align:center;padding:12px;font-size:13px;cursor:pointer;text-decoration:none;}
+.end-nav a.restart{background:#080F08;border:1px solid #1A3A1A;color:#5A8A5A;}
+.end-nav a.back{color:#334433;}
+</style>
+</head>
+<body>
+
+<div class="end-tag">结局一 · 真相浮出水面</div>
+<div class="end-title">光照进来了</div>
+<div class="end-subtitle">ENDING 1 · BEST ENDING</div>
+
+<div class="story">
+  <p>你把全部材料整理成一份报告，发给了四川省公安厅的信访部门，同时抄送了两家有调查能力的媒体。你提供了案件编号、档案记录、网站源代码截图，以及陈苒留下的所有线索。</p>
+  <p>三天后，警方联系了你，说会进行"调查核实"。</p>
+  <p>又过了五天，成都当地出现了一篇报道：</p>
+
+  <div class="news-box">
+    <div class="news-title">《双流区某农业合作社涉嫌非法拘禁，警方展开调查》</div>
+    2024年12月27日，成都市双流区龙泉村东一组"清源农业合作社"被警方搜查，现场发现13名人员，其中部分人员表示系"自愿居住"，但警方在排查中发现有成员证件被没收、手机被统一管理、无法自由离开等情况，已对涉案人员进行控制，案件仍在调查中。
+  </div>
+
+  <p>在获救的人员中，有一名女性，与陈苒的描述相符。她被送往医院接受检查，身体状况稳定。</p>
+  <p class="highlight">陈苒回来了。</p>
+  <p>她在医院的床上，给林晓彤发了一条消息："我没事。我回来了。"</p>
+  <p>关于那个叫"Z"的人，调查显示，他确实曾经是组织内部成员，2021年离开，但自2024年11月起又与梁永光保持联系——他联系陈苒，原本是要在确认她知道多少之后汇报给梁永光。</p>
+  <p>但不知道为什么，他最后没有这样做。他撤回的那条消息，是梁永光让他发给陈苒的地址。一个不一样的地址，一个更偏僻的地方。</p>
+
+  <hr>
+
+  <p>方正涛（方叔）以关键证人身份配合了警方调查。他的身份被短暂曝光，又被妥善保护。</p>
+  <p>梁永光在警方到达时已不知所踪，目前仍在协查。</p>
+  <p>白光会1999年的失踪案被重新提起，但那17个人，大多数已经无从追溯——有的已经死去，有的不愿意被找到，有的找到了，也不再愿意回去过从前的生活。</p>
+
+  <p style="color:#555;">有时候真相浮出水面，不是因为世界变好了，而是因为有人没有停止挖掘。</p>
+</div>
+
+<div class="end-quote">"我没事。我回来了。"<br>——陈苒，2024年12月27日</div>
+
+<div class="end-nav">
+  <a class="restart" onclick="localStorage.removeItem('dark_archive_v2');location.href='../index.html'">重新开始调查</a>
+  <a class="back" onclick="location.href='decision.html'">← 回到选择</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('end1-best');</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>龙泉村村民委员会 — 双流区人民政府门户</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F0F2F5;font-family:'Microsoft YaHei','PingFang SC',sans-serif;font-size:14px;color:#333;}
+
+/* ─── 顶部红色标题栏 ─── */
+.gov-topbar{background:#CC0000;color:#FFF;padding:0 0 0 0;}
+.gov-topbar-top{background:#AA0000;padding:4px 0;text-align:center;font-size:11px;color:#FFAAAA;letter-spacing:1px;}
+.gov-topbar-main{max-width:1100px;margin:0 auto;display:flex;align-items:center;padding:14px 20px;gap:18px;}
+.gov-seal{width:72px;height:72px;background:#FFD700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;border:3px solid #FFF8;box-shadow:0 2px 8px #0003;}
+.gov-title-wrap{}
+.gov-title{font-size:26px;font-weight:700;letter-spacing:3px;line-height:1.3;}
+.gov-subtitle{font-size:13px;color:#FFCCCC;margin-top:4px;letter-spacing:2px;}
+.gov-topbar-links{margin-left:auto;display:flex;gap:12px;flex-shrink:0;}
+.gov-topbar-links a{color:#FFCCCC;font-size:12px;text-decoration:none;cursor:pointer;}
+.gov-topbar-links a:hover{color:#FFF;text-decoration:underline;}
+
+/* ─── 导航栏 ─── */
+.gov-nav{background:#1565C0;color:#FFF;}
+.gov-nav-inner{max-width:1100px;margin:0 auto;display:flex;}
+.gov-nav a{color:#FFF;font-size:14px;padding:12px 20px;display:block;text-decoration:none;letter-spacing:0.5px;border-right:1px solid #1A78D0;transition:background .15s;cursor:pointer;}
+.gov-nav a:hover,.gov-nav a.active{background:#0D47A1;}
+.gov-nav a:first-child{border-left:1px solid #1A78D0;}
+
+/* ─── 滚动通知 ─── */
+.gov-ticker{background:#FFF3E0;border-bottom:1px solid #FFD0A0;padding:6px 0;}
+.gov-ticker-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 20px;}
+.ticker-label{background:#E65100;color:#FFF;font-size:11px;padding:2px 8px;border-radius:2px;white-space:nowrap;flex-shrink:0;}
+.ticker-text{font-size:12px;color:#666;overflow:hidden;white-space:nowrap;}
+
+/* ─── 主体 ─── */
+.gov-main{max-width:1100px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:220px 1fr 200px;gap:16px;}
+
+/* ─── 左侧边栏 ─── */
+.gov-sidebar{display:flex;flex-direction:column;gap:12px;}
+.gov-box{background:#FFF;border:1px solid #DDE;border-radius:2px;overflow:hidden;}
+.gov-box-title{background:#1565C0;color:#FFF;font-size:13px;padding:8px 12px;font-weight:500;letter-spacing:1px;}
+.gov-box-title.red{background:#CC0000;}
+.gov-box-body{padding:10px 12px;}
+.gov-list{list-style:none;}
+.gov-list li{padding:6px 0;border-bottom:1px dotted #EEE;font-size:12px;color:#555;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.gov-list li:last-child{border-bottom:none;}
+.gov-list li:hover{color:#1565C0;}
+.gov-list li::before{content:'▶';font-size:9px;color:#CC0000;flex-shrink:0;}
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.quick-link{background:#F5F8FF;border:1px solid #D5E0FF;border-radius:3px;padding:10px 6px;text-align:center;font-size:11px;color:#1565C0;cursor:pointer;}
+.quick-link:hover{background:#E5EEFF;}
+.quick-link .ql-icon{font-size:22px;display:block;margin-bottom:4px;}
+
+/* ─── 中间内容 ─── */
+.gov-center{}
+.gov-banner{background:linear-gradient(135deg,#1565C0,#0D47A1);color:#FFF;padding:20px 24px;border-radius:2px;margin-bottom:14px;}
+.gov-banner h2{font-size:18px;font-weight:500;margin-bottom:6px;}
+.gov-banner p{font-size:12px;opacity:.8;line-height:1.8;}
+.news-section{background:#FFF;border:1px solid #DDE;margin-bottom:14px;}
+.news-title-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #EEE;}
+.news-title-bar h3{font-size:14px;color:#1565C0;border-left:3px solid #CC0000;padding-left:8px;font-weight:600;}
+.news-title-bar a{font-size:12px;color:#999;cursor:pointer;}
+.news-list{padding:8px 0;}
+.news-item{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid #F8F8F8;cursor:pointer;font-size:13px;}
+.news-item:last-child{border-bottom:none;}
+.news-item:hover{background:#F5F8FF;color:#1565C0;}
+.news-date{color:#AAA;font-size:11px;flex-shrink:0;margin-left:10px;}
+
+/* ─── 便民查询区（重点） ─── */
+.search-section{background:#FFF;border:1px solid #DDE;margin-bottom:14px;}
+.search-form{padding:16px 20px;}
+.search-form p{font-size:12px;color:#888;margin-bottom:14px;line-height:1.7;border-left:3px solid #CC0000;padding-left:8px;}
+.search-row{display:flex;gap:10px;margin-bottom:12px;align-items:center;}
+.search-label{font-size:13px;color:#555;width:70px;flex-shrink:0;}
+.search-input{flex:1;border:1px solid #CCC;border-radius:3px;padding:8px 12px;font-size:13px;font-family:inherit;outline:none;}
+.search-input:focus{border-color:#1565C0;}
+.search-btn{padding:8px 24px;background:#CC0000;color:#FFF;border:none;border-radius:3px;font-size:13px;cursor:pointer;font-family:inherit;letter-spacing:1px;}
+.search-btn:hover{background:#AA0000;}
+.search-note{font-size:11px;color:#AAA;margin-top:8px;}
+
+/* ─── 查询结果 ─── */
+#search-result{margin-top:14px;min-height:40px;}
+.result-loading{color:#888;font-size:13px;padding:12px 0;}
+.result-empty{color:#AAA;font-size:13px;padding:12px 0;}
+.result-table{width:100%;border-collapse:collapse;border:1px solid #DDE;}
+.result-table th{background:#F5F8FF;padding:8px 14px;font-size:12px;color:#1565C0;font-weight:500;text-align:left;border:1px solid #DDE;letter-spacing:0.5px;}
+.result-table td{padding:8px 14px;font-size:13px;border:1px solid #EEE;color:#444;}
+.result-table td:first-child{width:100px;background:#FAFAFA;color:#777;font-size:12px;}
+.result-tag-normal{color:#3A8A3A;font-size:12px;}
+.result-tag-warn{color:#C04040;font-size:12px;}
+
+/* ─── 右侧边栏 ─── */
+.gov-right{}
+.stat-box{background:#FFF;border:1px solid #DDE;padding:14px;margin-bottom:12px;text-align:center;}
+.stat-box h4{font-size:12px;color:#888;margin-bottom:10px;letter-spacing:1px;}
+.stat-num{font-size:28px;font-weight:700;color:#1565C0;display:block;}
+.stat-sub{font-size:11px;color:#AAA;margin-top:2px;}
+.stat-row{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #F0F0F0;padding-top:10px;}
+.stat-item{text-align:center;}
+.stat-item .sn{font-size:20px;font-weight:600;color:#CC0000;}
+.stat-item .sl{font-size:10px;color:#AAA;margin-top:2px;}
+
+/* ─── 底部 ─── */
+.gov-footer{background:#1A2A4A;color:#8A9AB8;text-align:center;padding:20px;margin-top:20px;font-size:11px;line-height:2;}
+.gov-footer a{color:#8A9AB8;text-decoration:none;}
+
+/* ─── 恐怖覆盖层 ─── */
+#scare-overlay{
+  position:fixed;inset:0;z-index:99990;
+  background:#000;opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transition:opacity .5s;
+}
+#scare-overlay.active{opacity:1;pointer-events:all;}
+.scare-line{
+  font-size:48px;font-family:'Courier New',monospace;color:#DD0000;
+  opacity:0;transition:opacity .7s;letter-spacing:6px;font-weight:700;text-align:center;
+}
+.scare-line.small{font-size:24px;color:#AA0000;letter-spacing:3px;}
+.scare-line.tiny{font-size:15px;color:#660000;letter-spacing:2px;}
+</style>
+</head>
+<body>
+
+<div id="scare-overlay">
+  <div class="scare-line" id="sl1">你是谁</div>
+  <div class="scare-line" id="sl2">你在找我</div>
+  <div class="scare-line small" id="sl3">我现在也在找你</div>
+  <div class="scare-line tiny" id="sl4">我一直都在看着你</div>
+</div>
+
+<!-- 顶栏 -->
+<div class="gov-topbar">
+  <div class="gov-topbar-top">四川省成都市双流区人民政府门户网站 &nbsp;|&nbsp; 政务公开 &nbsp;|&nbsp; 便民服务 &nbsp;|&nbsp; 互动交流</div>
+  <div class="gov-topbar-main">
+    <div class="gov-seal">🏛</div>
+    <div class="gov-title-wrap">
+      <div class="gov-title">龙泉村村民委员会</div>
+      <div class="gov-subtitle">四川省 · 成都市 · 双流区 · 龙泉街道 · 龙泉村</div>
+    </div>
+    <div class="gov-topbar-links">
+      <a>网站地图</a>
+      <a>联系我们</a>
+      <a>繁體</a>
+      <a>English</a>
+    </div>
+  </div>
+</div>
+
+<!-- 导航 -->
+<div class="gov-nav">
+  <div class="gov-nav-inner">
+    <a class="active">首页</a>
+    <a>村务公开</a>
+    <a>便民服务</a>
+    <a>民政事务</a>
+    <a>党建工作</a>
+    <a>综合治理</a>
+    <a>新闻动态</a>
+    <a onclick="history.back()">← 返回</a>
+  </div>
+</div>
+
+<!-- 滚动通知 -->
+<div class="gov-ticker">
+  <div class="gov-ticker-inner">
+    <span class="ticker-label">通知</span>
+    <span class="ticker-text">关于开展2024年冬季消防安全检查的通知 &nbsp;&nbsp;&nbsp; 龙泉村2024年度便民服务工作总结公示 &nbsp;&nbsp;&nbsp; 关于村民信息核实工作的安排 &nbsp;&nbsp;&nbsp; 12月份村务会议纪要公告</span>
+  </div>
+</div>
+
+<!-- 主体 -->
+<div class="gov-main">
+
+  <!-- 左侧 -->
+  <div class="gov-sidebar">
+    <div class="gov-box">
+      <div class="gov-box-title">快捷服务</div>
+      <div class="gov-box-body">
+        <div class="quick-links">
+          <div class="quick-link"><span class="ql-icon">📋</span>居民查询</div>
+          <div class="quick-link"><span class="ql-icon">🏠</span>房产证明</div>
+          <div class="quick-link"><span class="ql-icon">📝</span>户籍事务</div>
+          <div class="quick-link"><span class="ql-icon">📞</span>投诉举报</div>
+        </div>
+      </div>
+    </div>
+    <div class="gov-box">
+      <div class="gov-box-title">村务公告</div>
+      <div class="gov-box-body">
+        <ul class="gov-list">
+          <li>2024年度财务收支公开</li>
+          <li>低保名单公示（第三批）</li>
+          <li>征地补偿安置公告</li>
+          <li>老年补贴发放通知</li>
+          <li>村容村貌整治通报</li>
+          <li>新增流动人口登记</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gov-box">
+      <div class="gov-box-title red">警示与举报</div>
+      <div class="gov-box-body">
+        <ul class="gov-list">
+          <li>非法宗教活动举报</li>
+          <li>可疑人员信息上报</li>
+          <li>违规建筑举报</li>
+          <li>治安隐患上报</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中间 -->
+  <div class="gov-center">
+    <div class="gov-banner">
+      <h2>龙泉村 · 便民服务中心</h2>
+      <p>为辖区居民提供户籍查询、民政事务、社区服务等一站式便民服务。<br>服务热线：028-XXXXX-XXX &nbsp;|&nbsp; 工作时间：周一至周五 8:30—17:30</p>
+    </div>
+
+    <!-- 居民信息查询 -->
+    <div class="search-section">
+      <div class="news-title-bar">
+        <h3>居民信息查询</h3>
+        <span style="font-size:11px;color:#AAA;">仅限在册户籍居民及相关人员</span>
+      </div>
+      <div class="search-form">
+        <p>根据《四川省地方政务公开条例》，以下查询仅限辖区在册居民及依法具有查询权限的相关单位使用。查询记录将被留存备案。</p>
+        <div class="search-row">
+          <span class="search-label">姓名</span>
+          <input class="search-input" id="search-name" placeholder="请输入查询人姓名" maxlength="20" onkeydown="if(event.key==='Enter')doSearch()">
+        </div>
+        <div class="search-row">
+          <span class="search-label">查询类型</span>
+          <select class="search-input" style="width:auto;">
+            <option>户籍信息</option>
+            <option>居住登记</option>
+            <option>民政事务</option>
+          </select>
+        </div>
+        <div class="search-row">
+          <span></span>
+          <button class="search-btn" onclick="doSearch()">查 询</button>
+          <span class="search-note">* 查询操作将被记录，请依法使用</span>
+        </div>
+        <div id="search-result"></div>
+      </div>
+    </div>
+
+    <!-- 新闻公告 -->
+    <div class="news-section">
+      <div class="news-title-bar">
+        <h3>村务动态</h3>
+        <a>更多 ›</a>
+      </div>
+      <div class="news-list">
+        <div class="news-item">龙泉村2024年度乡村振兴工作阶段总结会议召开<span class="news-date">2024-12-10</span></div>
+        <div class="news-item">双流区安全生产检查组赴龙泉村开展专项检查<span class="news-date">2024-12-05</span></div>
+        <div class="news-item">我村党支部开展"铸魂强基"主题党日活动<span class="news-date">2024-11-28</span></div>
+        <div class="news-item">关于清源农业合作社经营状况的调查说明<span class="news-date">2024-11-15</span></div>
+        <div class="news-item">龙泉村流动人口管理季度通报（第三季度）<span class="news-date">2024-10-31</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧 -->
+  <div class="gov-right">
+    <div class="stat-box">
+      <h4>本村基本数据</h4>
+      <span class="stat-num">1,847</span>
+      <span class="stat-sub">在册户籍人口</span>
+      <div class="stat-row">
+        <div class="stat-item"><div class="sn">634</div><div class="sl">户数</div></div>
+        <div class="stat-item"><div class="sn">37</div><div class="sl">流动人口</div></div>
+      </div>
+    </div>
+    <div class="gov-box">
+      <div class="gov-box-title">联系方式</div>
+      <div class="gov-box-body" style="font-size:12px;color:#666;line-height:2.2;">
+        村委会主任：王XX<br>
+        联系电话：028-XXXXX<br>
+        地址：龙泉村委会楼<br>
+        邮编：610200<br>
+        <hr style="border:none;border-top:1px solid #EEE;margin:8px 0;">
+        <span style="color:#C00;font-weight:500;">紧急投诉：110</span>
+      </div>
+    </div>
+    <div class="gov-box">
+      <div class="gov-box-title red">特别公示</div>
+      <div class="gov-box-body" style="font-size:12px;color:#666;line-height:1.9;">
+        据悉，本辖区内"清源农业合作社"目前正处于民政事务核查期间，如有相关线索，请联系村委会。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="gov-footer">
+  主办：龙泉村村民委员会 &nbsp;|&nbsp; 技术支持：双流区电子政务中心<br>
+  备案号：川ICP备XXXXXXXX号 &nbsp;|&nbsp; 川公网安备 51010602XXXXXX号<br>
+  © 2024 龙泉村村民委员会 版权所有 &nbsp;|&nbsp; <a>隐私声明</a> &nbsp;|&nbsp; <a>网站声明</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-cunwei');
+
+const NORMAL_NAMES = {
+  '王大明': {id:'51016619780512XXXX', addr:'龙泉村一组18号', status:'在册', note:'—'},
+  '张秀英': {id:'51010619620308XXXX', addr:'龙泉村三组45号', status:'在册', note:'—'},
+  '李国华': {id:'51010619700415XXXX', addr:'龙泉村二组7号', status:'在册', note:'—'},
+};
+
+const HORROR_NAMES = ['梁永光','梁德福','白光会','梁先知','光'];
+
+function doSearch() {
+  const q = document.getElementById('search-name').value.trim();
+  const res = document.getElementById('search-result');
+  if (!q) return;
+
+  res.innerHTML = '<div class="result-loading">⏳ 正在查询，请稍候…</div>';
+
+  if (HORROR_NAMES.some(n => q.includes(n))) {
+    // 找到危险名字 → 先正常加载
+    setTimeout(() => {
+      res.innerHTML = `
+        <table class="result-table" id="result-tbl">
+          <tr><th colspan="2">查询结果 — 共找到 1 条记录</th></tr>
+          <tr><td>姓名</td><td>${q}</td></tr>
+          <tr><td>户籍地</td><td>四川省成都市双流区龙泉村东一组</td></tr>
+          <tr><td>登记状态</td><td><span class="result-tag-normal">在册（长期居住）</span></td></tr>
+          <tr><td>备注</td><td>关联组织：清源农业合作社（核查中）</td></tr>
+        </table>
+        <div style="font-size:11px;color:#AAA;margin-top:8px;">* 查询时间 ${new Date().toLocaleTimeString()} · 本次查询已被记录</div>`;
+
+      // 2.5秒后触发恐怖序列
+      setTimeout(() => beginScare(q), 2500);
+    }, 1800);
+
+  } else if (NORMAL_NAMES[q]) {
+    const d = NORMAL_NAMES[q];
+    setTimeout(() => {
+      res.innerHTML = `
+        <table class="result-table">
+          <tr><th colspan="2">查询结果 — 共找到 1 条记录</th></tr>
+          <tr><td>姓名</td><td>${q}</td></tr>
+          <tr><td>身份证</td><td>${d.id}</td></tr>
+          <tr><td>户籍地</td><td>${d.addr}</td></tr>
+          <tr><td>户籍状态</td><td><span class="result-tag-normal">${d.status}</span></td></tr>
+          <tr><td>备注</td><td>${d.note}</td></tr>
+        </table>
+        <div style="font-size:11px;color:#AAA;margin-top:8px;">* 查询时间 ${new Date().toLocaleTimeString()} · 本次查询已被记录</div>`;
+    }, 1400);
+
+  } else if (q.includes('陈苒') || q.includes('苒')) {
+    setTimeout(() => {
+      res.innerHTML = `<div style="padding:12px 0;color:#C00;font-size:13px;">⚠ 该姓名已被标记为敏感查询，本次查询已上报至相关部门。</div>`;
+      loseSan(4, '被监控的查询');
+    }, 1200);
+  } else {
+    setTimeout(() => {
+      res.innerHTML = `<div class="result-empty">未查询到相关户籍记录。如有异议，请携带有效证件前往村委会窗口办理。</div>`;
+    }, 1200);
+  }
+}
+
+function beginScare(name) {
+  // Step 1：结果表格内容开始异变
+  const tbl = document.getElementById('result-tbl');
+  if (tbl) {
+    tbl.innerHTML = `
+      <tr><th colspan="2" style="background:#3A0000;color:#F00;">查询结果 — 检测到异常访问</th></tr>
+      <tr><td>姓名</td><td style="color:#C00;">${name}</td></tr>
+      <tr><td>户籍地</td><td style="color:#C00;">你在找我</td></tr>
+      <tr><td>状态</td><td style="color:#C00;">我知道你在哪里</td></tr>
+      <tr><td>备注</td><td style="color:#800;">你的IP已被记录</td></tr>`;
+    document.body.style.filter = 'saturate(0.3) hue-rotate(10deg)';
+    loseSan(6, '查询异常');
+  }
+
+  // Step 2：1.5秒后黑屏覆盖层
+  setTimeout(() => {
+    document.body.style.filter = '';
+    const ov = document.getElementById('scare-overlay');
+    ov.classList.add('active');
+
+    // 依次显示文字
+    setTimeout(() => document.getElementById('sl1').style.opacity = '1', 500);
+    setTimeout(() => document.getElementById('sl2').style.opacity = '1', 1300);
+    setTimeout(() => document.getElementById('sl3').style.opacity = '1', 2200);
+    setTimeout(() => document.getElementById('sl4').style.opacity = '1', 3100);
+
+    // 3.8秒后黑屏消失，弹出摄像头
+    setTimeout(() => {
+      ov.classList.remove('active');
+      ['sl1','sl2','sl3','sl4'].forEach(id => document.getElementById(id).style.opacity = '0');
+      setTimeout(() => {
+        // 自定义摄像头弹窗（使用 shared.js 里的 showCameraAlertScare）
+        showCameraAlertScare('cunwei-lqc.gov.cn');
+      }, 600);
+    }, 4200);
+  }, 1500);
+}
+</script>
+</body>
+</html>

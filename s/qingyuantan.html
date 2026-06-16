@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>清源壇 — 龍泉村境主廟</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#020000;font-family:'Microsoft JhengHei','PingFang TC','Microsoft YaHei',serif;color:#AA3020;overflow-x:hidden;}
+
+/* ── 頂部神紋橫幅 ── */
+.temple-topbar{background:linear-gradient(180deg,#0A0000 0%,#1E0000 50%,#0A0000 100%);border-bottom:2px solid #4A0000;padding:4px 0;text-align:center;font-size:11px;color:#5A1010;letter-spacing:3px;}
+.temple-header{background:linear-gradient(180deg,#0D0000,#1E0000,#0D0000);border-bottom:3px solid #5A0000;padding:0;}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;padding:18px 24px;gap:20px;}
+.temple-emblem{width:90px;height:90px;flex-shrink:0;position:relative;}
+.temple-title{flex:1;}
+.temple-name{font-size:32px;color:#CC1010;letter-spacing:8px;font-weight:700;text-shadow:0 0 20px #6A0000,0 2px 4px #000;}
+.temple-sub{font-size:12px;color:#5A1010;margin-top:6px;letter-spacing:4px;}
+.header-decorR{font-size:40px;color:#3A0000;flex-shrink:0;opacity:0.6;}
+
+/* ── 導覽列 ── */
+.temple-nav{background:#080000;border-bottom:1px solid #3A0000;}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;}
+.nav-inner a{color:#7A1010;font-size:13px;padding:12px 20px;display:block;text-decoration:none;border-right:1px solid #200000;letter-spacing:2px;transition:background .15s;}
+.nav-inner a:hover,.nav-inner a.active{background:#140000;color:#CC1010;}
+
+/* ── 走馬燈通知 ── */
+.ticker{background:#050000;border-bottom:1px solid #200000;padding:6px 0;overflow:hidden;}
+.ticker-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 20px;}
+.ticker-tag{background:#3A0000;color:#AA1010;font-size:10px;padding:2px 8px;letter-spacing:2px;flex-shrink:0;}
+.ticker-text{font-size:11px;color:#5A1010;letter-spacing:1px;white-space:nowrap;}
+
+/* ── 主體 ── */
+.temple-main{max-width:960px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 240px;gap:20px;}
+
+/* ── 橫幅 ── */
+.hero-banner{background:linear-gradient(160deg,#080000,#120000);border:1px solid #3A0000;padding:30px 32px;margin-bottom:18px;position:relative;overflow:hidden;}
+.hero-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='%231E0000' stroke-width='0.5' stroke-dasharray='4,4'/%3E%3C/svg%3E") repeat;opacity:0.3;}
+.hero-title{font-size:22px;color:#CC1010;letter-spacing:4px;margin-bottom:10px;position:relative;}
+.hero-sub{font-size:13px;color:#5A1010;line-height:2.2;letter-spacing:1px;position:relative;}
+.hero-btn{display:inline-block;margin-top:18px;padding:11px 32px;background:#2A0000;border:1px solid #6A0000;color:#AA1010;font-size:13px;letter-spacing:3px;cursor:pointer;transition:all .2s;position:relative;}
+.hero-btn:hover{background:#3A0000;box-shadow:0 0 16px #6A0000;}
+
+/* ── 服務格 ── */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.svc-card{background:#060000;border:1px solid #1E0000;padding:16px 10px;text-align:center;cursor:pointer;transition:all .2s;}
+.svc-card:hover{border-color:#4A0000;background:#0D0000;}
+.svc-icon{font-size:26px;margin-bottom:8px;display:block;}
+.svc-name{font-size:12px;color:#7A1010;letter-spacing:2px;}
+
+/* ── 神明介紹 ── */
+.deity-section{background:#050000;border:1px solid #200000;padding:20px;margin-bottom:18px;}
+.section-title{font-size:14px;color:#AA1010;letter-spacing:4px;border-left:3px solid #6A0000;padding-left:10px;margin-bottom:16px;}
+.deity-card{display:flex;gap:18px;align-items:flex-start;}
+.deity-img{width:120px;flex-shrink:0;position:relative;}
+.deity-info h3{font-size:16px;color:#AA1010;letter-spacing:3px;margin-bottom:8px;}
+.deity-info p{font-size:12px;color:#5A1010;line-height:2.2;letter-spacing:0.5px;}
+.deity-warning{font-size:11px;color:#3A0808;margin-top:10px;border-top:1px solid #1A0000;padding-top:8px;font-style:italic;letter-spacing:1px;}
+
+/* ── 信眾見證 ── */
+.testimony-section{background:#050000;border:1px solid #200000;padding:20px;margin-bottom:18px;}
+.testi-item{padding:10px 0;border-bottom:1px solid #100000;font-size:12px;color:#5A1010;line-height:1.9;}
+.testi-item:last-child{border-bottom:none;}
+.testi-name{color:#7A0808;font-size:11px;margin-top:4px;letter-spacing:2px;}
+
+/* ── 統計 ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+.stat-item{background:#040000;border:1px solid #180000;padding:14px;text-align:center;}
+.stat-num{font-size:26px;color:#CC1010;font-weight:700;display:block;}
+.stat-lbl{font-size:10px;color:#3A0808;letter-spacing:2px;margin-top:4px;}
+
+/* ── 右側欄 ── */
+.sidebar{display:flex;flex-direction:column;gap:14px;}
+.sb-box{background:#050000;border:1px solid #1E0000;padding:14px;}
+.sb-title{font-size:11px;color:#7A0808;letter-spacing:3px;border-bottom:1px solid #160000;padding-bottom:8px;margin-bottom:10px;}
+.sb-list{list-style:none;}
+.sb-list li{font-size:11px;color:#3A0808;padding:5px 0;border-bottom:1px dotted #100000;letter-spacing:1px;}
+.sb-list li:last-child{border-bottom:none;}
+.sb-list li::before{content:'◈ ';color:#3A0000;font-size:9px;}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:9px;text-align:center;}
+.cal-head{color:#4A0808;padding:3px 0;}
+.cal-day{color:#2A0606;padding:3px 2px;cursor:pointer;}
+.cal-day.ji{color:#881010;font-weight:700;}
+.cal-day.xiong{color:#3A0000;}
+.cal-day.today{background:#1A0000;color:#CC1010;border-radius:2px;}
+
+/* ── 問事對話框 ── */
+#consult-modal{display:none;position:fixed;inset:0;z-index:9999;background:#0006;align-items:center;justify-content:center;}
+#consult-modal.open{display:flex;}
+.consult-box{background:linear-gradient(160deg,#080000,#100000);border:2px solid #5A0000;width:440px;max-width:95vw;padding:28px 24px;position:relative;}
+.consult-box::before,.consult-box::after{content:'◈';position:absolute;color:#3A0000;font-size:20px;}
+.consult-box::before{top:8px;left:10px;}
+.consult-box::after{bottom:8px;right:10px;}
+.consult-title{font-size:16px;color:#CC1010;letter-spacing:4px;text-align:center;margin-bottom:6px;}
+.consult-sub{font-size:10px;color:#3A0808;text-align:center;letter-spacing:2px;margin-bottom:20px;}
+.consult-divider{border:none;border-top:1px solid #1E0000;margin:14px 0;}
+.consult-label{font-size:11px;color:#5A0808;letter-spacing:2px;display:block;margin-bottom:6px;}
+.consult-input,.consult-textarea{width:100%;background:#040000;border:1px solid #1E0000;color:#AA2020;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;margin-bottom:14px;}
+.consult-input:focus,.consult-textarea:focus{border-color:#4A0000;}
+.consult-textarea{height:80px;resize:none;}
+.consult-submit{width:100%;padding:11px;background:#1E0000;border:1px solid #5A0000;color:#AA1010;font-size:13px;letter-spacing:4px;cursor:pointer;transition:all .2s;}
+.consult-submit:hover{background:#2A0000;}
+.consult-close{position:absolute;top:10px;right:14px;background:none;border:none;color:#3A0808;font-size:20px;cursor:pointer;}
+#consult-status{text-align:center;font-size:12px;color:#AA1010;min-height:20px;margin-top:10px;letter-spacing:2px;}
+.consult-response{display:none;margin-top:16px;padding:14px;background:#030000;border:1px solid #1A0000;font-size:12px;color:#5A0808;line-height:2.2;letter-spacing:1px;}
+
+/* ── 底部 ── */
+.temple-footer{background:#020000;border-top:2px solid #1E0000;text-align:center;padding:20px;margin-top:30px;font-size:10px;color:#280606;letter-spacing:2px;line-height:2.5;}
+</style>
+</head>
+<body>
+
+<div class="temple-topbar">清源壇 · 龍泉村境主廟 · 四川省成都市雙流區龍泉村東一組 · 民國八十八年創建</div>
+
+<!-- 頭部 -->
+<div class="temple-header">
+  <div class="header-inner">
+    <div class="temple-emblem">
+      <svg viewBox="0 0 90 90" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="45" cy="45" r="42" fill="none" stroke="#6A2000" stroke-width="1.5"/>
+        <circle cx="45" cy="45" r="36" fill="none" stroke="#4A1000" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <!-- 八卦外圈 -->
+        <g fill="none" stroke="#8A3010" stroke-width="2" stroke-linecap="round">
+          <path d="M45,8 L45,16"/><path d="M49,8.7 L49,16.7"/><path d="M41,8.7 L41,16.7"/>
+          <path d="M72,25 L66,29"/><path d="M74,29 L68,33"/><path d="M70,21 L64,25"/>
+          <path d="M82,45 L74,45"/><path d="M82,49 L74,49"/><path d="M82,41 L74,41"/>
+          <path d="M72,65 L66,61"/><path d="M74,61 L68,57"/><path d="M70,69 L64,65"/>
+          <path d="M45,82 L45,74"/><path d="M49,81.3 L49,73.3"/><path d="M41,81.3 L41,73.3"/>
+          <path d="M18,65 L24,61"/><path d="M16,61 L22,57"/><path d="M20,69 L26,65"/>
+          <path d="M8,45 L16,45"/><path d="M8,41 L16,41"/><path d="M8,49 L16,49"/>
+          <path d="M18,25 L24,29"/><path d="M16,29 L22,33"/><path d="M20,21 L26,25"/>
+        </g>
+        <!-- 中心太極 -->
+        <circle cx="45" cy="45" r="16" fill="#1A0000"/>
+        <path d="M45,29 A16,16 0 0,1 45,61 A8,8 0 0,1 45,45 A8,8 0 0,0 45,29" fill="#8A3010"/>
+        <circle cx="45" cy="37" r="4" fill="#1A0000"/>
+        <circle cx="45" cy="53" r="4" fill="#8A3010"/>
+        <text x="45" y="49" font-size="8" fill="#AA1010" text-anchor="middle" font-family="serif">清</text>
+      </svg>
+    </div>
+    <div class="temple-title">
+      <div class="temple-name">清　源　壇</div>
+      <div class="temple-sub">龍泉村境主廟 · 清源大王正殿 · 問事 · 收驚 · 引渡有緣人</div>
+    </div>
+    <div class="header-decorR">卍</div>
+  </div>
+</div>
+
+<!-- 導覽 -->
+<div class="temple-nav">
+  <div class="nav-inner">
+    <a class="active">首頁</a>
+    <a>廟宇介紹</a>
+    <a>神明供奉</a>
+    <a onclick="openConsult()">線上問事</a>
+    <a>求籤解籤</a>
+    <a>祭祀月曆</a>
+    <a>聯絡我們</a>
+    <a href="../index.html" style="margin-left:auto;font-size:11px;color:#280404;">← 返回</a>
+  </div>
+</div>
+
+<!-- 走馬燈 -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-tag">公告</span>
+    <span class="ticker-text">本壇線上問事服務現已開通，大王神眼已開，可感知遠方來訪者 &nbsp;&nbsp;&nbsp;&nbsp; 農曆十一月廿八日舉行年度引渡大典，歡迎有緣信眾參與 &nbsp;&nbsp;&nbsp;&nbsp; 近期有外地人士多次探查本壇及龍泉村，信眾如遇陌生訪客請速告知管委會</span>
+  </div>
+</div>
+
+<!-- 主體 -->
+<div class="temple-main">
+  <div>
+
+    <!-- 橫幅 -->
+    <div class="hero-banner">
+      <div class="hero-title">歡迎來到清源壇</div>
+      <div class="hero-sub">
+        創立於民國八十八年（西元1999年），由清源大王親自顯靈指引選址於龍泉村東一組。<br>
+        本壇以「引渡迷途者」為使命，廿五年來已為無數有緣人指引方向，使其回歸光明之中。<br>
+        <span style="color:#3A0606;font-size:11px;">神眼無所不見 · 凡有緣者必被感知 · 來者皆有其因</span>
+      </div>
+      <div class="hero-btn" onclick="openConsult()">線上問事 — 大王親自感應</div>
+    </div>
+
+    <!-- 服務項目 -->
+    <div class="services">
+      <div class="svc-card" onclick="openConsult()">
+        <span class="svc-icon">🕯</span>
+        <div class="svc-name">線上問事</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🏮</span>
+        <div class="svc-name">收驚淨宅</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">☯</span>
+        <div class="svc-name">補運改運</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">📿</span>
+        <div class="svc-name">引渡有緣人</div>
+      </div>
+    </div>
+
+    <!-- 神明介紹 -->
+    <div class="deity-section">
+      <div class="section-title">本壇主神</div>
+      <div class="deity-card">
+        <div class="deity-img">
+          <svg viewBox="0 0 120 160" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="160" fill="#0A0000"/>
+            <!-- 神像輪廓 -->
+            <ellipse cx="60" cy="42" rx="26" ry="30" fill="#1E0800"/>
+            <!-- 臉 — 眼睛故意不對稱且偏移 -->
+            <ellipse cx="52" cy="36" rx="7" ry="5" fill="#0A0000"/>
+            <circle cx="52" cy="36" r="3.5" fill="#300800"/>
+            <circle cx="52" cy="36" r="1.8" fill="#000"/>
+            <!-- 右眼故意更大更低 -->
+            <ellipse cx="70" cy="39" rx="9" ry="6" fill="#0A0000"/>
+            <circle cx="70" cy="39" r="4.5" fill="#300800"/>
+            <circle cx="70" cy="39" r="2.5" fill="#000"/>
+            <!-- 嘴 -->
+            <path d="M50,52 Q60,57 70,52" fill="none" stroke="#5A1000" stroke-width="1.2"/>
+            <!-- 身體 -->
+            <rect x="36" y="70" width="48" height="75" rx="4" fill="#1A0500"/>
+            <path d="M60,70 L60,145" stroke="#3A0800" stroke-width="0.7"/>
+            <!-- 手 (一隻手正常，另一隻角度不對) -->
+            <line x1="36" y1="85" x2="18" y2="105" stroke="#1E0800" stroke-width="8" stroke-linecap="round"/>
+            <line x1="84" y1="85" x2="106" y2="78" stroke="#1E0800" stroke-width="8" stroke-linecap="round"/>
+            <!-- 頭光 -->
+            <circle cx="60" cy="40" r="34" fill="none" stroke="#4A1500" stroke-width="0.8" stroke-dasharray="3,2"/>
+            <!-- 金字裝飾 -->
+            <text x="60" y="160" font-size="8" fill="#5A3000" text-anchor="middle" font-family="serif">清源大王</text>
+          </svg>
+        </div>
+        <div class="deity-info">
+          <h3>清源大王</h3>
+          <p>
+            清源大王，又稱「光之引渡者」，掌管迷途靈識之歸路。<br>
+            凡肉眼所見、心中所想，皆在其感知之内。<br>
+            大王神眼可穿透萬里，見遠方之來訪，知陌生者之心。<br>
+            信眾求問，必有所感應。有緣者，必被看見。
+          </p>
+          <div class="deity-warning">
+            ※ 特別告示：近一個月内，本壇神眼已感知到外地人士多次以網絡方式探查本壇及相關人員。大王已知其身，正密切觀察。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 信眾見證 -->
+    <div class="testimony-section">
+      <div class="section-title">信眾見證</div>
+      <div class="testi-item">
+        「加入之後，我感到前所未有的平靜。以前感覺自己迷失了，現在我知道自己的位置了，大王一直在引導我。」
+        <div class="testi-name">— 月月（成都，已在籍三年）</div>
+      </div>
+      <div class="testi-item">
+        「大王看穿了我的心，我無法隱瞞任何事情。起初我感到害怕，但後來我明白，被看見是一種恩寵。」
+        <div class="testi-name">— 小吳（龍泉村，已在籍五年）</div>
+      </div>
+      <div class="testi-item">
+        「我之前也在找人，找了很久。後來我明白，尋找者終會成為被尋找的人。感謝大王，我已找到真正的家。」
+        <div class="testi-name">— 大明（成都，已在籍兩年）</div>
+      </div>
+      <div class="testi-item" style="color:#200404;font-size:11px;">
+        「有一天晚上我一個人在圖書館用電腦查資料，感覺有什麼東西一直在看我。現在我懂了——」
+        <div class="testi-name" style="color:#200404;">— [姓名已省略]（已安置）</div>
+      </div>
+    </div>
+
+    <!-- 統計 -->
+    <div class="stats">
+      <div class="stat-item"><span class="stat-num" id="stat1">3,847</span><div class="stat-lbl">累計問事人次</div></div>
+      <div class="stat-item"><span class="stat-num" id="stat2">127</span><div class="stat-lbl">現在籍信眾</div></div>
+      <div class="stat-item"><span class="stat-num" style="color:#880808;" id="stat3">19</span><div class="stat-lbl">引渡成功人數</div></div>
+    </div>
+
+  </div>
+
+  <!-- 右側欄 -->
+  <div class="sidebar">
+    <div class="sb-box">
+      <div class="sb-title">本月吉日</div>
+      <div class="calendar-grid">
+        <div class="cal-head">日</div><div class="cal-head">一</div><div class="cal-head">二</div>
+        <div class="cal-head">三</div><div class="cal-head">四</div><div class="cal-head">五</div><div class="cal-head">六</div>
+        <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day xiong">1</div>
+        <div class="cal-day">2</div><div class="cal-day ji">3</div><div class="cal-day">4</div><div class="cal-day">5</div>
+        <div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day xiong">8</div>
+        <div class="cal-day ji">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div>
+        <div class="cal-day">13</div><div class="cal-day ji">14</div><div class="cal-day today">15</div>
+        <div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day xiong">19</div>
+        <div class="cal-day">20</div><div class="cal-day ji">21</div><div class="cal-day">22</div>
+        <div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
+        <div class="cal-day ji">27</div><div class="cal-day xiong">28</div><div class="cal-day">29</div>
+        <div class="cal-day">30</div><div class="cal-day">31</div>
+      </div>
+      <div style="font-size:9px;color:#200404;margin-top:8px;letter-spacing:1px;"><span style="color:#660808;">■</span> 吉日 &nbsp; <span style="color:#2A0000;">■</span> 凶日</div>
+    </div>
+
+    <div class="sb-box">
+      <div class="sb-title">本壇公告</div>
+      <ul class="sb-list">
+        <li>大王神眼已全面開啟</li>
+        <li>十一月引渡大典籌備中</li>
+        <li>新信眾報名截止12月末</li>
+        <li>「安置儀式」已完成第十九例</li>
+        <li style="color:#2A0000;">外地訪客請先登記身份</li>
+      </ul>
+    </div>
+
+    <div class="sb-box">
+      <div class="sb-title">壇址資訊</div>
+      <div style="font-size:11px;color:#3A0808;line-height:2.2;letter-spacing:1px;">
+        地址：四川省成都市<br>雙流區龍泉村東一組<br>
+        <hr style="border:none;border-top:1px solid #100000;margin:8px 0;">
+        問事時間：全天候<br>
+        <span style="color:#200404;font-size:10px;">（大王從不休息，<br>隨時都在看著）</span>
+      </div>
+    </div>
+
+    <div class="sb-box" style="border-color:#380000;">
+      <div class="sb-title" style="color:#6A0000;">特別服務</div>
+      <ul class="sb-list">
+        <li>引魂觀見</li>
+        <li>肉身感知儀式</li>
+        <li>迷途者安置</li>
+        <li style="color:#280000;">失蹤人員尋回</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 底部 -->
+<div class="temple-footer">
+  清源壇 · 龍泉村境主廟 · 四川省成都市雙流區龍泉村東一組<br>
+  創建於民國八十八年 · 清源大王庇佑 · 有緣者必被感知<br>
+  © 清源壇管委會 · 關聯機構：成都清源農業合作社
+</div>
+
+<!-- 問事對話框 -->
+<div id="consult-modal">
+  <div class="consult-box">
+    <button class="consult-close" onclick="closeConsult()">✕</button>
+    <div class="consult-title">線上問事</div>
+    <div class="consult-sub">大王神眼已開 · 請虔誠如實填寫 · 凡填寫者皆被感知</div>
+    <hr class="consult-divider">
+    <div id="consult-form">
+      <label class="consult-label">施主姓名（請如實填寫）</label>
+      <input class="consult-input" id="q-name" placeholder="您的姓名" maxlength="20">
+      <label class="consult-label">所求之事 / 所問之問題</label>
+      <textarea class="consult-textarea" id="q-text" placeholder="請輸入您想詢問的事情…"></textarea>
+      <button class="consult-submit" onclick="submitConsult()">呈請大王感應</button>
+    </div>
+    <div id="consult-status"></div>
+    <div class="consult-response" id="consult-resp"></div>
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-qingyuantan');
+
+// 統計數字緩慢增加（製造「正在更新」假象）
+setInterval(() => {
+  const el = document.getElementById('stat2');
+  if (el) el.textContent = (127 + Math.floor(Math.random() * 3)).toString();
+}, 8000);
+
+function openConsult() {
+  document.getElementById('consult-modal').classList.add('open');
+  document.getElementById('q-name').focus();
+}
+function closeConsult() {
+  document.getElementById('consult-modal').classList.remove('open');
+}
+
+// 觸發攝像頭恐嚇的關鍵詞
+const HORROR_KEYWORDS = [
+  '陳苒','陈苒','苒','失蹤','失踪','失蹤','尋找','寻找','在哪','哪裡','哪里',
+  '梁永光','白光會','白光会','合作社','清源','消失','死','死了','幫我找',
+  '調查','调查','記者','记者','警察','報案','报案','秘密','真相'
+];
+
+const NORMAL_RESP = [
+  '大王感應：施主近日心神不寧，宜靜心齋戒三日，焚香祈福，方可化解。',
+  '大王感應：施主所問之事，需待時機成熟。切忌急躁，順應天意方為上策。',
+  '大王感應：施主與貴人有緣，近期將有好消息。可至本壇求一支上上籤以確認。',
+  '大王感應：施主近有小人，宜謹言慎行，避免在外多談個人私事。',
+];
+
+function submitConsult() {
+  const name = document.getElementById('q-name').value.trim();
+  const text = document.getElementById('q-text').value.trim();
+  if (!name || !text) {
+    document.getElementById('consult-status').textContent = '請填寫姓名與問題';
+    return;
+  }
+
+  const isHorror = HORROR_KEYWORDS.some(k => text.includes(k) || name.includes(k));
+
+  document.getElementById('consult-form').style.display = 'none';
+  const status = document.getElementById('consult-status');
+
+  if (isHorror) {
+    // 恐嚇序列
+    status.textContent = '大王正在感應……';
+    setTimeout(() => { status.textContent = '感應到來訪者身份……'; }, 1400);
+    setTimeout(() => { status.textContent = '【大王已看見你】'; status.style.color = '#CC2010'; }, 2800);
+    setTimeout(() => {
+      closeConsult();
+      loseSan(6, '被清源壇感知');
+      // 觸發攝像頭
+      showCameraAlertScare('qingyuantan-lqc.tw');
+    }, 4200);
+  } else {
+    // 普通回應
+    status.textContent = '大王感應中……';
+    setTimeout(() => {
+      status.textContent = '';
+      const resp = document.getElementById('consult-resp');
+      resp.style.display = 'block';
+      resp.textContent = NORMAL_RESP[Math.floor(Math.random() * NORMAL_RESP.length)];
+      setTimeout(() => {
+        resp.innerHTML += '<br><br><span style="font-size:10px;color:#3A1800;">如需進一步指引，歡迎親自前往本壇，或再次問事。</span>';
+      }, 800);
+    }, 2000);
+  }
+}
+
+// Enter 鍵提交
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeConsult();
+});
+</script>
+</body>
+</html>

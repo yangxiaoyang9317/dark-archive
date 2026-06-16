@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>白光会 — 存档于1999年12月</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#050005;color:#C8C0C8;font-family:'Times New Roman',Georgia,serif;min-height:100vh;}
+/* Wayback条 */
+.wayback{background:#444;color:#ccc;font-size:11px;padding:5px 10px;font-family:monospace;border-bottom:2px solid #666;display:flex;align-items:center;gap:10px;}
+.wayback a{color:#88aaff;text-decoration:underline;cursor:pointer;}
+.wayback-stamp{background:#000;color:#88aaff;padding:2px 8px;border:1px solid #446;}
+/* 网站头部 */
+.site-header{background:linear-gradient(180deg,#0a0010 0%,#1a0020 60%,#100015 100%);text-align:center;padding:40px 20px 30px;border-bottom:2px solid #3a0050;}
+.site-cross{font-size:56px;color:#9900CC;text-shadow:0 0 40px #CC00FF88,0 0 80px #9900CC44;margin-bottom:12px;animation:pulse 3s infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.7;}}
+.site-name{font-size:30px;color:#DDAAFF;letter-spacing:8px;text-shadow:0 0 20px #9900CC44;}
+.site-slogan{font-size:13px;color:#886699;margin-top:10px;font-style:italic;}
+/* 导航 */
+.site-nav{background:#100015;display:flex;justify-content:center;border-bottom:1px solid #3a0050;flex-wrap:wrap;}
+.nav-tab{padding:10px 22px;color:#AA88CC;font-size:13px;cursor:pointer;border-right:1px solid #2a0040;transition:all .2s;}
+.nav-tab:hover,.nav-tab.active{background:#200030;color:#EE88FF;}
+/* 内容区 */
+.site-content{max-width:820px;margin:0 auto;padding:30px 20px;}
+.section-title{font-size:20px;color:#CC88FF;border-bottom:1px solid #3a0050;padding-bottom:8px;margin-bottom:18px;}
+.body-text{font-size:14px;line-height:2;color:#C0B0C8;}
+.body-text p{margin-bottom:14px;}
+.verse-box{text-align:center;border:1px solid #3a0050;background:#0a0010;padding:16px;color:#BB88EE;font-style:italic;margin:18px 0;font-size:14px;}
+.testimony{background:#0a0010;border:1px solid #2a0040;padding:16px 18px;margin:12px 0;}
+.testimony-author{font-size:12px;color:#886699;margin-bottom:8px;}
+.testimony-text{font-size:14px;color:#B8A8C8;line-height:1.8;font-style:italic;}
+.member-card{background:#0a0010;border:1px solid #2a0040;padding:14px 16px;margin:10px 0;}
+.member-name{font-size:15px;color:#CC88FF;}
+.member-role{font-size:12px;color:#886699;margin-top:3px;}
+.member-text{font-size:13px;color:#B8A8C8;margin-top:8px;line-height:1.7;}
+.contact-line{font-family:monospace;font-size:14px;background:#000;padding:8px 12px;border:1px solid #3a0050;color:#CC88FF;margin:8px 0;}
+/* 隐藏的邮件线索 */
+.email-clue{cursor:pointer;color:#050005;background:#050005;transition:all .3s;}
+.email-clue:hover{color:#FF4488;background:#0a0010;}
+.hidden-page-notice{background:#0d000d;border:1px solid #200020;color:#664466;font-size:11px;padding:6px 10px;margin-top:30px;text-align:center;}
+/* 网站底部 */
+.site-footer{text-align:center;padding:20px;border-top:1px solid #3a0050;font-size:11px;color:#443355;margin-top:30px;}
+/* 返回按钮 */
+.back-btn{display:block;text-align:center;background:#0a0010;border-top:1px solid #3a0050;padding:12px;color:#886699;font-size:13px;text-decoration:none;cursor:pointer;}
+.back-btn:hover{color:#CC88FF;}
+/* 选民数量—动态数字 */
+.counter-box{background:#000;border:1px solid #9900CC;text-align:center;padding:8px;font-family:monospace;color:#CC00FF;font-size:20px;letter-spacing:4px;margin:14px auto;width:160px;}
+.marching{color:#9900CC;font-size:11px;text-align:center;animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="wayback">
+  <div class="wayback-stamp">ARCHIVED</div>
+  <span>存档日期：1999年12月28日 / 互联网档案馆 WaybackMachine</span>
+  <a onclick="history.back()">← 返回</a>
+</div>
+
+<div class="site-header">
+  <div class="site-cross">✝</div>
+  <div class="site-name">白　光　会</div>
+  <div class="site-slogan">「光在黑暗里照耀，黑暗却不接受光。」—— 约翰福音 1:5</div>
+</div>
+
+<div class="site-nav">
+  <div class="nav-tab active" id="tab-home" onclick="showTab('home')">首页</div>
+  <div class="nav-tab" id="tab-believe" onclick="showTab('believe')">我们的信仰</div>
+  <div class="nav-tab" id="tab-ritual" onclick="showTab('ritual')">白光仪式</div>
+  <div class="nav-tab" id="tab-testimony" onclick="showTab('testimony')">见证</div>
+  <div class="nav-tab" id="tab-members" onclick="showTab('members')">成员</div>
+  <div class="nav-tab" id="tab-contact" onclick="showTab('contact')">联系我们</div>
+</div>
+
+<div class="site-content">
+  <!-- 首页 -->
+  <div id="sec-home">
+    <div class="section-title">欢迎来到白光会</div>
+    <div class="body-text">
+      <p>你找到了这里，也许是偶然，也许是必然。</p>
+      <p>白光会是一个寻求真理与光明的信仰团体，成立于1997年，中心在四川省宜州市。我们相信，这个世界即将迎来一次神圣的转变——不是终结，而是更新。</p>
+      <p>千禧年（公元2000年）不只是一个数字的改变。它是神的时钟的一次重置，是人类历史的一个节点。那些已经准备好的人，将在新世界中得到保护。那些没有准备的人，将经历清算。</p>
+      <p>时间所剩不多了。如果你在看这个网页，也许是神的光在引导你。</p>
+    </div>
+    <div class="counter-box" id="counter">000017</div>
+    <div class="marching">选民已就位</div>
+    <div class="verse-box">「你们要时刻警醒，随时祈祷，使你们能逃避这一切将要来临的事，得以站立在人子面前。」<br>—— 路加福音 21:36</div>
+  </div>
+
+  <!-- 信仰 -->
+  <div id="sec-believe" style="display:none;">
+    <div class="section-title">核心信仰</div>
+    <div class="body-text">
+      <p><strong style="color:#CC88FF;">一、千禧年审判</strong><br>
+      Y2K（千年虫危机）并非人类的技术失误。这是神有意设计的——当人类用来记录万事万物的数字系统归零，人类文明的道德账本也将随之清算。神不会让这个计划因为人类的"修复"而失败。</p>
+      <p><strong style="color:#CC88FF;">二、选民之约</strong><br>
+      神在每一个时代都有选民。在我们的时代，梁先知接受了神的启示，得知选民的数目为十七。这十七个人将在白光仪式中立下圣约，在审判中得到神的庇护，进入新世界。</p>
+      <p><strong style="color:#CC88FF;">三、血的见证</strong><br>
+      神的约定需要见证。血是生命的象征，也是最古老的立约方式。白光仪式包括血的立约——每一个选民自愿献出自己生命之血的一部分，混合在一起，象征十七颗心合而为一。</p>
+    </div>
+    <div class="verse-box">「这是我的血，是为众人流出的圣约之血。」</div>
+  </div>
+
+  <!-- 仪式 -->
+  <div id="sec-ritual" style="display:none;">
+    <div class="section-title">白光仪式</div>
+    <div class="body-text">
+      <p>白光仪式是白光会最神圣的核心。梁先知称，这个仪式的程序是神亲自在异象中指示的，不容更改，不容减少。</p>
+      <p><strong style="color:#CC88FF;">仪式时间：</strong>1999年12月31日，子夜，即公元两千年降临的那一刻。</p>
+      <p><strong style="color:#CC88FF;">仪式地点：</strong>清泉镇老祠堂，即我们团契聚会三年的地方。</p>
+      <p><strong style="color:#CC88FF;">仪式内容：</strong>
+      <br>第一步：全体选民围坐成圆，点燃十七根白蜡烛，代表十七个灵魂。
+      <br>第二步：梁先知带领集体祈祷，时间为子夜前一小时，不间断。
+      <br>第三步：子夜时分，每一个选民依次以小刀在手心划出一道浅口，将血滴入中央的圣碗。
+      <br>第四步：梁先知宣读圣约，所有人将圣碗中的混合之血各饮一口。
+      <br>第五步：白光将降临，仪式完成，圣约成立。</p>
+      <p>梁先知说：痛苦是必要的。没有流血，神不会相信我们是认真的。</p>
+    </div>
+    <div class="verse-box">「因为血里有生命；我把这血赐给你们，可以在坛上为你们的生命赎罪；血，因为有生命在其中，所以能赎罪。」<br>—— 利未记 17:11</div>
+  </div>
+
+  <!-- 见证 -->
+  <div id="sec-testimony" style="display:none;">
+    <div class="section-title">选民的见证</div>
+    <div class="testimony">
+      <div class="testimony-author">张某，女，31岁，清泉镇</div>
+      <div class="testimony-text">「我以前以为宗教是骗人的东西，是老人家才信的。但梁先知说的话让我第一次觉得，也许有什么比我眼睛能看到的更大的东西。我决定留下来，是因为我在这里感到平静，那是我以前从没有过的感觉。」</div>
+    </div>
+    <div class="testimony">
+      <div class="testimony-author">周某，男，25岁，外来务工</div>
+      <div class="testimony-text">「我来清泉镇是打工的，是朋友带我来参加了一次聚会。当时我觉得无所谓，就去听听。但梁先知说到一句话，说"神爱每一个被世界遗忘的人"，我当时眼泪就下来了。我不知道为什么，就是觉得他说的就是我。」</div>
+    </div>
+    <div class="testimony">
+      <div class="testimony-author">林某，女，19岁，本地学生</div>
+      <div class="testimony-text">「我哥哥先来的，后来带了我。我当时高考失利，心情很差。来了几次以后，我不再觉得那次考试那么重要了。梁先知说，神有更重要的事情要我们做。我相信他。」</div>
+    </div>
+    <div style="font-size:12px;color:#664466;margin-top:16px;font-style:italic;">注：所有见证者均自愿提供证词，本站已获许可刊载。见证内容均为本人亲口陈述。</div>
+  </div>
+
+  <!-- 成员 -->
+  <div id="sec-members" style="display:none;">
+    <div class="section-title">我们的团契</div>
+    <div class="member-card">
+      <div class="member-name">梁德福 · 先知</div>
+      <div class="member-role">团契创立者 · 1947年生 · 前清泉镇第二小学教师</div>
+      <div class="member-text">在神的启示中建立了白光会，带领选民走向光明。梁先知以温和而坚定的方式宣讲神的话语，是我们所有人的精神引领。</div>
+    </div>
+    <div class="member-card">
+      <div class="member-name">梁永光 · 执事</div>
+      <div class="member-role">先知之子 · 1974年生 · 负责团契日常事务</div>
+      <div class="member-text">网站由执事梁永光制作维护。他负责团契的所有对外联络和内部管理工作，是我们与外部世界之间的桥梁。</div>
+    </div>
+    <div class="member-card">
+      <div class="member-name">其余十五名选民</div>
+      <div class="member-role">身份出于安全原因不予公示</div>
+      <div class="member-text">我们的团契成员来自各行各业，年龄跨度从19岁到63岁。我们不公开成员名单，以保护每一位成员的个人安全。</div>
+    </div>
+    <div class="hidden-page-notice">[ 成员内部区域 · 仅限已受洗成员访问 · 链接已断开 ]</div>
+  </div>
+
+  <!-- 联系 -->
+  <div id="sec-contact" style="display:none;">
+    <div class="section-title">联系我们</div>
+    <div class="body-text">
+      <p>如果你感受到神的呼召，想要更多了解白光会，请与我们联系。</p>
+      <p>请注意，我们不接受未经介绍的访客直接到访，请先通过邮件联系，我们会安排见面。</p>
+    </div>
+    <div class="contact-line">电子邮件：baguang1999@<span class="email-clue" onclick="findEmailClue()" title="悬停查看">longcun</span>.org</div>
+    <div class="contact-line">地址：四川省宜州市清泉镇（具体地点请来信询问）</div>
+    <div class="contact-line">聚会时间：每周六晚间七时 · 每月一次全体聚会</div>
+    <div style="font-size:12px;color:#664466;margin-top:16px;">⚠ 本网站将于2000年1月1日后停止更新。届时，新世界已然开始。</div>
+  </div>
+</div>
+
+<div class="site-footer">
+  白光会 © 1999 · 本网站由梁永光制作 · 以 Netscape Navigator 4.08 浏览效果最佳<br>
+  <span class="marching">✝ 准备好了吗？ ✝</span><br>
+  <span style="font-size:10px;color:#221122;margin-top:6px;display:block;">
+    外部参考文献：<a href="entity.html" style="color:#221122;text-decoration:none;" onmouseover="this.style.color='#664466'">徐明远：太初之光跨文化研究草稿</a>
+  </span>
+</div>
+
+<a class="back-btn" onclick="history.back()">← 返回陈苒的博客</a>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('s-baguang');
+function showTab(t){
+  ['home','believe','ritual','testimony','members','contact'].forEach(id=>{
+    document.getElementById('sec-'+id).style.display='none';
+    document.getElementById('tab-'+id).classList.remove('active');
+  });
+  document.getElementById('sec-'+t).style.display='block';
+  document.getElementById('tab-'+t).classList.add('active');
+}
+function findEmailClue(){
+  findClue('c02');
+  const el = event.target;
+  el.style.color='#FF4488';
+  el.style.background='#0a0010';
+  toast('发现线索：邮件域名中包含"longcun"（龙村）——这和陈苒调查到的龙泉村地名一致！');
+}
+</script>
+</body>
+</html>

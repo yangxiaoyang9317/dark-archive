@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>宜州市第三人民医院 · 精神科档案</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F4F0E8;font-family:'Times New Roman','SimSun',serif;color:#333;min-height:100vh;}
+.doc-outer{max-width:720px;margin:0 auto;padding:30px 20px 80px;}
+.doc-stamp-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.stamp-box{border:2px solid #8B0000;color:#8B0000;font-size:11px;padding:3px 10px;letter-spacing:3px;transform:rotate(-5deg);opacity:.7;}
+.stamp-box2{border:2px solid #2A6030;color:#2A6030;font-size:11px;padding:3px 10px;letter-spacing:3px;transform:rotate(2deg);opacity:.7;}
+.doc-header{border:2px solid #666;padding:16px 20px;margin-bottom:20px;background:#FFFDF5;}
+.doc-header-title{font-size:16px;font-weight:bold;text-align:center;letter-spacing:3px;margin-bottom:12px;}
+.doc-header-sub{font-size:12px;text-align:center;color:#666;margin-bottom:14px;letter-spacing:1px;}
+.doc-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px;border-top:1px solid #CCC;padding-top:12px;}
+.meta-item .label{color:#888;}
+.meta-item .val{color:#333;font-weight:bold;border-bottom:1px solid #CCC;padding-bottom:2px;display:inline-block;min-width:120px;}
+.section{margin-bottom:20px;border-left:3px solid #CCC;padding-left:14px;}
+.section-title{font-size:13px;font-weight:bold;color:#555;letter-spacing:2px;margin-bottom:8px;border-bottom:1px dashed #CCC;padding-bottom:6px;}
+.section-body{font-size:13px;line-height:2.1;color:#444;}
+.section-body p{margin-bottom:8px;}
+/* 病历条目 */
+.record-entry{background:#FFFDF5;border:1px solid #DDD;padding:12px 16px;margin-bottom:12px;}
+.record-date{font-size:11px;color:#888;margin-bottom:6px;border-bottom:1px dashed #EEE;padding-bottom:4px;}
+.record-body{font-size:13px;line-height:2;color:#444;}
+.record-body p{margin-bottom:8px;}
+/* 患者原话（恐怖内容） */
+.patient-quote{background:#F8F2E8;border-left:3px solid #8B6030;padding:10px 14px;margin:10px 0;font-size:13px;line-height:2;color:#444;font-style:italic;}
+.patient-quote.horror{border-color:#8B0000;background:#FFF5F5;color:#555;}
+/* C15 线索 */
+.c15-trigger{background:#FFF8E8;border:1px dashed #A08040;padding:14px;margin:16px 0;cursor:pointer;transition:background .3s;}
+.c15-trigger:hover{background:#FFF0C0;}
+.c15-label{font-size:11px;color:#907030;letter-spacing:1px;margin-bottom:8px;}
+/* 手写备注 */
+.handwritten{font-family:'Brush Script MT','Comic Sans MS',cursive;font-size:14px;color:#1A4A1A;line-height:1.8;margin:10px 0;}
+/* 遮蔽文字 */
+.redacted{background:#111;color:#111;padding:0 4px;cursor:default;}
+.redacted:hover{background:#2A0000;color:#C03030;}
+/* 断页效果 */
+.page-break{text-align:center;font-size:11px;color:#BBB;letter-spacing:3px;padding:16px 0;border-top:1px dashed #DDD;border-bottom:1px dashed #DDD;margin:20px 0;}
+.back-link{font-size:13px;color:#888;cursor:pointer;text-decoration:none;display:inline-block;margin-bottom:20px;}
+.back-link:hover{color:#8B0000;}
+</style>
+</head>
+<body>
+<div class="doc-outer">
+  <a class="back-link" onclick="history.back()">← 返回档案系统</a>
+
+  <div class="doc-stamp-bar">
+    <div class="stamp-box">机密</div>
+    <div style="font-size:11px;color:#999;text-align:center;">宜州市第三人民医院<br>精神科封存病历 · 仅限授权人员查阅</div>
+    <div class="stamp-box2">封存</div>
+  </div>
+
+  <!-- 患者基本信息 -->
+  <div class="doc-header">
+    <div class="doc-header-title">精神科住院病历</div>
+    <div class="doc-header-sub">宜州市第三人民医院 · 精神科第4号床</div>
+    <div class="doc-meta-grid">
+      <div class="meta-item"><span class="label">患者姓名：</span><span class="val">李<span class="redacted" title="已编辑">██</span>（化名：4号）</span></div>
+      <div class="meta-item"><span class="label">性别：</span><span class="val">男</span></div>
+      <div class="meta-item"><span class="label">年龄：</span><span class="val">34岁（1966年生）</span></div>
+      <div class="meta-item"><span class="label">入院日期：</span><span class="val">2000年6月14日</span></div>
+      <div class="meta-item"><span class="label">入院来源：</span><span class="val">家属送入</span></div>
+      <div class="meta-item"><span class="label">主诉：</span><span class="val">睡眠障碍、幻视、语言混乱</span></div>
+      <div class="meta-item"><span class="label">既往病史：</span><span class="val">无精神科病史</span></div>
+      <div class="meta-item"><span class="label">案件关联：</span><span class="val">CJ-2001-8892（白光会）</span></div>
+    </div>
+  </div>
+
+  <!-- 入院评估 -->
+  <div class="section">
+    <div class="section-title">入院评估</div>
+    <div class="section-body">
+      <p>患者由其妻子陪同入院，据妻子陈述，患者自2000年1月起出现行为异常，表现为：长时间凝视光源（日光灯、阳光、烛光均有发生）、拒绝进入有人工光源的封闭空间、睡眠严重障碍（自述"不敢闭眼"）、语言混乱（频繁重复特定词汇）。</p>
+      <p>患者身体检查无器质性病变。神经系统检查：瞳孔对光反射正常，但检查者注意到患者在强光照射时出现轻度回避反应，并低声自语（内容不清）。</p>
+      <p>患者妻子告知：患者曾是白光会成员，参与过多次仪式，但未随其他成员消失（她的说法是"当时他吓跑了"）。</p>
+      <div class="handwritten" style="margin-top:10px;">★ 注意：患者家属要求此病历严格保密，不希望与白光会案件调查产生关联。——主治医师 陈立功</div>
+    </div>
+  </div>
+
+  <div class="page-break">— 以下为分次问诊记录 —</div>
+
+  <!-- 第一次问诊 -->
+  <div class="record-entry">
+    <div class="record-date">2000年6月16日 · 第一次问诊 · 主治：陈立功医师</div>
+    <div class="record-body">
+      <p><strong>医师：</strong>你能告诉我，你现在哪里不舒服吗？</p>
+      <div class="patient-quote">
+        我很清醒。我不是疯了。我只是知道了一些我不应该知道的东西，然后我就没办法假装不知道了。
+      </div>
+      <p><strong>医师：</strong>能说说是什么吗？</p>
+      <div class="patient-quote">
+        光。不是灯光，不是太阳。是那种……是背景里的光。你知道有的东西你感觉一直在，但你说不清楚在哪里？就是那种感觉，但是是光。
+      </div>
+      <p><strong>医师记录：</strong>患者语言流畅，逻辑基本清晰，无明显人格分裂迹象。将安排下次更深入的问诊。</p>
+    </div>
+  </div>
+
+  <!-- 第二次问诊 -->
+  <div class="record-entry">
+    <div class="record-date">2000年6月23日 · 第二次问诊</div>
+    <div class="record-body">
+      <p>患者今日情绪较稳定，同意谈及白光会经历。</p>
+      <p><strong>医师：</strong>你愿意谈谈仪式的事情吗？</p>
+      <div class="patient-quote">
+        仪式很简单，就是把手心划开，把血混在一个碗里，然后一起喝一点。梁老师说这是圣约，说光会从血里认出你来。<br>
+        但是最后一次……最后一次仪式不一样。梁老师说那天是最后的日子，要把所有人都带过去。
+      </div>
+      <p><strong>医师：</strong>带到哪里？</p>
+      <div class="patient-quote">
+        他说进光里去。说我们在仪式里已经看见光了，那次是要真正走进去。他说走进去以后就不用再回来了，不用再受苦了。
+      </div>
+      <p><strong>医师：</strong>然后呢？你当时做了什么？</p>
+      <div class="patient-quote">
+        我跑了。<br>
+        不是因为我不相信。是因为……在最后一次仪式上，仪式快结束的时候，光出来了，真的出来了，从地板上，从空气里，不知道从哪里出来的。就是一种白色，但不像颜色，更像是……一种密度？一种让你感觉空气变厚了的东西。<br>
+        然后我看见了里面有什么。
+      </div>
+      <p><strong>医师：</strong>里面有什么？</p>
+      <div class="patient-quote horror">
+        不是人。<br>
+        是以前的人。是之前所有走进去的人，但他们不是人了。他们没有形状，没有边界，就像……就像光本身有了意识，但不是个体的意识，是一整片的意识，所有人都混在一起了，分不清谁是谁了。<br>
+        他们在看着我。不是用眼睛。是用那整片光在看我。<br>
+        我感觉他们在叫我进去。不是在说话，是在……吸。就像有什么东西在把我往里面吸。<br>
+        我跑了。
+      </div>
+      <p><strong>医师记录：</strong>患者在描述最后部分时出现短暂发抖，声音降低。此处描述具有一致性，与其他白光会相关报告存在相关性。建议进一步观察。</p>
+    </div>
+  </div>
+
+  <!-- 第三次问诊（恐怖升级） -->
+  <div class="record-entry">
+    <div class="record-date">2000年7月8日 · 第三次问诊（紧急安排）</div>
+    <div class="record-body">
+      <p>患者于7月6日夜间出现急性发作，被护士发现时站在窗边凝视窗外，无法响应呼叫，约二十分钟后自行恢复意识，自述"我在找他们"。临时使用镇静药物处理，今日进行跟进问诊。</p>
+      <p><strong>医师：</strong>你说你在找他们。找谁？</p>
+      <div class="patient-quote horror">
+        那些走进去的人。他们能从光里出来。不是全部出来，是……一小部分。就像光里伸出来一根手指。<br>
+        那天晚上，窗外的路灯，我看着看着，他们就在里面了。就是那种感觉，一整片意识在看你，没有形状，但你能感觉到。<br>
+        他们想告诉我什么。但我没有进去，所以我听不清楚。
+      </div>
+
+      <!-- C15 核心线索 -->
+      <div class="c15-trigger" onclick="findClue('c15');this.style.background='#FFF0B0';this.querySelector('.c15-label').textContent='★ 已记录线索15';">
+        <div class="c15-label">⚑ 关键陈述（点击记录线索15）</div>
+        <div class="patient-quote horror" style="margin:0;">
+          <p>我想让你知道一件事。</p>
+          <p>那些人，那些走进去的人——他们不是死了。他们也不是幸福的。</p>
+          <p>他们是存在的，但不是作为自己存在的。他们是作为那个东西的一部分存在的。那个东西用他们来感知这个世界，就像我们用眼睛看东西一样。每当有光——任何光，灯、太阳、屏幕——他们就在那里，在光里，在看着。</p>
+          <p>他们看着每一个经过路灯下面的人。</p>
+          <p>他们看着每一个盯着屏幕的人。</p>
+          <p><strong style="color:#8B0000;">他们现在在看着你。</strong></p>
+        </div>
+      </div>
+
+      <p><strong>医师记录：</strong>患者情绪稳定但固执于以上信念，具有清晰的内部逻辑。目前判断为创伤后应激障碍合并幻觉，建议长期观察。<br>
+      ——<span class="handwritten" style="font-size:13px;">但我不确定。我不确定。 ——陈立功 7/8</span></p>
+    </div>
+  </div>
+
+  <!-- 最后记录 -->
+  <div class="record-entry" style="border-color:#C0A080;">
+    <div class="record-date">2001年2月3日 · 结案记录</div>
+    <div class="record-body">
+      <p>患者于2001年1月28日失联。据其妻子陈述，患者某日独自外出，此后再未归家。未报警（"他最后好多了，我以为他只是去散步"）。</p>
+      <p>宜州市公安局检索后确认无相关失踪报案记录。</p>
+      <p>此病历依程序封存。患者家属签署知情同意书，不公开病历内容。</p>
+      <div class="handwritten" style="color:#8B0000;margin-top:12px;">
+        我不知道他去了哪里。<br>
+        但是我知道，他们已经在我办公室的灯里等了他很久了。<br>
+        ——陈立功<br>
+        （最后一次来院 2001-01-29）
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px;font-size:11px;color:#BBB;text-align:center;letter-spacing:1px;">
+    档案编号：YZ-3RD-2000-0614 · 精神科 · 封存 · 仅限CJ-2001-8892关联调查人员查阅
+  </div>
+</div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('d-psych');
+setTimeout(() => loseSan(8, '精神病院封存记录'), 2000);
+</script>
+</body>
+</html>

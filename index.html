@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深夜档案室 — 陈苒的博客</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#F5F5F5;font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;}
+.blog-outer{max-width:1080px;margin:0 auto;padding:0 20px 60px;}
+/* 顶栏 */
+.blog-topbar{background:#fff;border-bottom:1px solid #EBEBEB;padding:0 20px;position:sticky;top:0;z-index:200;}
+.blog-topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.blog-logo{font-size:18px;font-weight:700;color:#111;letter-spacing:2px;}
+.blog-logo small{font-size:11px;font-weight:400;color:#999;display:block;letter-spacing:0;}
+.blog-topnav{display:flex;gap:24px;}
+.blog-topnav a{font-size:14px;color:#555;text-decoration:none;transition:color .2s;}
+.blog-topnav a:hover{color:#c00;}
+/* 主体 */
+.blog-hero{padding:50px 0 30px;border-bottom:1px solid #E5E5E5;margin-bottom:40px;}
+.blog-hero-title{font-size:32px;font-weight:700;color:#111;letter-spacing:-0.5px;}
+.blog-hero-sub{font-size:15px;color:#888;margin-top:8px;line-height:1.6;}
+.blog-layout{display:grid;grid-template-columns:1fr 280px;gap:50px;}
+/* 文章列表 */
+.post-list{}
+.post-item{padding:28px 0;border-bottom:1px solid #EBEBEB;}
+.post-item:first-child{padding-top:0;}
+.post-item-tag{display:inline-block;font-size:11px;color:#999;background:#F0F0F0;padding:2px 8px;border-radius:2px;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;}
+.post-item-tag.tag-inv{background:#FFF0F0;color:#C00;}
+.post-item-title{font-size:21px;font-weight:600;color:#111;line-height:1.45;cursor:pointer;margin-bottom:8px;}
+.post-item-title:hover{color:#C00;}
+.post-item-title .badge-new{background:#C00;color:#fff;font-size:10px;padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:middle;font-weight:500;}
+.post-item-excerpt{font-size:14px;color:#666;line-height:1.8;margin-bottom:12px;}
+.post-item-meta{display:flex;align-items:center;gap:16px;}
+.post-item-date{font-size:12px;color:#AAA;}
+.post-item-read{font-size:13px;color:#576B95;cursor:pointer;}
+.post-item-read:hover{text-decoration:underline;}
+/* 侧边栏 */
+.sidebar{}
+.sidebar-block{margin-bottom:32px;}
+.sidebar-title{font-size:13px;font-weight:700;color:#333;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px;}
+.author-card{text-align:center;}
+.author-avatar{width:72px;height:72px;border-radius:50%;background:#E0E0E0;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.author-name{font-size:16px;font-weight:600;margin-bottom:6px;}
+.author-bio{font-size:13px;color:#888;line-height:1.7;}
+.sidebar-links{}
+.sidebar-link{display:block;font-size:14px;color:#555;padding:7px 0;border-bottom:1px solid #F0F0F0;cursor:pointer;transition:color .15s;}
+.sidebar-link:hover{color:#C00;}
+.sidebar-link .sl-date{float:right;font-size:11px;color:#BBB;}
+.sidebar-ext-link{display:block;font-size:13px;color:#576B95;padding:7px 0;border-bottom:1px dotted #EEE;cursor:pointer;}
+.sidebar-ext-link:hover{color:#C00;}
+.sidebar-ext-link:before{content:'↗ ';}
+/* 页脚 */
+.blog-footer{text-align:center;padding:30px;border-top:1px solid #EEE;margin-top:60px;font-size:12px;color:#BBB;}
+.blog-footer a{color:#BBB;}
+/* 隐藏的底部链接 */
+.footer-hidden-link{color:#f0f0f0;font-size:10px;}
+.footer-hidden-link:hover{color:#999;}
+/* 开场白 */
+#intro-overlay{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;}
+.intro-box{max-width:480px;text-align:center;color:#666;font-family:'PingFang SC','Microsoft YaHei',monospace;}
+.intro-line{font-size:14px;line-height:2.4;opacity:0;transition:opacity 1.2s;}
+.intro-line.shown{opacity:1;}
+.intro-line.bright{color:#CCC;}
+.intro-line.dim{color:#333;}
+.intro-enter{display:inline-block;margin-top:30px;padding:10px 28px;border:1px solid #333;color:#555;font-size:13px;cursor:pointer;letter-spacing:2px;opacity:0;transition:all .5s;}
+.intro-enter:hover{border-color:#666;color:#CCC;}
+</style>
+</head>
+<body>
+<!-- 开场白 -->
+<div id="intro-overlay">
+  <div class="intro-box">
+    <div class="intro-line bright" id="il1">你是一个大学生。</div>
+    <div class="intro-line" id="il2" style="margin-top:6px;">新闻系，大四。写毕业论文，题目是"网络真实犯罪叙事与数字悼念"。</div>
+    <div class="intro-line" id="il3" style="margin-top:14px;">你在图书馆搜索资料，点开了搜索结果第一页的一个链接。</div>
+    <div class="intro-line bright" id="il4" style="margin-top:14px;">那是一个叫"深夜档案室"的博客。</div>
+    <div class="intro-line" id="il5" style="margin-top:14px;">博主叫陈苒。</div>
+    <div class="intro-line dim" id="il6" style="margin-top:6px;">她已经失踪了。</div>
+    <div class="intro-line" id="il7" style="margin-top:24px;font-size:12px;color:#333;">调查笔记本会记录你找到的线索。注意你的清醒度。</div>
+    <span class="intro-enter" id="intro-enter" onclick="dismissIntro()">进入博客</span>
+  </div>
+</div>
+
+<div class="blog-topbar">
+  <div class="blog-topbar-inner">
+    <div class="blog-logo">深夜档案室<small>记录那些被遗忘的故事</small></div>
+    <nav class="blog-topnav">
+      <a href="index.html">首页</a>
+      <a href="#" onclick="alert('页面建设中')">关于</a>
+      <a href="#" onclick="alert('归档整理中')">归档</a>
+    </nav>
+  </div>
+</div>
+
+<div class="blog-outer">
+  <div class="blog-hero">
+    <div class="blog-hero-title">深夜档案室</div>
+    <div class="blog-hero-sub">记录那些被遗忘的故事，追索那些消失的人。——陈苒</div>
+  </div>
+
+  <div class="blog-layout">
+    <div class="post-list">
+
+      <div class="post-item">
+        <div class="post-item-tag tag-inv">调查笔记</div>
+        <div class="post-item-title" onclick="location.href='p/last.html'">
+          我找到了他们
+          <span class="badge-new">最新</span>
+        </div>
+        <div class="post-item-excerpt">
+          三周的调查终于有了结果。地址是真实的。我的机票是明天早上六点。<br>
+          如果几天之内你看不到新的更新，请把这个博客的所有内容截图保存——尤其是过去三篇。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年12月14日 23:22</span>
+          <span class="post-item-read" onclick="location.href='p/last.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+      <div class="post-item">
+        <div class="post-item-tag tag-inv">调查笔记</div>
+        <div class="post-item-title" onclick="location.href='p/liangyg.html'">梁永光：一个正常人的背面</div>
+        <div class="post-item-excerpt">
+          他有公司，有微博，有营业执照，在成都双流区有固定地址。在所有档案上，他都是一个普通的五十岁男人。
+          但那块地上住着三十几个人，没有一个出去上班。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年12月11日</span>
+          <span class="post-item-read" onclick="location.href='p/liangyg.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+      <div class="post-item">
+        <div class="post-item-tag tag-inv">调查笔记</div>
+        <div class="post-item-title" onclick="location.href='p/archive.html'">档案馆的一天</div>
+        <div class="post-item-excerpt">
+          2001年的四川地方报纸不在数字化范围内，只有缩微胶片。
+          我坐在阅览室里对着一台看起来像上世纪文物的机器，把1999年12月到2001年6月的《宜州日报》全翻了一遍。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年12月7日</span>
+          <span class="post-item-read" onclick="location.href='p/archive.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+      <div class="post-item">
+        <div class="post-item-tag tag-inv">调查笔记</div>
+        <div class="post-item-title" onclick="location.href='p/interview.html'">他说，他那天跑了</div>
+        <div class="post-item-excerpt">
+          我联系到了一个自称曾是白光会成员的人。他不愿意透露姓名，在微信上和我聊了几天才同意见面。
+          见面地点是成都一家没有名字的咖啡馆，他点了一杯热水，一直没喝。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年11月26日</span>
+          <span class="post-item-read" onclick="location.href='p/interview.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+      <div class="post-item">
+        <div class="post-item-tag tag-inv">调查笔记</div>
+        <div class="post-item-title" onclick="location.href='p/intro.html'">白光会：消失的十七个人</div>
+        <div class="post-item-excerpt">
+          1999年12月31日，四川省宜州市清泉镇，一个自称白光会的地下宗教团体的十七名成员在除夕夜集体消失。
+          警方调查了两年，最终以"自愿离开，不构成刑事案件"结案。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年11月15日</span>
+          <span class="post-item-read" onclick="location.href='p/intro.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+      <div class="post-item">
+        <div class="post-item-tag">随笔</div>
+        <div class="post-item-title" onclick="location.href='p/book.html'">旧书摊上找到的一本书</div>
+        <div class="post-item-excerpt">
+          上个月在朝阳旧书市集，5块钱买到一本1998年的民间宗教调查报告。第七章让我读了很久很久。
+        </div>
+        <div class="post-item-meta">
+          <span class="post-item-date">2024年11月3日</span>
+          <span class="post-item-read" onclick="location.href='p/book.html'">阅读全文 →</span>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-title">关于作者</div>
+        <div class="author-card">
+          <div class="author-avatar">🌙</div>
+          <div class="author-name">陈苒</div>
+          <div class="author-bio">自由撰稿人，北京。相信每一个消失都有它的原因。这里是我的调查笔记存档。</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title">文章归档</div>
+        <div class="sidebar-links">
+          <a class="sidebar-link" href="p/last.html">我找到了他们 <span class="sl-date">12/14</span></a>
+          <a class="sidebar-link" href="p/liangyg.html">梁永光：一个正常人的背面 <span class="sl-date">12/11</span></a>
+          <a class="sidebar-link" href="p/archive.html">档案馆的一天 <span class="sl-date">12/7</span></a>
+          <a class="sidebar-link" href="p/interview.html">他说，他那天跑了 <span class="sl-date">11/26</span></a>
+          <a class="sidebar-link" href="p/intro.html">白光会：消失的十七个人 <span class="sl-date">11/15</span></a>
+          <a class="sidebar-link" href="p/book.html">旧书摊上找到的一本书 <span class="sl-date">11/3</span></a>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title">调查资料</div>
+        <a class="sidebar-ext-link" href="s/baguang.html">白光会旧网站（1999年存档）</a>
+        <a class="sidebar-ext-link" href="s/qingyuan.html">清源农业合作社官网</a>
+        <a class="sidebar-ext-link" href="s/tieba.html">相关贴吧讨论（缓存）</a>
+        <a class="sidebar-ext-link" href="s/zhihu.html">知乎：白光会事件是真实的吗？</a>
+        <a class="sidebar-ext-link" href="s/bbs.html" style="color:#C05050;font-weight:600;">🖥 清泉大学星河BBS · 1999年档案（目击者记录）</a>
+        <a class="sidebar-ext-link" href="c/linxiaotong.html" style="color:#888;">💬 林晓彤的对话记录（陈苒失踪前）</a>
+        <a class="sidebar-ext-link" href="s/cunwei.html" style="color:#557;">🏛 龙泉村村民委员会 — 居民信息查询</a>
+        <a class="sidebar-ext-link" href="s/qingyuantan.html" style="color:#8A3010;font-weight:500;">🕯 清源壇 — 龍泉村境主廟（問事）</a>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title">联系</div>
+        <div style="font-size:13px;color:#888;line-height:1.8;">
+          如果你有白光会相关的线索，请发邮件至：<br>
+          <span style="font-family:monospace;color:#333;">chenran.archive@proton.me</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="blog-footer">
+  © 2024 深夜档案室 · 所有文章版权归陈苒所有<br>
+  最后更新：2024年12月14日 23:22<br>
+  <a href="d/email.html" class="footer-hidden-link">【收件箱】</a>
+</div>
+
+<script src="shared.js"></script>
+<script>
+markVisited('blog-home');
+
+// 开场白逻辑（只在第一次访问时显示）
+const INTRO_KEY = 'dar_intro_shown';
+const overlay = document.getElementById('intro-overlay');
+if (localStorage.getItem(INTRO_KEY)) {
+  overlay.style.display = 'none';
+} else {
+  const lines = ['il1','il2','il3','il4','il5','il6','il7'];
+  let i = 0;
+  function showNext() {
+    if (i < lines.length) {
+      document.getElementById(lines[i]).classList.add('shown');
+      i++;
+      setTimeout(showNext, i < 4 ? 1200 : 1000);
+    } else {
+      setTimeout(() => document.getElementById('intro-enter').style.opacity = '1', 600);
+    }
+  }
+  setTimeout(showNext, 600);
+}
+
+function dismissIntro() {
+  localStorage.setItem(INTRO_KEY, '1');
+  overlay.style.opacity = '0';
+  overlay.style.transition = 'opacity .8s';
+  setTimeout(() => overlay.style.display = 'none', 800);
+}
+</script>
+</body>
+</html>

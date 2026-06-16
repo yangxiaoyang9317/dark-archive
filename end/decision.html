@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>你需要做一个决定</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:#050505;}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'PingFang SC','Microsoft YaHei',sans-serif;padding:40px 20px;}
+.dec-header{text-align:center;margin-bottom:50px;}
+.dec-title{font-size:12px;color:#333;letter-spacing:4px;margin-bottom:18px;}
+.dec-main{font-size:26px;color:#CCC;font-weight:300;line-height:1.7;}
+.dec-date{font-size:12px;color:#2A2A2A;margin-top:16px;letter-spacing:2px;}
+.dec-clue{font-size:13px;color:#444;margin-top:28px;text-align:center;max-width:500px;line-height:2.2;}
+/* SAN 状态 */
+.san-display{margin-top:20px;text-align:center;font-family:monospace;font-size:12px;}
+.san-bar-outer{width:200px;height:4px;background:#1A1A1A;border-radius:2px;margin:8px auto;}
+.san-bar-inner{height:100%;border-radius:2px;transition:width .5s;}
+/* 选项 */
+.dec-options{display:flex;flex-direction:column;gap:12px;width:100%;max-width:480px;margin:36px 0;}
+.dec-btn{padding:16px 24px;border:1px solid #1A1A1A;background:#080808;color:#777;font-size:13px;text-align:left;cursor:pointer;display:block;transition:all .2s;line-height:1.8;text-decoration:none;}
+.dec-btn:hover{border-color:#444;color:#CCC;background:#0D0D0D;}
+.dec-btn .btn-label{font-size:14px;color:#AAA;display:block;margin-bottom:4px;}
+.dec-btn .btn-desc{font-size:12px;color:#444;}
+.dec-btn.warn-btn{border-color:#1A0505;}
+.dec-btn.warn-btn:hover{border-color:#5A1515;background:#0A0505;}
+.dec-btn.light-btn{border-color:#051505;}
+.dec-btn.light-btn:hover{border-color:#155015;background:#050A05;}
+.dec-btn.true-btn{border-color:#3A2A00;display:none;}
+.dec-btn.true-btn:hover{border-color:#7A5010;background:#0A0800;}
+.dec-progress{font-size:11px;color:#222;margin-top:20px;letter-spacing:1px;}
+/* 低SAN时选项会变色 */
+.dec-btn.distorted .btn-label{animation:text-flicker 3s step-end infinite;}
+@keyframes text-flicker{0%,100%{opacity:1;}50%{opacity:.5;}}
+</style>
+</head>
+<body>
+
+<div class="dec-header">
+  <div class="dec-title">深夜档案室 · 调查终点</div>
+  <div class="dec-main">陈苒消失了。<br>你知道了为什么。</div>
+  <div class="dec-date">2024年12月22日 · 距她失联已过去七天</div>
+</div>
+
+<div class="dec-clue">
+  你翻阅了她的博客，她的聊天记录，那个1999年的教派档案，警方封存的文件，以及她在出发前留下的最后一份整理。<br><br>
+  你比任何人都更清楚地知道，她去了哪里，那里有什么在等着她。<br><br>
+  现在，你需要做一个选择。
+</div>
+
+<div class="san-display">
+  <div style="color:#444;font-size:11px;letter-spacing:2px;">当前清醒度</div>
+  <div class="san-bar-outer"><div class="san-bar-inner" id="san-bar-dec"></div></div>
+  <div id="san-text-dec" style="color:#444;">—</div>
+</div>
+
+<div class="dec-options" id="options">
+  <a class="dec-btn light-btn" onclick="choose(1)">
+    <span class="btn-label">→ 联系警方，提供全部线索</span>
+    <span class="btn-desc">稳妥但不一定有用——这个案子25年前就结案了，没有充分证据很难重启。</span>
+  </a>
+  <a class="dec-btn" onclick="choose(2)">
+    <span class="btn-label">→ 联系媒体，将调查结果公开</span>
+    <span class="btn-desc">曝光引起关注，但也会暴露自己——而他们已经知道你的名字了。</span>
+  </a>
+  <a class="dec-btn warn-btn" onclick="choose(3)">
+    <span class="btn-label">→ 自己去成都，找到那个地方</span>
+    <span class="btn-desc">四川省成都市双流区龙泉村东一组，红色铁门。你知道在哪里。</span>
+  </a>
+  <a class="dec-btn" onclick="choose(4)">
+    <span class="btn-label">→ 什么都不做，关上这个窗口</span>
+    <span class="btn-desc">这件事和你没有关系。</span>
+  </a>
+  <a class="dec-btn true-btn" id="true-btn" onclick="choose(5)">
+    <span class="btn-label" style="color:#B08020;">→ 你已经看得太深了</span>
+    <span class="btn-desc" style="color:#5A4010;">13条线索。你比陈苒知道得更多。还有什么是你不知道的吗？</span>
+  </a>
+</div>
+
+<div class="dec-progress" id="dec-progress"></div>
+
+<script src="../shared.js"></script>
+<script>
+markVisited('end-decision');
+const s = getState();
+const n = s.clues.length;
+const san = s.san;
+
+// SAN 显示
+const sanBar = document.getElementById('san-bar-dec');
+const sanText = document.getElementById('san-text-dec');
+function sanColor(v) {
+  if (v >= 70) return '#3A8A3A';
+  if (v >= 50) return '#8A8A20';
+  if (v >= 30) return '#B06020';
+  return '#B02020';
+}
+sanBar.style.width = san + '%';
+sanBar.style.background = sanColor(san);
+const labels = ['清醒','不安','动摇','崩溃'];
+const idx = san >= 70 ? 0 : san >= 50 ? 1 : san >= 30 ? 2 : 3;
+sanText.textContent = san + ' · ' + labels[idx];
+sanText.style.color = sanColor(san);
+
+// 低SAN时扭曲选项
+if (san < 40) {
+  document.querySelectorAll('.dec-btn').forEach(b => b.classList.add('distorted'));
+}
+
+// 显示真结局选项
+if (n >= 13) {
+  document.getElementById('true-btn').style.display = 'block';
+}
+
+document.getElementById('dec-progress').textContent = '已收集 ' + n + ' / 15 条线索 · 清醒度 ' + san;
+
+function choose(num) {
+  const n = getState().clues.length;
+  if (num === 1) {
+    location.href = n >= 12 ? 'end1_police_success.html' : 'end1_police_fail.html';
+  } else if (num === 2) {
+    location.href = n >= 10 ? 'end2_media.html' : 'end2_media_weak.html';
+  } else if (num === 3) {
+    location.href = 'end3_go.html';
+  } else if (num === 4) {
+    location.href = 'end4_nothing.html';
+  } else if (num === 5) {
+    location.href = 'true.html';
+  }
+}
+</script>
+</body>
+</html>

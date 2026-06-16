@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>结局四 · 你关上了窗口</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#040404;color:#777;font-family:'PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:80px 20px 100px;}
+.end-tag{font-size:11px;color:#222;letter-spacing:4px;margin-bottom:40px;border:1px solid #1A1A1A;padding:4px 16px;}
+.end-title{font-size:32px;color:#444;font-weight:300;margin-bottom:8px;text-align:center;}
+.end-subtitle{font-size:13px;color:#222;letter-spacing:2px;margin-bottom:50px;text-align:center;}
+.story{max-width:620px;font-size:14px;line-height:2.4;color:#555;}
+.story p{margin-bottom:20px;}
+.story .dim{color:#333;}
+.story .dimmer{color:#222;}
+hr{border:none;border-top:1px dashed #181818;margin:30px 0;}
+.end-quote{text-align:center;font-size:15px;color:#2A2A2A;font-style:italic;margin:40px 0;line-height:2;}
+.end-nav{margin-top:50px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px;}
+.end-nav a{display:block;text-align:center;padding:12px;font-size:13px;cursor:pointer;text-decoration:none;border:1px solid #181818;color:#333;background:#060606;}
+/* 逐渐消失的文字 */
+@keyframes fade-out{0%{opacity:1;}100%{opacity:0;}}
+.fade{animation:fade-out 4s ease forwards;animation-delay:2s;}
+</style>
+</head>
+<body>
+
+<div class="end-tag">结局四 · 遗忘</div>
+<div class="end-title">你关上了窗口</div>
+<div class="end-subtitle">ENDING 4 · SILENCE</div>
+
+<div class="story">
+  <p>你决定不做任何事。</p>
+  <p>这是你的权利。你不认识陈苒，你不欠她任何东西。这件事发生在遥远的四川，和你的生活没有任何交集。</p>
+  <p>你关上了标签页。</p>
+
+  <hr>
+
+  <p class="dim">生活继续。</p>
+  <p class="dim">你刷手机，吃饭，睡觉，上班，和朋友聊天，刷到很多别的事情，很多别的人失踪，很多别的故事。</p>
+  <p class="dim">有时候你会想起那个博客，那些日记，那个女生在深夜写下的文字。</p>
+  <p class="dimmer">然后你想起别的事情，然后你忘掉了它。</p>
+
+  <hr>
+
+  <p class="dimmer">陈苒的博客还在。</p>
+  <p class="dimmer">没有人更新，也没有人删除它。</p>
+  <p class="dimmer">偶尔会有人从某个奇怪的地方找到那里，读几篇文章，然后离开。</p>
+  <p style="color:#1A1A1A;">或者，像你一样，选择不在乎。</p>
+  <p style="color:#111;" class="fade">这种事情，总是在有人不在乎的时候继续发生的。</p>
+</div>
+
+<div class="end-quote" style="color:#1A1A1A;">…</div>
+
+<div class="end-nav">
+  <a onclick="location.href='decision.html'">← 等等，让我重新选择</a>
+  <a onclick="localStorage.removeItem('dark_archive_v2');location.href='../index.html'">重新开始调查</a>
+</div>
+
+<script src="../shared.js"></script>
+<script>markVisited('end4');</script>
+</body>
+</html>

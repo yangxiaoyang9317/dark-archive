@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>…</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:#000;overflow:hidden;}
+body{display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace;}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;}
+/* 主文字层 */
+#text-layer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;z-index:10;width:80%;}
+.main-text{font-size:24px;letter-spacing:3px;opacity:0;transition:opacity 2s;}
+.sub-text{font-size:13px;color:#888;margin-top:20px;letter-spacing:2px;opacity:0;transition:opacity 2s;}
+/* 背景字符雨 */
+#char-rain{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:.15;}
+/* 扫描线 */
+#scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.02) 2px,rgba(255,255,255,.02) 4px);z-index:2;pointer-events:none;}
+/* 红光脉冲 */
+#pulse{position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(100,0,0,0);transition:background 0.1s;}
+/* 最终白屏 */
+#white-out{position:absolute;inset:0;background:#fff;opacity:0;z-index:20;transition:opacity 4s;display:flex;align-items:center;justify-content:center;}
+#white-out .final-line{font-size:28px;color:#EEE;font-family:'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:4px;opacity:0;transition:opacity 3s;}
+/* 玩家笔记（逐渐腐坏） */
+#notes{position:absolute;top:20px;left:20px;font-size:11px;color:#333;font-family:'Courier New',monospace;z-index:15;line-height:1.9;max-width:280px;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="char-rain" id="cr"></div>
+  <div id="scanlines"></div>
+  <div id="pulse"></div>
+
+  <!-- 玩家的调查笔记（腐坏） -->
+  <div id="notes">
+    <div id="note-line1">调查日期：2024年12月██日</div>
+    <div id="note-line2">调查对象：白光会 / 清源合作社</div>
+    <div id="note-line3">当前状态：██████████</div>
+    <div id="note-line4" style="color:#500;margin-top:6px;"></div>
+  </div>
+
+  <div id="text-layer">
+    <div class="main-text" id="t1">你看见了太多。</div>
+    <div class="sub-text" id="t2">它现在知道你在哪里。</div>
+    <div class="sub-text" id="t3" style="margin-top:10px;color:#555;"></div>
+    <div class="sub-text" id="t4" style="margin-top:10px;color:#333;font-size:11px;"></div>
+  </div>
+
+  <div id="white-out">
+    <div class="final-line" id="final-line">你也看见了。</div>
+  </div>
+</div>
+
+<script>
+// 字符雨
+const rain = document.getElementById('char-rain');
+const chars = '白光已看见太初光在你里面回家光光光白白白██████你光';
+for (let i = 0; i < 40; i++) {
+  const col = document.createElement('div');
+  col.style.cssText = `position:absolute;left:${(i/40)*100}%;top:-20px;font-family:monospace;font-size:${10+Math.random()*8}px;color:#fff;animation:fall ${5+Math.random()*10}s linear ${Math.random()*5}s infinite;white-space:nowrap;`;
+  col.style.setProperty('--delay', Math.random() * 5 + 's');
+  const len = 8 + Math.floor(Math.random() * 15);
+  let s = '';
+  for (let j = 0; j < len; j++) s += chars[Math.floor(Math.random() * chars.length)] + '<br>';
+  col.innerHTML = s;
+  rain.appendChild(col);
+}
+const style = document.createElement('style');
+style.textContent = '@keyframes fall{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(110vh);opacity:0;}}';
+document.head.appendChild(style);
+
+// 序列
+const t1 = document.getElementById('t1');
+const t2 = document.getElementById('t2');
+const t3 = document.getElementById('t3');
+const t4 = document.getElementById('t4');
+const nt1 = document.getElementById('note-line1');
+const nt3 = document.getElementById('note-line3');
+const nt4 = document.getElementById('note-line4');
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function run() {
+  await delay(1000);
+  t1.style.opacity = '1';
+  await delay(2500);
+  t2.style.opacity = '1';
+  await delay(2000);
+
+  // 笔记腐坏
+  nt3.textContent = '当前状态：理智耗尽';
+  nt4.textContent = '它已经找到你了';
+  nt4.style.color = '#800';
+
+  await delay(1500);
+  t3.style.opacity = '1';
+  t3.textContent = '你调查了太长时间。你想得太深了。';
+  await delay(2000);
+  t4.style.opacity = '1';
+  t4.textContent = '意识在某个程度上会变成感知的窗口，而窗口是双向的。';
+
+  await delay(2500);
+  // 红脉冲
+  const pulse = document.getElementById('pulse');
+  for (let i = 0; i < 5; i++) {
+    pulse.style.background = `rgba(80,0,0,${0.1 + i * 0.06})`;
+    await delay(300);
+    pulse.style.background = 'rgba(100,0,0,0)';
+    await delay(300);
+  }
+  await delay(800);
+
+  // 腐坏所有文字
+  t1.innerHTML = '你看见了<span style="color:#500">█</span>太多。';
+  t2.innerHTML = '它现在知道你在哪里。<span style="color:#300">█████</span>';
+  nt1.textContent = '调查日期：████年█月██日';
+  nt3.textContent = '当前状态：█████████████';
+
+  await delay(1500);
+  t3.textContent = '那些在光里的人——他们不是在受苦。';
+  await delay(1500);
+  t4.style.fontSize = '12px';
+  t4.style.color = '#555';
+  t4.textContent = '他们在等你。';
+
+  await delay(2000);
+  t1.style.opacity = '0'; t2.style.opacity = '0'; t3.style.opacity = '0';
+  await delay(1000);
+  t4.textContent = '白光白光白光白光白光白光白光白光白光白光白光白光';
+  t4.style.color = '#FFF';
+  t4.style.fontSize = '14px';
+  t4.style.letterSpacing = '1px';
+  t4.style.opacity = '1';
+  await delay(3000);
+
+  // 白屏
+  const wo = document.getElementById('white-out');
+  wo.style.opacity = '1';
+  await delay(2500);
+  document.getElementById('final-line').style.opacity = '1';
+  await delay(4000);
+
+  // 重置按钮出现
+  const btn = document.createElement('div');
+  btn.style.cssText = 'margin-top:50px;font-size:12px;color:#BBB;letter-spacing:2px;cursor:pointer;font-family:monospace;';
+  btn.textContent = '[ 重新开始 ]';
+  btn.onclick = () => { localStorage.removeItem('dark_archive_v2'); location.href = '../index.html'; };
+  document.getElementById('final-line').after(btn);
+}
+
+run();
+</script>
+</body>
+</html>
